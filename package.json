@@ -27,6 +27,7 @@
     "@types/react-dom": "^19",
     "@types/semver": "^7",
     "@uiw/react-codemirror": "^4",
+    "@vercel/analytics": "^2",
     "@voyzu/cli": "^0.2.1",
     "@voyzu/simple-cdl-parser": "^0.2.1",
     "marked": "^18",
