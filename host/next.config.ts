@@ -8,7 +8,9 @@ loadProjectEnvironment(resolveProjectRoot());
 export default createNextConfig({
   agentRules: false,
   experimental: { agentUpgrade: false, authInterrupts: true },
-  outputFileTracingIncludes: { '/[[...path]]': ['../libraries/docs/content/**/*.md'] },
+  outputFileTracingIncludes: {
+    '/*': ['../voyzu.project.json', '../package.json', '../libraries/docs/content/**/*.md'],
+  },
   transpilePackages: ['@voyzu/simple-cdl-parser'],
   projectRoot: resolveProjectRoot(),
   workspaceRoot: resolveProjectRoot(),
