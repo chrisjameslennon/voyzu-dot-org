@@ -1,0 +1,14 @@
+.group {
+  display: flex;
+  gap: var(--voyzu-space-section);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--voyzu-space-inline);
+  cursor: pointer;
+  font-size: var(--voyzu-font-size-body);
+  font-weight: var(--voyzu-font-weight-body);
+  color: var(--voyzu-color-text);
+}

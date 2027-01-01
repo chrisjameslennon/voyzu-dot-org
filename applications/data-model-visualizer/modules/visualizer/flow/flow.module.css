@@ -1,0 +1,32 @@
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.toolbar > span{margin-right:auto}
+.workspace{display:flex;position:relative;height:calc(100vh - 245px);min-height:500px;border:1px solid var(--voyzu-color-surface-border,#dce1e8);border-radius:12px;overflow:hidden;background:#f8f9fb}
+.canvas{flex:1;min-width:0;position:relative}
+.entity{width:100%;box-sizing:border-box;height:64px;background:white;border:1px solid #9aa8b8;border-radius:12px;box-shadow:0 2px 8px #0001;display:flex;align-items:center;justify-content:center;position:relative}
+.selected{border-color:#ff451a;box-shadow:0 0 0 1px #ff451a,0 3px 12px #0001}
+.entityTitle{padding:12px 16px;font-size:24px;font-weight:500;text-align:center;white-space:nowrap}
+.entity :global(.react-flow__handle){width:8px;height:8px;background:#fff;border:1.5px solid #9aa8b8}
+.canvas :global(.react-flow__edge.selected .react-flow__edge-path){stroke-width:3.5!important}
+.sidebar{flex:0 0 min(48%,720px);min-width:340px;overflow:auto;background:white;border-left:1px solid #dce1e8;padding:16px}
+.sidebarHeader{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;overflow-wrap:anywhere}
+.sidebar article{padding:0;margin:0;min-width:0}.sidebar :global(.cm-editor){font-size:12px}
+.sidebar [role="tabpanel"]{padding-top:6px}
+.sidebar [role="tab"]{padding-top:6px;padding-bottom:6px}
+.message{position:absolute;top:16px;left:16px;padding:12px;background:white;border:1px solid #dce1e8;border-radius:8px;max-width:80%}
+@media(max-width:767px){.sidebar{position:absolute;inset:0;z-index:10;min-width:0}.workspace{min-height:480px}}
+
+.nodeToolbar button{font-size:12px}
+
+/* Compact documentation inside the Flow details panel. */
+.sidebar article{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.sidebar article code{font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.sidebar article pre code{white-space:pre}
+.sidebar article h1,.sidebar article h2{font-size:18px}
+.sidebar article h3{font-size:16px}
+.sidebar article h4,.sidebar article h5,.sidebar article h6{font-size:14px}
+.sidebar article table{width:100%;min-width:0;table-layout:fixed}
+.sidebar article th,.sidebar article td{padding:8px;min-width:0;white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+.sidebar article table:has(th:nth-child(4)) th:nth-child(1){width:26%}
+.sidebar article table:has(th:nth-child(4)) th:nth-child(2){width:17%}
+.sidebar article table:has(th:nth-child(4)) th:nth-child(3){width:23%}
+.sidebar article table:has(th:nth-child(4)) th:nth-child(4){width:34%}

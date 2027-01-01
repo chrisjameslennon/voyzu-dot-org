@@ -1,0 +1,463 @@
+/* Website prototype layout and overrides; base tokens and typography come from @voyzu/style. */
+:where(.voyzu-website.website-getting-started) .contentTitle {
+  color: var(--voyzu-color-text-heading);
+}
+
+:where(.voyzu-website.website-getting-started) .headingByline {
+  font-size: var(--voyzu-font-size-subheading);
+  color: var(--voyzu-color-text-caption);
+}
+
+:where(.voyzu-website.website-getting-started) .bodyText {
+  color: var(--voyzu-color-text-caption);
+}
+
+:where(.voyzu-website.website-getting-started) .subsectionHeading {
+  font-size: 1.2rem;
+}
+
+:where(.voyzu-website.website-getting-started) * {
+  box-sizing: border-box
+}
+
+:where(.voyzu-website.website-getting-started) {
+  scroll-behavior: smooth
+}
+
+:where(.voyzu-website.website-getting-started) {
+  background: var(--voyzu-color-surface);
+  color: var(--voyzu-color-text);
+  font-family: var(--voyzu-font-family);
+  font-size: var(--voyzu-font-size-body);
+  font-weight: var(--voyzu-font-weight-body);
+  line-height: var(--voyzu-line-height-body)
+}
+
+:where(.voyzu-website.website-getting-started) a {
+  color: inherit;
+  text-decoration: none
+}
+
+:where(.voyzu-website.website-getting-started) a:hover {
+  text-decoration: underline
+}
+
+:where(.voyzu-website.website-getting-started) button {
+  font: inherit;
+  cursor: pointer
+}
+
+:where(.voyzu-website.website-getting-started) a:focus-visible, :where(.voyzu-website.website-getting-started) button:focus-visible {
+  outline: 3px solid var(--voyzu-color-primary-focus-ring);
+  outline-offset: 4px
+}
+
+:where(.voyzu-website.website-getting-started) h1, :where(.voyzu-website.website-getting-started) h2, :where(.voyzu-website.website-getting-started) h3 {
+  font-family: var(--voyzu-font-family-heading);
+  color: var(--voyzu-color-text-heading);
+  line-height: var(--voyzu-line-height-heading);
+  margin: 0;
+  font-weight: var(--voyzu-font-weight-heading)
+}
+
+:where(.voyzu-website.website-getting-started) p {
+  margin: 0
+}
+
+/* Header (matches VoyzuHomepage) */
+
+:where(.voyzu-website.website-getting-started) .header {
+  border-bottom: 1px solid var(--voyzu-color-surface-border);
+  background: var(--voyzu-color-surface);
+  position: relative;
+  z-index: 2
+}
+
+:where(.voyzu-website.website-getting-started) .header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  gap: 1rem
+}
+
+:where(.voyzu-website.website-getting-started) .logo {
+  display: inline-flex;
+  align-items: center
+}
+
+:where(.voyzu-website.website-getting-started) .logo img {
+  display: block;
+  height: 30px;
+  width: auto
+}
+
+:where(.voyzu-website.website-getting-started) .footer .logo img {
+  height: 24px
+}
+
+:where(.voyzu-website.website-getting-started) nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem,3vw,2rem);
+  font-size: var(--voyzu-font-size-body);
+  font-weight: var(--voyzu-font-weight-heading)
+}
+
+:where(.voyzu-website.website-getting-started) nav a.active {
+  color: #c9320c
+}
+
+:where(.voyzu-website.website-getting-started) .github {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px
+}
+
+:where(.voyzu-website.website-getting-started) .github svg {
+  width: 23px;
+  height: 23px;
+  fill: currentColor
+}
+
+/* Basic top tabs bar */
+
+:where(.voyzu-website.website-getting-started) .subnav {
+  border-bottom: 1px solid var(--voyzu-color-surface-border);
+  background: var(--voyzu-color-surface)
+}
+
+:where(.voyzu-website.website-getting-started) .tabs {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  overflow-x: auto
+}
+
+:where(.voyzu-website.website-getting-started) .tab {
+  display: inline-flex;
+  align-items: center;
+  padding: .9rem 0;
+  font-size: var(--voyzu-font-size-body);
+  font-weight: 500;
+  color: var(--voyzu-color-text-caption);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap
+}
+
+:where(.voyzu-website.website-getting-started) .tab:hover {
+  color: var(--voyzu-color-text-heading);
+  text-decoration: none
+}
+
+:where(.voyzu-website.website-getting-started) .tab[aria-current="page"] {
+  color: var(--voyzu-color-text-heading);
+  font-weight: 600;
+  border-bottom-color: var(--voyzu-color-brand)
+}
+
+/* Main content */
+
+:where(.voyzu-website.website-getting-started) main {
+  flex: 1;
+  padding: 3rem 0 4.5rem
+}
+
+:where(.voyzu-website.website-getting-started) .doc-shell {
+  max-width: 780px
+}
+
+:where(.voyzu-website.website-getting-started) .doc-head {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--voyzu-color-surface-border)
+}
+
+:where(.voyzu-website.website-getting-started) .doc-head .fieldLabel {
+  color: #c9320c;
+  display: block;
+  margin-bottom: .65rem
+}
+
+:where(.voyzu-website.website-getting-started) .doc-head .pageTitle {
+  letter-spacing: -.03em;
+  margin-bottom: .9rem
+}
+
+:where(.voyzu-website.website-getting-started) .doc-head .headingByline {
+  max-width: 65ch
+}
+
+:where(.voyzu-website.website-getting-started) .step {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--voyzu-color-surface-border)
+}
+
+:where(.voyzu-website.website-getting-started) .step-title {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin-bottom: .65rem
+}
+
+:where(.voyzu-website.website-getting-started) .step-num {
+  font-family: var(--voyzu-font-family-heading);
+  font-size: .8rem;
+  font-weight: 700;
+  color: #c9320c;
+  letter-spacing: .04em
+}
+
+:where(.voyzu-website.website-getting-started) .step .bodyText {
+  max-width: 66ch;
+  margin-bottom: 1rem
+}
+
+:where(.voyzu-website.website-getting-started) .os-tabs {
+  display: inline-flex;
+  gap: .25rem;
+  padding: .25rem;
+  background: var(--voyzu-color-surface-secondary);
+  border: 1px solid var(--voyzu-color-surface-border);
+  border-radius: var(--voyzu-radius-control);
+  margin: .25rem 0 .25rem
+}
+
+:where(.voyzu-website.website-getting-started) .os-tab {
+  border: 0;
+  background: transparent;
+  color: var(--voyzu-color-text-caption);
+  padding: .4rem .85rem;
+  border-radius: calc(var(--voyzu-radius-control) - 4px);
+  font-size: var(--voyzu-font-size-body-small);
+  font-weight: 500
+}
+
+:where(.voyzu-website.website-getting-started) .os-tab:hover {
+  color: var(--voyzu-color-text-heading)
+}
+
+:where(.voyzu-website.website-getting-started) .os-tab[aria-selected="true"] {
+  background: var(--voyzu-color-surface);
+  color: var(--voyzu-color-text-heading);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06)
+}
+
+:where(.voyzu-website.website-getting-started) [hidden] {
+  display: none !important
+}
+
+:where(.voyzu-website.website-getting-started) .prereq-note {
+  font-size: var(--voyzu-font-size-body-small);
+  color: var(--voyzu-color-text-caption);
+  margin-top: .5rem
+}
+
+:where(.voyzu-website.website-getting-started) .command {
+  background: #17191e;
+  color: #f1f3f5;
+  border: 1px solid #262932;
+  border-radius: var(--voyzu-radius-surface);
+  padding: .85rem 1.1rem;
+  margin: 1rem 0
+}
+
+:where(.voyzu-website.website-getting-started) .command-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  color: #bec4cf
+}
+
+:where(.voyzu-website.website-getting-started) .command .fieldLabel {
+  color: #bec4cf
+}
+
+:where(.voyzu-website.website-getting-started) .copy {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: var(--voyzu-radius-compact);
+  padding: .3rem .45rem;
+  display: inline-flex;
+  gap: .35rem;
+  align-items: center;
+  font-size: var(--voyzu-font-size-caption);
+  min-height: 30px
+}
+
+:where(.voyzu-website.website-getting-started) .copy:hover {
+  background: rgba(128,128,128,.15)
+}
+
+:where(.voyzu-website.website-getting-started) .copy svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6
+}
+
+:where(.voyzu-website.website-getting-started) pre {
+  margin: .55rem 0 .2rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: .85rem/1.75 ui-monospace,SFMono-Regular,Consolas,monospace
+}
+
+:where(.voyzu-website.website-getting-started) .tree {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .65rem 1.5rem;
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  background: var(--voyzu-color-surface-secondary);
+  border: 1px solid var(--voyzu-color-surface-border);
+  border-radius: var(--voyzu-radius-surface)
+}
+
+:where(.voyzu-website.website-getting-started) .tree-item {
+  font-size: var(--voyzu-font-size-body-small);
+  color: var(--voyzu-color-text-caption);
+  line-height: 1.5
+}
+
+:where(.voyzu-website.website-getting-started) .tree-item code {
+  font-family: ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size: .82rem;
+  color: var(--voyzu-color-text-heading);
+  font-weight: 600
+}
+
+/* Next references */
+
+:where(.voyzu-website.website-getting-started) .next-section {
+  padding-top: 2rem
+}
+
+:where(.voyzu-website.website-getting-started) .next-section .subsectionHeading {
+  margin-bottom: 1rem
+}
+
+:where(.voyzu-website.website-getting-started) .next-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1rem
+}
+
+:where(.voyzu-website.website-getting-started) .next-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 1.25rem;
+  border: 1px solid var(--voyzu-color-surface-border);
+  border-radius: var(--voyzu-radius-surface);
+  background: var(--voyzu-color-surface);
+  transition: border-color 150ms ease,background-color 150ms ease
+}
+
+:where(.voyzu-website.website-getting-started) .next-card:hover {
+  border-color: var(--voyzu-color-border-strong);
+  background: var(--voyzu-color-surface-muted);
+  text-decoration: none
+}
+
+:where(.voyzu-website.website-getting-started) .next-card strong {
+  display: block;
+  margin-bottom: .35rem;
+  font-family: var(--voyzu-font-family-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--voyzu-color-text-heading)
+}
+
+:where(.voyzu-website.website-getting-started) .next-card span {
+  font-size: var(--voyzu-font-size-body-small);
+  color: var(--voyzu-color-text-caption);
+  line-height: 1.5
+}
+
+:where(.voyzu-website.website-getting-started) .next-card .arrow {
+  font-family: var(--voyzu-font-family-heading);
+  font-size: var(--voyzu-font-size-body-small);
+  font-weight: 600;
+  color: #c9320c
+}
+
+/* Footer (matches VoyzuHomepage) */
+
+:where(.voyzu-website.website-getting-started) .footer {
+  border-top: 1px solid var(--voyzu-color-surface-border);
+  padding: 1.5rem 0;
+  background: var(--voyzu-color-surface)
+}
+
+:where(.voyzu-website.website-getting-started) .footer .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap
+}
+
+:where(.voyzu-website.website-getting-started) .footer small {
+  color: var(--voyzu-color-text-caption);
+  font-size: var(--voyzu-font-size-caption)
+}
+
+:where(.voyzu-website.website-getting-started) .footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem
+}
+
+:where(.voyzu-website.website-getting-started) .footer .github {
+  width: 28px;
+  height: 28px;
+  color: var(--voyzu-color-text-caption)
+}
+
+:where(.voyzu-website.website-getting-started) .footer .github:hover {
+  color: var(--voyzu-color-text-heading)
+}
+
+:where(.voyzu-website.website-getting-started) .footer .github svg {
+  width: 18px;
+  height: 18px
+}
+
+:where(.voyzu-website.website-getting-started) .skip {
+  position: absolute;
+  left: -9999px
+}
+
+:where(.voyzu-website.website-getting-started) .skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: white;
+  padding: 1rem;
+  z-index: 10
+}
+
+@media(max-width:767px){
+
+:where(.voyzu-website.website-getting-started) .header .wrap {
+  min-height: 64px
+}
+
+:where(.voyzu-website.website-getting-started) nav {
+  gap: .85rem
+}
+
+:where(.voyzu-website.website-getting-started) main {
+  padding: 2rem 0 3rem
+}
+
+:where(.voyzu-website.website-getting-started) .tree, :where(.voyzu-website.website-getting-started) .next-grid {
+  grid-template-columns: 1fr
+}
+}

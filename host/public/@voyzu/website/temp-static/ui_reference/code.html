@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en-NZ"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Voyzu UI Reference: public colour tokens, typography, layout, forms, patterns, and components from @voyzu/style.">
+  <title>UI Reference — Colors — Voyzu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/voyzu-tokens.css">
+  <link rel="stylesheet" href="../css/voyzu-typography.css">
+  <link rel="stylesheet" href="../css/ui-reference.css">
+  <script defer>
+document.addEventListener('click', event => {
+  const navBtn = event.target.closest('[data-panel]');
+  if (!navBtn) return;
+  const targetId = navBtn.getAttribute('data-panel');
+  const panel = document.getElementById(targetId);
+  if (!panel) return;
+  document.querySelectorAll('.side-item[data-panel]').forEach(el => {
+    el.classList.toggle('is-active', el === navBtn);
+    el.setAttribute('aria-current', el === navBtn ? 'page' : 'false');
+  });
+  document.querySelectorAll('.ref-panel').forEach(p => {
+    p.classList.toggle('is-visible', p.id === targetId);
+  });
+});
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="../voyzu_homepage/code.html" aria-label="Voyzu home">
+        <img src="../images/voyzu-3b3299e7.svg" alt="Voyzu" width="116" height="30">
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../applications/code.html">Applications</a>
+        <a href="../getting_started/code.html" class="active">Docs</a>
+        <a class="github" href="https://github.com/chrisjameslennon?tab=repositories" aria-label="GitHub repositories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="subnav">
+    <div class="wrap">
+      <nav class="tabs" aria-label="Documentation sections">
+        <a class="tab" href="../getting_started/code.html">Getting Started</a>
+        <a class="tab" href="../code_guide/code.html">Code Guide</a>
+        <a class="tab" href="../ui_reference/code.html" aria-current="page">UI Reference</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="docs-layout">
+    <aside class="sidebar" aria-label="UI Reference navigation">
+      <div class="side-group">
+        <div class="side-label">Getting Started</div>
+        <button type="button" class="side-item" data-panel="panel-importing">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 16-4-4 4-4m8 0 4 4-4 4m-5 4 2-16"></path></svg>
+          Importing references
+        </button>
+      </div>
+
+      <div class="side-group">
+        <div class="side-label">Styling</div>
+        <button type="button" class="side-item is-active" data-panel="panel-colors" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z"></path></svg>
+          Colors
+        </button>
+        <button type="button" class="side-item" data-panel="panel-typography">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"></path></svg>
+          Typography
+        </button>
+      </div>
+
+      <div class="side-group">
+        <div class="side-label">Layout</div>
+        <button type="button" class="side-item" data-panel="panel-colors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg>
+          Layout
+        </button>
+      </div>
+
+      <div class="side-group">
+        <div class="side-label">Forms</div>
+        <button type="button" class="side-item" data-panel="panel-colors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"></path></svg>
+          Form styling
+        </button>
+        <button type="button" class="side-item" data-panel="panel-colors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11 3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          Validation
+        </button>
+      </div>
+
+      <div class="side-group">
+        <div class="side-label">Patterns</div>
+        <button type="button" class="side-item" data-panel="panel-colors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h6"></path></svg>
+          Markdown styling
+        </button>
+        <button type="button" class="side-item" data-panel="panel-colors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 7H8l4-7z"></path><circle cx="17" cy="17" r="3"></circle><rect x="4" y="14" width="6" height="6" rx="1"></rect></svg>
+          Icons
+        </button>
+        <button type="button" class="side-item" data-panel="panel-colors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2"></rect><rect x="16" y="8" width="6" height="12" rx="1"></rect><path d="M6 18h6"></path></svg>
+          Responsive
+        </button>
+      </div>
+
+      <div class="side-group">
+        <div class="side-label">Components</div>
+        <button type="button" class="side-item" data-panel="panel-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+          Alert
+        </button>
+        <button type="button" class="side-item" data-panel="panel-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"></path><circle cx="7" cy="7" r="1"></circle></svg>
+          Badge
+        </button>
+        <button type="button" class="side-item" data-panel="panel-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="18" cy="12" r="1.5"></circle></svg>
+          Breadcrumbs
+        </button>
+        <button type="button" class="side-item" data-panel="panel-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="4"></rect><path d="M8 12h8"></path></svg>
+          Button
+        </button>
+        <button type="button" class="side-item" data-panel="panel-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="m9 12 2 2 4-4"></path></svg>
+          Checkbox
+        </button>
+      </div>
+    </aside>
+
+    <main id="main" class="doc-main">
+      <!-- Colors Panel (Default active, matching screenshot) -->
+      <div id="panel-colors" class="ref-panel is-visible">
+        <span class="eyebrow">CSS Variables</span>
+        <h1 class="pageTitle">Colors</h1>
+        <p class="lead">Public colour tokens from <code class="inline">@voyzu/style/tokens.css</code>, grouped by the same sections as the source file.</p>
+        <p class="helper">Use these variable names directly in CSS as <code class="inline">var(--voyzu-color-...)</code>.</p>
+        <hr class="doc-divider">
+
+        <section class="token-group" aria-labelledby="group-brand">
+          <h2 id="group-brand" class="token-group-title">Brand / Primary Actions</h2>
+          <div class="token-list">
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-brand</code>
+              <span class="token-preview" style="color:#c9320c">Primary brand accent</span>
+              <div class="token-swatch" style="background:#eb3f17" aria-hidden="true"></div>
+              <code class="token-value">#eb3f17</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-brand-hover</code>
+              <span class="token-preview" style="color:#b52c0b">Hover state accent</span>
+              <div class="token-swatch" style="background:#d4360f" aria-hidden="true"></div>
+              <code class="token-value">#d4360f</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-brand-soft</code>
+              <span class="token-preview" style="color:var(--voyzu-color-text-label)">Soft highlight tint</span>
+              <div class="token-swatch" style="background:rgba(235, 63, 23, 0.1)" aria-hidden="true"></div>
+              <code class="token-value">rgba(235, 63, 23, 0.1)</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-brand-subtle</code>
+              <span class="token-preview" style="color:var(--voyzu-color-text-label)">Subtle surface wash</span>
+              <div class="token-swatch" style="background:rgba(235, 63, 23, 0.05)" aria-hidden="true"></div>
+              <code class="token-value">rgba(235, 63, 23, 0.05)</code>
+            </div>
+          </div>
+        </section>
+
+        <section class="token-group" aria-labelledby="group-surfaces">
+          <h2 id="group-surfaces" class="token-group-title">App Surfaces</h2>
+          <div class="token-list">
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-background</code>
+              <span class="token-preview" style="color:var(--voyzu-color-text-label)">Page canvas ground</span>
+              <div class="token-swatch" style="background:#f8f6f6" aria-hidden="true"></div>
+              <code class="token-value">#f8f6f6</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-surface</code>
+              <span class="token-preview" style="color:var(--voyzu-color-text-label)">Elevated card surface</span>
+              <div class="token-swatch" style="background:#fff" aria-hidden="true"></div>
+              <code class="token-value">#fff</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-surface-secondary</code>
+              <span class="token-preview" style="color:var(--voyzu-color-text-label)">Secondary panel fill</span>
+              <div class="token-swatch" style="background:oklch(96.7% 0.003 264.542)" aria-hidden="true"></div>
+              <code class="token-value">oklch(96.7% 0.003 264.542)</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-surface-muted</code>
+              <span class="token-preview" style="color:var(--voyzu-color-text-label)">Muted table row</span>
+              <div class="token-swatch" style="background:oklch(98.5% 0.002 247.839)" aria-hidden="true"></div>
+              <code class="token-value">oklch(98.5% 0.002 247.839)</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-surface-border</code>
+              <span class="token-preview" style="color:var(--voyzu-color-text-label)">Divider and card stroke</span>
+              <div class="token-swatch" style="background:oklch(92.8% 0.006 264.531)" aria-hidden="true"></div>
+              <code class="token-value">oklch(92.8% 0.006 264.531)</code>
+            </div>
+          </div>
+        </section>
+
+        <section class="token-group" aria-labelledby="group-text">
+          <h2 id="group-text" class="token-group-title">Text &amp; Borders</h2>
+          <div class="token-list">
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-text-heading</code>
+              <span class="token-preview" style="color:oklch(21% 0.034 264.665);font-weight:600">Page &amp; section heading</span>
+              <div class="token-swatch" style="background:oklch(21% 0.034 264.665)" aria-hidden="true"></div>
+              <code class="token-value">oklch(21% 0.034 264.665)</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-text</code>
+              <span class="token-preview" style="color:oklch(27.8% 0.033 256.848)">Default body copy</span>
+              <div class="token-swatch" style="background:oklch(27.8% 0.033 256.848)" aria-hidden="true"></div>
+              <code class="token-value">oklch(27.8% 0.033 256.848)</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-text-caption</code>
+              <span class="token-preview" style="color:oklch(44.6% 0.03 256.802)">Supporting caption text</span>
+              <div class="token-swatch" style="background:oklch(44.6% 0.03 256.802)" aria-hidden="true"></div>
+              <code class="token-value">oklch(44.6% 0.03 256.802)</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-text-inverse</code>
+              <span class="token-preview on-dark">Inverse on dark</span>
+              <div class="token-swatch" style="background:#fff" aria-hidden="true"></div>
+              <code class="token-value">#fff</code>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Importing References Panel -->
+      <div id="panel-importing" class="ref-panel">
+        <span class="eyebrow">Getting Started</span>
+        <h1 class="pageTitle">Importing references</h1>
+        <p class="lead">Import <code class="inline">@voyzu/style/tokens.css</code> and component modules directly in your application entry point.</p>
+        <hr class="doc-divider">
+        <div class="command">
+          <div class="command-head">
+            <span class="fieldLabel">app.ts</span>
+          </div>
+          <pre><code>import &#39;@voyzu/style/tokens.css&#39;;
+import typography from &#39;@voyzu/style/typography.module.css&#39;;
+import { Button, Alert, Badge } from &#39;@voyzu/ui&#39;;</code></pre>
+        </div>
+      </div>
+
+      <!-- Typography Panel -->
+      <div id="panel-typography" class="ref-panel">
+        <span class="eyebrow">Styling</span>
+        <h1 class="pageTitle">Typography</h1>
+        <p class="lead">Role-based typography classes from <code class="inline">@voyzu/style/typography.module.css</code> using Manrope for headings and Inter for body copy.</p>
+        <hr class="doc-divider">
+        <div class="token-list">
+          <div class="token-row">
+            <code class="token-name">.pageTitle</code>
+            <span class="token-preview" style="font-family:var(--voyzu-font-family-heading);font-weight:700;font-size:1.35rem;color:var(--voyzu-color-text-heading)">Page Heading</span>
+            <span class="token-value">Manrope 700</span>
+            <code class="token-value">--voyzu-font-size-page-title</code>
+          </div>
+          <div class="token-row">
+            <code class="token-name">.bodyText</code>
+            <span class="token-preview" style="color:var(--voyzu-color-text-caption)">Standard body copy</span>
+            <span class="token-value">Inter 400</span>
+            <code class="token-value">--voyzu-font-size-body</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Button Component Panel -->
+      <div id="panel-button" class="ref-panel">
+        <span class="eyebrow">Components</span>
+        <h1 class="pageTitle">Button</h1>
+        <p class="lead">Standard action triggers built on Voyzu control radius and semantic surface tokens.</p>
+        <hr class="doc-divider">
+        <div class="demo-card">
+          <button type="button" class="btn-brand">Primary Action</button>
+          <button type="button" class="btn-soft">Soft Brand</button>
+          <button type="button" class="btn-secondary">Secondary</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <a class="logo" href="../voyzu_homepage/code.html" aria-label="Voyzu home">
+        <img src="../images/voyzu-3b3299e7.svg" alt="Voyzu" width="93" height="24">
+      </a>
+      <div class="footer-links">
+        <small><a href="../applications/code.html">Applications</a> · <a href="../code_guide/code.html">Documentation</a></small>
+        <a class="github" href="https://github.com/chrisjameslennon?tab=repositories" aria-label="GitHub repositories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

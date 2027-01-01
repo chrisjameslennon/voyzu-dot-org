@@ -1,0 +1,626 @@
+<!DOCTYPE html><html lang="en-NZ"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Voyzu UI Reference: public colour tokens, typography, layout, forms, patterns, and components from @voyzu/style.">
+  <title>UI Reference — Colors — Voyzu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+  <style data-stitch-css-vh="9c8b120325407a5b===
+/* Default theme from @voyzu/style tokens.css */
+:root {
+  --voyzu-color-brand: #eb3f17;
+  --voyzu-color-brand-hover: #d4360f;
+  --voyzu-color-brand-soft: rgba(235, 63, 23, 0.1);
+  --voyzu-color-brand-subtle: rgba(235, 63, 23, 0.05);
+
+  --voyzu-color-background: #f8f6f6;
+  --voyzu-color-surface: #fff;
+  --voyzu-color-surface-secondary: oklch(96.7% 0.003 264.542);
+  --voyzu-color-surface-muted: oklch(98.5% 0.002 247.839);
+  --voyzu-color-surface-border: oklch(92.8% 0.006 264.531);
+  --voyzu-color-overlay: color-mix(in oklab, #101219 50%, transparent);
+
+  --voyzu-color-text: oklch(27.8% 0.033 256.848);
+  --voyzu-color-text-heading: oklch(21% 0.034 264.665);
+  --voyzu-color-text-label: oklch(37.3% 0.034 259.733);
+  --voyzu-color-text-caption: oklch(44.6% 0.03 256.802);
+  --voyzu-color-text-secondary: oklch(55.1% 0.027 264.364);
+  --voyzu-color-text-tertiary: oklch(70.7% 0.022 261.325);
+  --voyzu-color-text-inverse: #fff;
+
+  --voyzu-color-link: oklch(54.6% 0.245 262.881);
+  --voyzu-color-link-hover: oklch(48.8% 0.243 264.376);
+
+  --voyzu-color-border: oklch(92.8% 0.006 264.531);
+  --voyzu-color-border-strong: oklch(87.2% 0.01 258.338);
+
+  --voyzu-color-primary-surface: oklch(97% 0.014 254.604);
+  --voyzu-color-primary-focus-ring: oklch(70.7% 0.165 254.624);
+  --voyzu-color-primary-base: oklch(62.3% 0.214 259.815);
+
+  --voyzu-color-success: oklch(62.7% 0.194 149.214);
+  --voyzu-color-warning: oklch(64.6% 0.222 41.116);
+  --voyzu-color-danger: oklch(57.7% 0.245 27.325);
+
+  --voyzu-shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --voyzu-radius-compact: 0.375rem;
+  --voyzu-radius-control: 0.75rem;
+  --voyzu-radius-surface: 0.75rem;
+  --voyzu-radius-pill: 9999px;
+
+  --voyzu-font-family: &#34;Inter&#34;, sans-serif;
+  --voyzu-font-family-heading: &#34;Manrope&#34;, sans-serif;
+
+  --voyzu-font-size-page-title: round(calc(round(calc(round(calc(round(calc(1rem * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px);
+  --voyzu-font-size-page-title-tablet: 1.75rem;
+  --voyzu-font-size-page-title-mobile: round(calc(1rem * 1.125 * 1.125), 1px);
+  --voyzu-font-size-content-title: round(calc(round(calc(round(calc(1rem * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px);
+  --voyzu-font-size-body: round(calc(1rem / 1.125), 1px);
+  --voyzu-font-size-caption: round(calc(round(calc(1rem / 1.125), 1px) / 1.125), 1px);
+  --voyzu-font-size-field-label: round(calc(round(calc(round(calc(1rem / 1.125), 1px) / 1.125), 1px) / 1.125), 1px);
+
+  --voyzu-font-weight-page-title: 700;
+  --voyzu-font-weight-heading: 600;
+  --voyzu-font-weight-body: 400;
+
+  --voyzu-line-height-heading: 1.2;
+  --voyzu-line-height-body: 1.6;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;background:var(--voyzu-color-background);color:var(--voyzu-color-text);font-family:var(--voyzu-font-family);font-size:var(--voyzu-font-size-body);font-weight:var(--voyzu-font-weight-body);line-height:var(--voyzu-line-height-body)}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--voyzu-color-primary-focus-ring);outline-offset:4px}
+h1,h2,h3{font-family:var(--voyzu-font-family-heading);color:var(--voyzu-color-text-heading);line-height:var(--voyzu-line-height-heading);margin:0;font-weight:var(--voyzu-font-weight-heading)}
+p{margin:0}
+.wrap{width:min(100% - 3rem,1080px);margin-inline:auto}
+
+/* Header */
+.header{border-bottom:1px solid var(--voyzu-color-surface-border);background:var(--voyzu-color-surface);position:relative;z-index:2}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:1rem}
+.logo{display:inline-flex;align-items:center}
+.logo img{display:block;height:30px;width:auto}
+.footer .logo img{height:24px}
+nav{display:flex;align-items:center;gap:clamp(1rem,3vw,2rem);font-size:var(--voyzu-font-size-body);font-weight:var(--voyzu-font-weight-heading)}
+nav a.active{color:#c9320c}
+.github{display:grid;place-items:center;width:40px;height:40px}
+.github svg{width:23px;height:23px;fill:currentColor}
+
+/* Subnav Tabs */
+.subnav{border-bottom:1px solid var(--voyzu-color-surface-border);background:var(--voyzu-color-surface)}
+.tabs{display:flex;align-items:center;gap:1.75rem;overflow-x:auto}
+.tab{display:inline-flex;align-items:center;padding:.9rem 0;font-size:var(--voyzu-font-size-body);font-weight:500;color:var(--voyzu-color-text-caption);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab:hover{color:var(--voyzu-color-text-heading);text-decoration:none}
+.tab[aria-current=&#34;page&#34;]{color:var(--voyzu-color-text-heading);font-weight:600;border-bottom-color:var(--voyzu-color-brand)}
+
+/* Two-column docs layout */
+.docs-layout{flex:1;display:grid;grid-template-columns:256px minmax(0,1fr);min-height:0}
+.sidebar{background:#f3f4f6;border-right:1px solid var(--voyzu-color-surface-border);padding:1.25rem .75rem 2.5rem}
+.side-group{margin-bottom:1.25rem}
+.side-label{padding:.25rem .65rem .4rem;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#525a66}
+.side-item{display:flex;align-items:center;gap:.55rem;width:100%;text-align:left;background:transparent;border:0;padding:.45rem .65rem;border-radius:var(--voyzu-radius-compact);font-size:.86rem;font-weight:500;color:var(--voyzu-color-text-label);transition:background .15s ease}
+.side-item:hover{background:rgba(0,0,0,.04);text-decoration:none}
+.side-item svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;color:#525a66}
+.side-item.is-active{background:var(--voyzu-color-surface);color:#c9320c;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06);border:1px solid var(--voyzu-color-border)}
+.side-item.is-active svg{color:#c9320c}
+
+/* Main UI Reference content */
+.doc-main{padding:2.5rem clamp(1.5rem,5vw,4.5rem) 4rem;max-width:940px}
+.eyebrow{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c9320c;margin-bottom:.45rem}
+.pageTitle{font-family:var(--voyzu-font-family-heading);font-size:var(--voyzu-font-size-page-title);font-weight:var(--voyzu-font-weight-page-title);color:var(--voyzu-color-text-heading);line-height:var(--voyzu-line-height-heading);letter-spacing:-.03em;margin-bottom:.65rem}
+.lead{font-size:1rem;color:var(--voyzu-color-text-caption);line-height:1.55;max-width:62ch;margin-bottom:.65rem}
+.helper{font-size:.86rem;color:var(--voyzu-color-text-caption);margin-bottom:0}
+.doc-main code.inline{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;background:rgba(0,0,0,.05);padding:.1rem .35rem;border-radius:4px;color:var(--voyzu-color-text-heading)}
+.doc-divider{border:0;border-top:1px solid var(--voyzu-color-border);margin:1.5rem 0 2rem}
+
+/* Token Groups &amp; Rows (matching screenshot) */
+.token-group{margin-bottom:2.25rem}
+.token-group-title{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--voyzu-color-text-caption);margin-bottom:.9rem}
+.token-list{display:flex;flex-direction:column;gap:.7rem}
+.token-row{display:grid;grid-template-columns:minmax(220px,1.25fr) minmax(130px,.85fr) minmax(130px,.8fr) minmax(160px,.95fr);align-items:center;gap:1rem;background:#efeded;border:1px solid #e4e1e1;border-radius:.7rem;padding:.7rem 1rem}
+.token-name{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.82rem;font-weight:500;color:var(--voyzu-color-text-heading);word-break:break-word}
+.token-preview{font-size:.82rem;font-weight:500;line-height:1.35}
+.token-preview.on-dark{background:#1c212b;color:#fff;padding:.3rem .55rem;border-radius:6px;display:inline-block;width:fit-content}
+.token-swatch{height:44px;border-radius:4px;border:1px solid rgba(0,0,0,.08)}
+.token-value{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.8rem;color:var(--voyzu-color-text-label);word-break:break-word}
+
+/* Secondary panels (for interactive sidebar tabs) */
+.ref-panel{display:none}
+.ref-panel.is-visible{display:block}
+.command{background:#17191e;color:#f1f3f5;border:1px solid #262932;border-radius:var(--voyzu-radius-surface);padding:.9rem 1.15rem;margin:.75rem 0 1.5rem}
+.command-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#bec4cf}
+.fieldLabel{font-size:var(--voyzu-font-size-field-label);font-weight:600;color:#bec4cf;text-transform:uppercase;letter-spacing:.05em}
+pre{margin:.55rem 0 .2rem;white-space:pre-wrap;overflow-wrap:anywhere;font:.84rem/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+
+.demo-card{background:var(--voyzu-color-surface);border:1px solid var(--voyzu-color-border);border-radius:var(--voyzu-radius-surface);padding:1.25rem;display:flex;flex-wrap:wrap;gap:.85rem;align-items:center;margin:.75rem 0 1.5rem}
+.btn-brand{background:#c9320c;color:#fff;border:0;border-radius:var(--voyzu-radius-control);padding:.55rem 1.15rem;font-weight:600;font-size:.88rem}
+.btn-secondary{background:var(--voyzu-color-surface);color:var(--voyzu-color-text-heading);border:1px solid var(--voyzu-color-border-strong);border-radius:var(--voyzu-radius-control);padding:.55rem 1.15rem;font-weight:500;font-size:.88rem}
+.btn-soft{background:var(--voyzu-color-brand-soft);color:#b02a09;border:1px solid rgba(201,50,12,.25);border-radius:var(--voyzu-radius-control);padding:.55rem 1.15rem;font-weight:600;font-size:.88rem}
+
+/* Footer */
+.footer{border-top:1px solid var(--voyzu-color-surface-border);padding:1.5rem 0;background:var(--voyzu-color-surface)}
+.footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.footer small{color:var(--voyzu-color-text-caption);font-size:var(--voyzu-font-size-caption)}
+.footer-links{display:inline-flex;align-items:center;gap:.85rem}
+.footer .github{width:28px;height:28px;color:var(--voyzu-color-text-caption)}
+.footer .github:hover{color:var(--voyzu-color-text-heading)}
+.footer .github svg{width:18px;height:18px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:white;padding:1rem;z-index:10}
+
+@media(max-width:900px){
+  .docs-layout{grid-template-columns:1fr}
+  .sidebar{border-right:0;border-bottom:1px solid var(--voyzu-color-surface-border)}
+  .token-row{grid-template-columns:1fr 1fr;gap:.65rem}
+}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 2rem)}
+  .header .wrap{min-height:64px}
+  nav{gap:.85rem}
+  .token-row{grid-template-columns:1fr}
+}
+  ">
+/* Default theme from @voyzu/style tokens.css */
+:root {
+  --voyzu-color-brand: #eb3f17;
+  --voyzu-color-brand-hover: #d4360f;
+  --voyzu-color-brand-soft: rgba(235, 63, 23, 0.1);
+  --voyzu-color-brand-subtle: rgba(235, 63, 23, 0.05);
+
+  --voyzu-color-background: #f8f6f6;
+  --voyzu-color-surface: #fff;
+  --voyzu-color-surface-secondary: oklch(96.7% 0.003 264.542);
+  --voyzu-color-surface-muted: oklch(98.5% 0.002 247.839);
+  --voyzu-color-surface-border: oklch(92.8% 0.006 264.531);
+  --voyzu-color-overlay: color-mix(in oklab, #101219 50%, transparent);
+
+  --voyzu-color-text: oklch(27.8% 0.033 256.848);
+  --voyzu-color-text-heading: oklch(21% 0.034 264.665);
+  --voyzu-color-text-label: oklch(37.3% 0.034 259.733);
+  --voyzu-color-text-caption: oklch(44.6% 0.03 256.802);
+  --voyzu-color-text-secondary: oklch(55.1% 0.027 264.364);
+  --voyzu-color-text-tertiary: oklch(70.7% 0.022 261.325);
+  --voyzu-color-text-inverse: #fff;
+
+  --voyzu-color-link: oklch(54.6% 0.245 262.881);
+  --voyzu-color-link-hover: oklch(48.8% 0.243 264.376);
+
+  --voyzu-color-border: oklch(92.8% 0.006 264.531);
+  --voyzu-color-border-strong: oklch(87.2% 0.01 258.338);
+
+  --voyzu-color-primary-surface: oklch(97% 0.014 254.604);
+  --voyzu-color-primary-focus-ring: oklch(70.7% 0.165 254.624);
+  --voyzu-color-primary-base: oklch(62.3% 0.214 259.815);
+
+  --voyzu-color-success: oklch(62.7% 0.194 149.214);
+  --voyzu-color-warning: oklch(64.6% 0.222 41.116);
+  --voyzu-color-danger: oklch(57.7% 0.245 27.325);
+
+  --voyzu-shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --voyzu-radius-compact: 0.375rem;
+  --voyzu-radius-control: 0.75rem;
+  --voyzu-radius-surface: 0.75rem;
+  --voyzu-radius-pill: 9999px;
+
+  --voyzu-font-family: "Inter", sans-serif;
+  --voyzu-font-family-heading: "Manrope", sans-serif;
+
+  --voyzu-font-size-page-title: round(calc(round(calc(round(calc(round(calc(1rem * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px);
+  --voyzu-font-size-page-title-tablet: 1.75rem;
+  --voyzu-font-size-page-title-mobile: round(calc(1rem * 1.125 * 1.125), 1px);
+  --voyzu-font-size-content-title: round(calc(round(calc(round(calc(1rem * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px);
+  --voyzu-font-size-body: round(calc(1rem / 1.125), 1px);
+  --voyzu-font-size-caption: round(calc(round(calc(1rem / 1.125), 1px) / 1.125), 1px);
+  --voyzu-font-size-field-label: round(calc(round(calc(round(calc(1rem / 1.125), 1px) / 1.125), 1px) / 1.125), 1px);
+
+  --voyzu-font-weight-page-title: 700;
+  --voyzu-font-weight-heading: 600;
+  --voyzu-font-weight-body: 400;
+
+  --voyzu-line-height-heading: 1.2;
+  --voyzu-line-height-body: 1.6;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:1024px;display:flex;flex-direction:column;overflow-x:hidden;background:var(--voyzu-color-background);color:var(--voyzu-color-text);font-family:var(--voyzu-font-family);font-size:var(--voyzu-font-size-body);font-weight:var(--voyzu-font-weight-body);line-height:var(--voyzu-line-height-body)}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--voyzu-color-primary-focus-ring);outline-offset:4px}
+h1,h2,h3{font-family:var(--voyzu-font-family-heading);color:var(--voyzu-color-text-heading);line-height:var(--voyzu-line-height-heading);margin:0;font-weight:var(--voyzu-font-weight-heading)}
+p{margin:0}
+.wrap{width:min(100% - 3rem,1080px);margin-inline:auto}
+
+/* Header */
+.header{border-bottom:1px solid var(--voyzu-color-surface-border);background:var(--voyzu-color-surface);position:relative;z-index:2}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:1rem}
+.logo{display:inline-flex;align-items:center}
+.logo img{display:block;height:30px;width:auto}
+.footer .logo img{height:24px}
+nav{display:flex;align-items:center;gap:clamp(1rem,3vw,2rem);font-size:var(--voyzu-font-size-body);font-weight:var(--voyzu-font-weight-heading)}
+nav a.active{color:#c9320c}
+.github{display:grid;place-items:center;width:40px;height:40px}
+.github svg{width:23px;height:23px;fill:currentColor}
+
+/* Subnav Tabs */
+.subnav{border-bottom:1px solid var(--voyzu-color-surface-border);background:var(--voyzu-color-surface)}
+.tabs{display:flex;align-items:center;gap:1.75rem;overflow-x:auto}
+.tab{display:inline-flex;align-items:center;padding:.9rem 0;font-size:var(--voyzu-font-size-body);font-weight:500;color:var(--voyzu-color-text-caption);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab:hover{color:var(--voyzu-color-text-heading);text-decoration:none}
+.tab[aria-current="page"]{color:var(--voyzu-color-text-heading);font-weight:600;border-bottom-color:var(--voyzu-color-brand)}
+
+/* Two-column docs layout */
+.docs-layout{flex:1;display:grid;grid-template-columns:256px minmax(0,1fr);min-height:0}
+.sidebar{background:#f3f4f6;border-right:1px solid var(--voyzu-color-surface-border);padding:1.25rem .75rem 2.5rem}
+.side-group{margin-bottom:1.25rem}
+.side-label{padding:.25rem .65rem .4rem;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#525a66}
+.side-item{display:flex;align-items:center;gap:.55rem;width:100%;text-align:left;background:transparent;border:0;padding:.45rem .65rem;border-radius:var(--voyzu-radius-compact);font-size:.86rem;font-weight:500;color:var(--voyzu-color-text-label);transition:background .15s ease}
+.side-item:hover{background:rgba(0,0,0,.04);text-decoration:none}
+.side-item svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;color:#525a66}
+.side-item.is-active{background:var(--voyzu-color-surface);color:#c9320c;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06);border:1px solid var(--voyzu-color-border)}
+.side-item.is-active svg{color:#c9320c}
+
+/* Main UI Reference content */
+.doc-main{padding:2.5rem clamp(1.5rem,5vw,4.5rem) 4rem;max-width:940px}
+.eyebrow{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c9320c;margin-bottom:.45rem}
+.pageTitle{font-family:var(--voyzu-font-family-heading);font-size:var(--voyzu-font-size-page-title);font-weight:var(--voyzu-font-weight-page-title);color:var(--voyzu-color-text-heading);line-height:var(--voyzu-line-height-heading);letter-spacing:-.03em;margin-bottom:.65rem}
+.lead{font-size:1rem;color:var(--voyzu-color-text-caption);line-height:1.55;max-width:62ch;margin-bottom:.65rem}
+.helper{font-size:.86rem;color:var(--voyzu-color-text-caption);margin-bottom:0}
+.doc-main code.inline{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;background:rgba(0,0,0,.05);padding:.1rem .35rem;border-radius:4px;color:var(--voyzu-color-text-heading)}
+.doc-divider{border:0;border-top:1px solid var(--voyzu-color-border);margin:1.5rem 0 2rem}
+
+/* Token Groups & Rows (matching screenshot) */
+.token-group{margin-bottom:2.25rem}
+.token-group-title{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--voyzu-color-text-caption);margin-bottom:.9rem}
+.token-list{display:flex;flex-direction:column;gap:.7rem}
+.token-row{display:grid;grid-template-columns:minmax(220px,1.25fr) minmax(130px,.85fr) minmax(130px,.8fr) minmax(160px,.95fr);align-items:center;gap:1rem;background:#efeded;border:1px solid #e4e1e1;border-radius:.7rem;padding:.7rem 1rem}
+.token-name{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.82rem;font-weight:500;color:var(--voyzu-color-text-heading);word-break:break-word}
+.token-preview{font-size:.82rem;font-weight:500;line-height:1.35}
+.token-preview.on-dark{background:#1c212b;color:#fff;padding:.3rem .55rem;border-radius:6px;display:inline-block;width:fit-content}
+.token-swatch{height:44px;border-radius:4px;border:1px solid rgba(0,0,0,.08)}
+.token-value{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.8rem;color:var(--voyzu-color-text-label);word-break:break-word}
+
+/* Secondary panels (for interactive sidebar tabs) */
+.ref-panel{display:none}
+.ref-panel.is-visible{display:block}
+.command{background:#17191e;color:#f1f3f5;border:1px solid #262932;border-radius:var(--voyzu-radius-surface);padding:.9rem 1.15rem;margin:.75rem 0 1.5rem}
+.command-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#bec4cf}
+.fieldLabel{font-size:var(--voyzu-font-size-field-label);font-weight:600;color:#bec4cf;text-transform:uppercase;letter-spacing:.05em}
+pre{margin:.55rem 0 .2rem;white-space:pre-wrap;overflow-wrap:anywhere;font:.84rem/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+
+.demo-card{background:var(--voyzu-color-surface);border:1px solid var(--voyzu-color-border);border-radius:var(--voyzu-radius-surface);padding:1.25rem;display:flex;flex-wrap:wrap;gap:.85rem;align-items:center;margin:.75rem 0 1.5rem}
+.btn-brand{background:#c9320c;color:#fff;border:0;border-radius:var(--voyzu-radius-control);padding:.55rem 1.15rem;font-weight:600;font-size:.88rem}
+.btn-secondary{background:var(--voyzu-color-surface);color:var(--voyzu-color-text-heading);border:1px solid var(--voyzu-color-border-strong);border-radius:var(--voyzu-radius-control);padding:.55rem 1.15rem;font-weight:500;font-size:.88rem}
+.btn-soft{background:var(--voyzu-color-brand-soft);color:#b02a09;border:1px solid rgba(201,50,12,.25);border-radius:var(--voyzu-radius-control);padding:.55rem 1.15rem;font-weight:600;font-size:.88rem}
+
+/* Footer */
+.footer{border-top:1px solid var(--voyzu-color-surface-border);padding:1.5rem 0;background:var(--voyzu-color-surface)}
+.footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.footer small{color:var(--voyzu-color-text-caption);font-size:var(--voyzu-font-size-caption)}
+.footer-links{display:inline-flex;align-items:center;gap:.85rem}
+.footer .github{width:28px;height:28px;color:var(--voyzu-color-text-caption)}
+.footer .github:hover{color:var(--voyzu-color-text-heading)}
+.footer .github svg{width:18px;height:18px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:white;padding:1rem;z-index:10}
+
+@media(max-width:900px){
+  .docs-layout{grid-template-columns:1fr}
+  .sidebar{border-right:0;border-bottom:1px solid var(--voyzu-color-surface-border)}
+  .token-row{grid-template-columns:1fr 1fr;gap:.65rem}
+}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 2rem)}
+  .header .wrap{min-height:64px}
+  nav{gap:.85rem}
+  .token-row{grid-template-columns:1fr}
+}
+  </style>
+  <script defer>
+document.addEventListener('click', event => {
+  const navBtn = event.target.closest('[data-panel]');
+  if (!navBtn) return;
+  const targetId = navBtn.getAttribute('data-panel');
+  const panel = document.getElementById(targetId);
+  if (!panel) return;
+  document.querySelectorAll('.side-item[data-panel]').forEach(el => {
+    el.classList.toggle('is-active', el === navBtn);
+    el.setAttribute('aria-current', el === navBtn ? 'page' : 'false');
+  });
+  document.querySelectorAll('.ref-panel').forEach(p => {
+    p.classList.toggle('is-visible', p.id === targetId);
+  });
+});
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="../voyzu-homepage/VoyzuHomepage.html" aria-label="Voyzu home">
+        <img src="data:image/svg+xml;base64,CgkJPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAzMDQ5LjkwMTY1MjU2NTgzNTMgNzg4LjQ0NjExMDU0MDIwMTMiIHdpZHRoPSIzMDQ5LjkwMTY1MjU2NTgzNTMiIGhlaWdodD0iNzg4LjQ0NjExMDU0MDIwMTMiPgoJCQkKCQkJPGcgdHJhbnNmb3JtPSJzY2FsZSgyLjQ5NTA4MjYyODI5MTc3NikgdHJhbnNsYXRlKDEwLCAxMCkiPgoJCQkJPGRlZnMgaWQ9IlN2Z2pzRGVmczExOTEiPjwvZGVmcz48ZyBpZD0iU3ZnanNHMTE5MiIgZmVhdHVyZUtleT0icm9vdCIgZmlsbD0iI2ZmZmZmZiIgdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsMSwwLDApIj48L2c+PGcgaWQ9IlN2Z2pzRzExOTMiIGZlYXR1cmVLZXk9InN5bWJvbDEiIGZpbGw9IiNlYjNmMTciIHRyYW5zZm9ybT0ibWF0cml4KDAuNjgwNDQzNTQ4Mzg3MDk2OCwwLDAsMC42ODA0NDM1NDgzODcwOTY4LDMsMjMuNTI1NjMzNzY1ODA1MTU0KSI+PGRlZnMgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48L2RlZnM+PGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Zz48cGF0aCBjbGFzcz0iZmlsMCIgZD0iTTI1IDMyM2M1OSwtOTEgODYsLTE1MyA4NCwtMjA1IC02MiwtMjYgLTgzLC00NyAtMTA5LC04MiA5Niw2MSAxNjUsODAgMjQ4LC0yNCAtMiwxNyAtMjgsNzEgLTc5LDEwNCA3LDgzIC0xNSwyMDYgLTU1LDI1MyA2LC00MSAyMiwtODcgOCwtMTQwIC0zOSw1MCAtODcsODEgLTk3LDk0eiIgc3R5bGU9ImZpbGw6ICNlYjNmMTc7Ij48L3BhdGg+PGNpcmNsZSBjbGFzcz0iZmlsMCIgdHJhbnNmb3JtPSJtYXRyaXgoMC4zNzAzNDUgLTAuMDQ4OTYwMyAwLjA0ODk2MDMgMC4zNzAzNDUgMTM3LjYxMSAzMS41MDk5KSIgcj0iODQiIHN0eWxlPSJmaWxsOiAjZWIzZjE3OyI+PC9jaXJjbGU+PC9nPjwvZz48L2c+PGcgaWQ9IlN2Z2pzRzExOTQiIGZlYXR1cmVLZXk9InRleHQxIiBmaWxsPSIjZWIzZjE3IiB0cmFuc2Zvcm09Im1hdHJpeCgxNCwwLDAsMTQsMTk3Ljk3NTA2NDc4NDI4ODQsLTMyLjk5OTk4NjY0ODU1OTU3KSI+PHBhdGggZD0iTTEzLjI2IDUgYzAuMjIgMCAwLjQ0IDAuMTIgMC41OCAwLjMgYzAuMTIgMC4yIDAuMTYgMC40NCAwLjA2IDAuNjYgbC01LjM4IDEzLjI4IGMtMC4xIDAuMjYgLTAuMzYgMC40NCAtMC42NCAwLjQ0IGwtMS43MiAwIGMtMC4zIDAgLTAuNTQgLTAuMTggLTAuNjYgLTAuNDQgbC01LjM4IC0xMy4yOCBjLTAuMDggLTAuMjIgLTAuMDYgLTAuNDYgMC4wOCAtMC42NiBjMC4xMiAtMC4xOCAwLjM0IC0wLjMgMC41OCAtMC4zIGwxLjY0IDAgYzAuMjggMCAwLjU0IDAuMTggMC42NCAwLjQ0IGwzLjk2IDkuOTQgbDMuOTQgLTkuOTQgYzAuMTIgLTAuMjYgMC4zNiAtMC40NCAwLjY2IC0wLjQ0IGwxLjY0IDAgeiBNMjIuMjQwMDAwMDAwMDAwMDAyIDUgYzIuMTYgMCAzLjk4IDAuNzQgNS4zOCAyLjIgYzEuMzYgMS40MiAyLjA2IDMuMiAyLjA2IDUuMyBzLTAuNyAzLjg4IC0yLjA2IDUuMyBjLTEuNCAxLjQ2IC0zLjIyIDIuMiAtNS4zOCAyLjIgcy0zLjk4IC0wLjc0IC01LjM4IC0yLjIgYy0xLjM2IC0xLjQyIC0yLjA2IC0zLjIgLTIuMDYgLTUuMyBzMC43IC0zLjg4IDIuMDYgLTUuMyBjMS40IC0xLjQ2IDMuMjIgLTIuMiA1LjM4IC0yLjIgeiBNMjIuMjQwMDAwMDAwMDAwMDAyIDE3LjE0IGMxLjQgMCAyLjQ4IC0wLjQ0IDMuMzIgLTEuMzIgYzAuODIgLTAuODYgMS4yMiAtMS45NiAxLjIyIC0zLjMyIHMtMC40IC0yLjQ0IC0xLjIyIC0zLjMyIGMtMC44NCAtMC44OCAtMS45MiAtMS4zMiAtMy4zMiAtMS4zMiBzLTIuNDggMC40NCAtMy4zMiAxLjMyIGMtMC44MiAwLjg4IC0xLjIyIDEuOTYgLTEuMjIgMy4zMiBzMC40IDIuNDYgMS4yMiAzLjMyIGMwLjg0IDAuODggMS45MiAxLjMyIDMuMzIgMS4zMiB6IE00My44IDUgYzAuMjYgMCAwLjUgMC4xNCAwLjYyIDAuMzggYzAuMTIgMC4yMiAwLjEgMC41IC0wLjA0IDAuNzIgbC01LjQ0IDcuODQgbDAgNS4wNCBjMCAwLjM4IC0wLjMyIDAuNyAtMC43IDAuNyBsLTEuNSAwIGMtMC4zOCAwIC0wLjcgLTAuMzIgLTAuNyAtMC43IGwwIC01LjA0IGwtNS40NiAtNy44NCBjLTAuMTQgLTAuMjIgLTAuMTYgLTAuNSAtMC4wNCAtMC43MiBjMC4xMiAtMC4yNCAwLjM2IC0wLjM4IDAuNjIgLTAuMzggbDEuODIgMCBjMC4yNCAwIDAuNDQgMC4xMiAwLjU4IDAuMyBsMy45MiA1LjY0IGwzLjkyIC01LjY0IGMwLjE0IC0wLjE4IDAuMzQgLTAuMyAwLjU4IC0wLjMgbDEuODIgMCB6IE01Ni45ODAwMDAwMDAwMDAwMDQgNy4xNDAwMDAwMDAwMDAwMDEgYzAgMC4xNiAtMC4wNCAwLjMyIC0wLjE2IDAuNDQgbC03LjcyIDkuMyBsNy4yIDAgYzAuMzggMCAwLjY4IDAuMzIgMC42OCAwLjcgbDAgMS40IGMwIDAuMzggLTAuMyAwLjcgLTAuNjggMC43IGwtMTAuNTIgMCBjLTAuMzggMCAtMC43IC0wLjMyIC0wLjcgLTAuNyBsMCAtMS40MiBjMCAtMC4xNiAwLjA2IC0wLjMyIDAuMTYgLTAuNDQgbDcuNzIgLTkuMzIgbC03LjA2IDAgYy0wLjM4IDAgLTAuNyAtMC4zMiAtMC43IC0wLjcgbDAgLTEuNCBjMCAtMC4zOCAwLjMyIC0wLjcgMC43IC0wLjcgbDEwLjQgMCBjMC4zOCAwIDAuNjggMC4zMiAwLjY4IDAuNyBsMCAxLjQ0IHogTTcxLjA2IDUgYzAuMzggMCAwLjcgMC4zMiAwLjcgMC43IGwwIDcuNTYgYzAgMS45NCAtMC42IDMuNTQgLTEuNzggNC43NiBjLTEuMTggMS4yIC0yLjcyIDEuODIgLTQuNTggMS44MiBzLTMuMzggLTAuNjIgLTQuNTYgLTEuODIgYy0xLjE4IC0xLjIyIC0xLjc4IC0yLjgyIC0xLjc4IC00Ljc2IGwwIC03LjU2IGMwIC0wLjM4IDAuMzIgLTAuNyAwLjcgLTAuNyBsMS41IDAgYzAuMzggMCAwLjcgMC4zMiAwLjcgMC43IGwwIDcuNiBjMCAxLjI0IDAuMzQgMi4xOCAxLjA2IDIuODQgYzAuNiAwLjU2IDEuMzggMC44NCAyLjM4IDAuODQgYzAuOTggMCAxLjc4IC0wLjI4IDIuNCAtMC44NCBjMC43IC0wLjY2IDEuMDYgLTEuNTggMS4wNiAtMi44NCBsMCAtNy42IGMwIC0wLjM4IDAuMyAtMC43IDAuNjggLTAuNyBsMS41MiAwIHoiPjwvcGF0aD48L2c+CgkJCTwvZz4KCQk8L3N2Zz4KCQ==" alt="Voyzu" width="116" height="30">
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../applications/Applications.html">Applications</a>
+        <a href="../getting-started/GettingStarted.html" class="active">Docs</a>
+        <a class="github" href="https://github.com/chrisjameslennon?tab=repositories" aria-label="GitHub repositories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="subnav">
+    <div class="wrap">
+      <nav class="tabs" aria-label="Documentation sections">
+        <a class="tab" href="../getting-started/GettingStarted.html">Getting Started</a>
+        <a class="tab" href="../code-guide/CodeGuide.html">Code Guide</a>
+        <a class="tab" href="./UIReference.html" aria-current="page">UI Reference</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="docs-layout">
+    <aside class="sidebar" aria-label="UI Reference navigation">
+      <div class="side-group">
+        <div class="side-label">Getting Started</div>
+        <button type="button" class="side-item" data-panel="panel-importing">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 16-4-4 4-4m8 0 4 4-4 4m-5 4 2-16"></path></svg>
+          Importing references
+        </button>
+      </div>
+
+      <div class="side-group">
+        <div class="side-label">Styling</div>
+        <button type="button" class="side-item is-active" data-panel="panel-colors" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z"></path></svg>
+          Colors
+        </button>
+        <button type="button" class="side-item" data-panel="panel-typography">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"></path></svg>
+          Typography
+        </button>
+      </div>
+
+      <div class="side-group">
+        <div class="side-label">Layout</div>
+        <button type="button" class="side-item" data-panel="panel-colors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg>
+          Layout
+        </button>
+      </div>
+
+      <div class="side-group">
+        <div class="side-label">Forms</div>
+        <button type="button" class="side-item" data-panel="panel-colors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"></path></svg>
+          Form styling
+        </button>
+        <button type="button" class="side-item" data-panel="panel-colors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11 3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          Validation
+        </button>
+      </div>
+
+      <div class="side-group">
+        <div class="side-label">Patterns</div>
+        <button type="button" class="side-item" data-panel="panel-colors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h6"></path></svg>
+          Markdown styling
+        </button>
+        <button type="button" class="side-item" data-panel="panel-colors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 7H8l4-7z"></path><circle cx="17" cy="17" r="3"></circle><rect x="4" y="14" width="6" height="6" rx="1"></rect></svg>
+          Icons
+        </button>
+        <button type="button" class="side-item" data-panel="panel-colors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2"></rect><rect x="16" y="8" width="6" height="12" rx="1"></rect><path d="M6 18h6"></path></svg>
+          Responsive
+        </button>
+      </div>
+
+      <div class="side-group">
+        <div class="side-label">Components</div>
+        <button type="button" class="side-item" data-panel="panel-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+          Alert
+        </button>
+        <button type="button" class="side-item" data-panel="panel-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"></path><circle cx="7" cy="7" r="1"></circle></svg>
+          Badge
+        </button>
+        <button type="button" class="side-item" data-panel="panel-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="18" cy="12" r="1.5"></circle></svg>
+          Breadcrumbs
+        </button>
+        <button type="button" class="side-item" data-panel="panel-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="4"></rect><path d="M8 12h8"></path></svg>
+          Button
+        </button>
+        <button type="button" class="side-item" data-panel="panel-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="m9 12 2 2 4-4"></path></svg>
+          Checkbox
+        </button>
+      </div>
+    </aside>
+
+    <main id="main" class="doc-main">
+      <!-- Colors Panel (Default active, matching screenshot) -->
+      <div id="panel-colors" class="ref-panel is-visible">
+        <span class="eyebrow">CSS Variables</span>
+        <h1 class="pageTitle">Colors</h1>
+        <p class="lead">Public colour tokens from <code class="inline">@voyzu/style/tokens.css</code>, grouped by the same sections as the source file.</p>
+        <p class="helper">Use these variable names directly in CSS as <code class="inline">var(--voyzu-color-...)</code>.</p>
+        <hr class="doc-divider">
+
+        <section class="token-group" aria-labelledby="group-brand">
+          <h2 id="group-brand" class="token-group-title">Brand / Primary Actions</h2>
+          <div class="token-list">
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-brand</code>
+              <span class="token-preview" style="color:#c9320c">Primary brand accent</span>
+              <div class="token-swatch" style="background:#eb3f17" aria-hidden="true"></div>
+              <code class="token-value">#eb3f17</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-brand-hover</code>
+              <span class="token-preview" style="color:#b52c0b">Hover state accent</span>
+              <div class="token-swatch" style="background:#d4360f" aria-hidden="true"></div>
+              <code class="token-value">#d4360f</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-brand-soft</code>
+              <span class="token-preview" style="color:var(--voyzu-color-text-label)">Soft highlight tint</span>
+              <div class="token-swatch" style="background:rgba(235, 63, 23, 0.1)" aria-hidden="true"></div>
+              <code class="token-value">rgba(235, 63, 23, 0.1)</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-brand-subtle</code>
+              <span class="token-preview" style="color:var(--voyzu-color-text-label)">Subtle surface wash</span>
+              <div class="token-swatch" style="background:rgba(235, 63, 23, 0.05)" aria-hidden="true"></div>
+              <code class="token-value">rgba(235, 63, 23, 0.05)</code>
+            </div>
+          </div>
+        </section>
+
+        <section class="token-group" aria-labelledby="group-surfaces">
+          <h2 id="group-surfaces" class="token-group-title">App Surfaces</h2>
+          <div class="token-list">
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-background</code>
+              <span class="token-preview" style="color:var(--voyzu-color-text-label)">Page canvas ground</span>
+              <div class="token-swatch" style="background:#f8f6f6" aria-hidden="true"></div>
+              <code class="token-value">#f8f6f6</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-surface</code>
+              <span class="token-preview" style="color:var(--voyzu-color-text-label)">Elevated card surface</span>
+              <div class="token-swatch" style="background:#fff" aria-hidden="true"></div>
+              <code class="token-value">#fff</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-surface-secondary</code>
+              <span class="token-preview" style="color:var(--voyzu-color-text-label)">Secondary panel fill</span>
+              <div class="token-swatch" style="background:oklch(96.7% 0.003 264.542)" aria-hidden="true"></div>
+              <code class="token-value">oklch(96.7% 0.003 264.542)</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-surface-muted</code>
+              <span class="token-preview" style="color:var(--voyzu-color-text-label)">Muted table row</span>
+              <div class="token-swatch" style="background:oklch(98.5% 0.002 247.839)" aria-hidden="true"></div>
+              <code class="token-value">oklch(98.5% 0.002 247.839)</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-surface-border</code>
+              <span class="token-preview" style="color:var(--voyzu-color-text-label)">Divider and card stroke</span>
+              <div class="token-swatch" style="background:oklch(92.8% 0.006 264.531)" aria-hidden="true"></div>
+              <code class="token-value">oklch(92.8% 0.006 264.531)</code>
+            </div>
+          </div>
+        </section>
+
+        <section class="token-group" aria-labelledby="group-text">
+          <h2 id="group-text" class="token-group-title">Text &amp; Borders</h2>
+          <div class="token-list">
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-text-heading</code>
+              <span class="token-preview" style="color:oklch(21% 0.034 264.665);font-weight:600">Page &amp; section heading</span>
+              <div class="token-swatch" style="background:oklch(21% 0.034 264.665)" aria-hidden="true"></div>
+              <code class="token-value">oklch(21% 0.034 264.665)</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-text</code>
+              <span class="token-preview" style="color:oklch(27.8% 0.033 256.848)">Default body copy</span>
+              <div class="token-swatch" style="background:oklch(27.8% 0.033 256.848)" aria-hidden="true"></div>
+              <code class="token-value">oklch(27.8% 0.033 256.848)</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-text-caption</code>
+              <span class="token-preview" style="color:oklch(44.6% 0.03 256.802)">Supporting caption text</span>
+              <div class="token-swatch" style="background:oklch(44.6% 0.03 256.802)" aria-hidden="true"></div>
+              <code class="token-value">oklch(44.6% 0.03 256.802)</code>
+            </div>
+            <div class="token-row">
+              <code class="token-name">--voyzu-color-text-inverse</code>
+              <span class="token-preview on-dark">Inverse on dark</span>
+              <div class="token-swatch" style="background:#fff" aria-hidden="true"></div>
+              <code class="token-value">#fff</code>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Importing References Panel -->
+      <div id="panel-importing" class="ref-panel">
+        <span class="eyebrow">Getting Started</span>
+        <h1 class="pageTitle">Importing references</h1>
+        <p class="lead">Import <code class="inline">@voyzu/style/tokens.css</code> and component modules directly in your application entry point.</p>
+        <hr class="doc-divider">
+        <div class="command">
+          <div class="command-head">
+            <span class="fieldLabel">app.ts</span>
+          </div>
+          <pre><code>import &#39;@voyzu/style/tokens.css&#39;;
+import typography from &#39;@voyzu/style/typography.module.css&#39;;
+import { Button, Alert, Badge } from &#39;@voyzu/ui&#39;;</code></pre>
+        </div>
+      </div>
+
+      <!-- Typography Panel -->
+      <div id="panel-typography" class="ref-panel">
+        <span class="eyebrow">Styling</span>
+        <h1 class="pageTitle">Typography</h1>
+        <p class="lead">Role-based typography classes from <code class="inline">@voyzu/style/typography.module.css</code> using Manrope for headings and Inter for body copy.</p>
+        <hr class="doc-divider">
+        <div class="token-list">
+          <div class="token-row">
+            <code class="token-name">.pageTitle</code>
+            <span class="token-preview" style="font-family:var(--voyzu-font-family-heading);font-weight:700;font-size:1.35rem;color:var(--voyzu-color-text-heading)">Page Heading</span>
+            <span class="token-value">Manrope 700</span>
+            <code class="token-value">--voyzu-font-size-page-title</code>
+          </div>
+          <div class="token-row">
+            <code class="token-name">.bodyText</code>
+            <span class="token-preview" style="color:var(--voyzu-color-text-caption)">Standard body copy</span>
+            <span class="token-value">Inter 400</span>
+            <code class="token-value">--voyzu-font-size-body</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Button Component Panel -->
+      <div id="panel-button" class="ref-panel">
+        <span class="eyebrow">Components</span>
+        <h1 class="pageTitle">Button</h1>
+        <p class="lead">Standard action triggers built on Voyzu control radius and semantic surface tokens.</p>
+        <hr class="doc-divider">
+        <div class="demo-card">
+          <button type="button" class="btn-brand">Primary Action</button>
+          <button type="button" class="btn-soft">Soft Brand</button>
+          <button type="button" class="btn-secondary">Secondary</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <a class="logo" href="../voyzu-homepage/VoyzuHomepage.html" aria-label="Voyzu home">
+        <img src="data:image/svg+xml;base64,CgkJPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAzMDQ5LjkwMTY1MjU2NTgzNTMgNzg4LjQ0NjExMDU0MDIwMTMiIHdpZHRoPSIzMDQ5LjkwMTY1MjU2NTgzNTMiIGhlaWdodD0iNzg4LjQ0NjExMDU0MDIwMTMiPgoJCQkKCQkJPGcgdHJhbnNmb3JtPSJzY2FsZSgyLjQ5NTA4MjYyODI5MTc3NikgdHJhbnNsYXRlKDEwLCAxMCkiPgoJCQkJPGRlZnMgaWQ9IlN2Z2pzRGVmczExOTEiPjwvZGVmcz48ZyBpZD0iU3ZnanNHMTE5MiIgZmVhdHVyZUtleT0icm9vdCIgZmlsbD0iI2ZmZmZmZiIgdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsMSwwLDApIj48L2c+PGcgaWQ9IlN2Z2pzRzExOTMiIGZlYXR1cmVLZXk9InN5bWJvbDEiIGZpbGw9IiNlYjNmMTciIHRyYW5zZm9ybT0ibWF0cml4KDAuNjgwNDQzNTQ4Mzg3MDk2OCwwLDAsMC42ODA0NDM1NDgzODcwOTY4LDMsMjMuNTI1NjMzNzY1ODA1MTU0KSI+PGRlZnMgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48L2RlZnM+PGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Zz48cGF0aCBjbGFzcz0iZmlsMCIgZD0iTTI1IDMyM2M1OSwtOTEgODYsLTE1MyA4NCwtMjA1IC02MiwtMjYgLTgzLC00NyAtMTA5LC04MiA5Niw2MSAxNjUsODAgMjQ4LC0yNCAtMiwxNyAtMjgsNzEgLTc5LDEwNCA3LDgzIC0xNSwyMDYgLTU1LDI1MyA2LC00MSAyMiwtODcgOCwtMTQwIC0zOSw1MCAtODcsODEgLTk3LDk0eiIgc3R5bGU9ImZpbGw6ICNlYjNmMTc7Ij48L3BhdGg+PGNpcmNsZSBjbGFzcz0iZmlsMCIgdHJhbnNmb3JtPSJtYXRyaXgoMC4zNzAzNDUgLTAuMDQ4OTYwMyAwLjA0ODk2MDMgMC4zNzAzNDUgMTM3LjYxMSAzMS41MDk5KSIgcj0iODQiIHN0eWxlPSJmaWxsOiAjZWIzZjE3OyI+PC9jaXJjbGU+PC9nPjwvZz48L2c+PGcgaWQ9IlN2Z2pzRzExOTQiIGZlYXR1cmVLZXk9InRleHQxIiBmaWxsPSIjZWIzZjE3IiB0cmFuc2Zvcm09Im1hdHJpeCgxNCwwLDAsMTQsMTk3Ljk3NTA2NDc4NDI4ODQsLTMyLjk5OTk4NjY0ODU1OTU3KSI+PHBhdGggZD0iTTEzLjI2IDUgYzAuMjIgMCAwLjQ0IDAuMTIgMC41OCAwLjMgYzAuMTIgMC4yIDAuMTYgMC40NCAwLjA2IDAuNjYgbC01LjM4IDEzLjI4IGMtMC4xIDAuMjYgLTAuMzYgMC40NCAtMC42NCAwLjQ0IGwtMS43MiAwIGMtMC4zIDAgLTAuNTQgLTAuMTggLTAuNjYgLTAuNDQgbC01LjM4IC0xMy4yOCBjLTAuMDggLTAuMjIgLTAuMDYgLTAuNDYgMC4wOCAtMC42NiBjMC4xMiAtMC4xOCAwLjM0IC0wLjMgMC41OCAtMC4zIGwxLjY0IDAgYzAuMjggMCAwLjU0IDAuMTggMC42NCAwLjQ0IGwzLjk2IDkuOTQgbDMuOTQgLTkuOTQgYzAuMTIgLTAuMjYgMC4zNiAtMC40NCAwLjY2IC0wLjQ0IGwxLjY0IDAgeiBNMjIuMjQwMDAwMDAwMDAwMDAyIDUgYzIuMTYgMCAzLjk4IDAuNzQgNS4zOCAyLjIgYzEuMzYgMS40MiAyLjA2IDMuMiAyLjA2IDUuMyBzLTAuNyAzLjg4IC0yLjA2IDUuMyBjLTEuNCAxLjQ2IC0zLjIyIDIuMiAtNS4zOCAyLjIgcy0zLjk4IC0wLjc0IC01LjM4IC0yLjIgYy0xLjM2IC0xLjQyIC0yLjA2IC0zLjIgLTIuMDYgLTUuMyBzMC43IC0zLjg4IDIuMDYgLTUuMyBjMS40IC0xLjQ2IDMuMjIgLTIuMiA1LjM4IC0yLjIgeiBNMjIuMjQwMDAwMDAwMDAwMDAyIDE3LjE0IGMxLjQgMCAyLjQ4IC0wLjQ0IDMuMzIgLTEuMzIgYzAuODIgLTAuODYgMS4yMiAtMS45NiAxLjIyIC0zLjMyIHMtMC40IC0yLjQ0IC0xLjIyIC0zLjMyIGMtMC44NCAtMC44OCAtMS45MiAtMS4zMiAtMy4zMiAtMS4zMiBzLTIuNDggMC40NCAtMy4zMiAxLjMyIGMtMC44MiAwLjg4IC0xLjIyIDEuOTYgLTEuMjIgMy4zMiBzMC40IDIuNDYgMS4yMiAzLjMyIGMwLjg0IDAuODggMS45MiAxLjMyIDMuMzIgMS4zMiB6IE00My44IDUgYzAuMjYgMCAwLjUgMC4xNCAwLjYyIDAuMzggYzAuMTIgMC4yMiAwLjEgMC41IC0wLjA0IDAuNzIgbC01LjQ0IDcuODQgbDAgNS4wNCBjMCAwLjM4IC0wLjMyIDAuNyAtMC43IDAuNyBsLTEuNSAwIGMtMC4zOCAwIC0wLjcgLTAuMzIgLTAuNyAtMC43IGwwIC01LjA0IGwtNS40NiAtNy44NCBjLTAuMTQgLTAuMjIgLTAuMTYgLTAuNSAtMC4wNCAtMC43MiBjMC4xMiAtMC4yNCAwLjM2IC0wLjM4IDAuNjIgLTAuMzggbDEuODIgMCBjMC4yNCAwIDAuNDQgMC4xMiAwLjU4IDAuMyBsMy45MiA1LjY0IGwzLjkyIC01LjY0IGMwLjE0IC0wLjE4IDAuMzQgLTAuMyAwLjU4IC0wLjMgbDEuODIgMCB6IE01Ni45ODAwMDAwMDAwMDAwMDQgNy4xNDAwMDAwMDAwMDAwMDEgYzAgMC4xNiAtMC4wNCAwLjMyIC0wLjE2IDAuNDQgbC03LjcyIDkuMyBsNy4yIDAgYzAuMzggMCAwLjY4IDAuMzIgMC42OCAwLjcgbDAgMS40IGMwIDAuMzggLTAuMyAwLjcgLTAuNjggMC43IGwtMTAuNTIgMCBjLTAuMzggMCAtMC43IC0wLjMyIC0wLjcgLTAuNyBsMCAtMS40MiBjMCAtMC4xNiAwLjA2IC0wLjMyIDAuMTYgLTAuNDQgbDcuNzIgLTkuMzIgbC03LjA2IDAgYy0wLjM4IDAgLTAuNyAtMC4zMiAtMC43IC0wLjcgbDAgLTEuNCBjMCAtMC4zOCAwLjMyIC0wLjcgMC43IC0wLjcgbDEwLjQgMCBjMC4zOCAwIDAuNjggMC4zMiAwLjY4IDAuNyBsMCAxLjQ0IHogTTcxLjA2IDUgYzAuMzggMCAwLjcgMC4zMiAwLjcgMC43IGwwIDcuNTYgYzAgMS45NCAtMC42IDMuNTQgLTEuNzggNC43NiBjLTEuMTggMS4yIC0yLjcyIDEuODIgLTQuNTggMS44MiBzLTMuMzggLTAuNjIgLTQuNTYgLTEuODIgYy0xLjE4IC0xLjIyIC0xLjc4IC0yLjgyIC0xLjc4IC00Ljc2IGwwIC03LjU2IGMwIC0wLjM4IDAuMzIgLTAuNyAwLjcgLTAuNyBsMS41IDAgYzAuMzggMCAwLjcgMC4zMiAwLjcgMC43IGwwIDcuNiBjMCAxLjI0IDAuMzQgMi4xOCAxLjA2IDIuODQgYzAuNiAwLjU2IDEuMzggMC44NCAyLjM4IDAuODQgYzAuOTggMCAxLjc4IC0wLjI4IDIuNCAtMC44NCBjMC43IC0wLjY2IDEuMDYgLTEuNTggMS4wNiAtMi44NCBsMCAtNy42IGMwIC0wLjM4IDAuMyAtMC43IDAuNjggLTAuNyBsMS41MiAwIHoiPjwvcGF0aD48L2c+CgkJCTwvZz4KCQk8L3N2Zz4KCQ==" alt="Voyzu" width="93" height="24">
+      </a>
+      <div class="footer-links">
+        <small><a href="../applications/Applications.html">Applications</a> · <a href="../code-guide/CodeGuide.html">Documentation</a></small>
+        <a class="github" href="https://github.com/chrisjameslennon?tab=repositories" aria-label="GitHub repositories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

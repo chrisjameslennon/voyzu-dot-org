@@ -1,0 +1,300 @@
+{
+  "home": "quick-start",
+  "pages": {
+    "application-contract-guide": {
+      "path": "/developing-an-application/application-contract",
+      "title": "The Voyzu Application Contract"
+    },
+    "definitions": {
+      "path": "/definitions",
+      "title": "Definitions"
+    },
+    "project-file-structure": {
+      "path": "/project-file-structure",
+      "title": "Project File Structure"
+    },
+    "data-models": {
+      "path": "/data-models",
+      "title": "Data models"
+    },
+    "using-toolkit": {
+      "path": "/using-toolkit",
+      "title": "Using Voyzu Toolkit"
+    },
+    "pdf-generation": {
+      "path": "/pdf-generation",
+      "title": "Voyzu Toolkit: PDF generation"
+    },
+    "data-operations": {
+      "path": "/data-operations",
+      "title": "Data operations"
+    },
+    "static-assets": {
+      "path": "/static-assets",
+      "title": "Static assets"
+    },
+    "authentication": {
+      "path": "/authentication",
+      "title": "Authentication and Authorization"
+    },
+    "project-profiles": {
+      "path": "/project-profiles",
+      "title": "Project profiles"
+    },
+    "data-validation": {
+      "path": "/data-validation",
+      "title": "Data validation"
+    },
+    "patterns-introduction": {
+      "path": "/patterns/introduction",
+      "title": "Introduction"
+    },
+    "install-and-uninstall": {
+      "path": "/patterns/install-and-uninstall",
+      "title": "Install"
+    },
+    "commands": {
+      "path": "/developing-an-application/commands",
+      "title": "Commands"
+    },
+    "quick-start": {
+      "path": "/developing-an-application/introduction",
+      "title": "Quick start"
+    },
+    "dependency-commands": {
+      "path": "/developing-an-application/dependencies/commands",
+      "title": "Dependency management commands"
+    },
+    "dependencies": {
+      "path": "/developing-an-application/dependencies",
+      "title": "Managing dependencies"
+    },
+    "update-the-voyzu-framework": {
+      "path": "/managing-a-project/update-the-voyzu-framework",
+      "title": "Update the Voyzu Framework"
+    },
+    "run-in-production": {
+      "path": "/run-in-production",
+      "title": "Run in production"
+    },
+    "deployment": {
+      "path": "/deployment",
+      "title": "Deploy a project"
+    },
+    "self-hosting": {
+      "path": "/deployment/self-hosting",
+      "title": "Self Hosting"
+    },
+    "prerequisites": {
+      "path": "/getting-started/prerequisites",
+      "title": "Prerequisites"
+    },
+    "create-a-project": {
+      "path": "/getting-started/create-a-project",
+      "title": "Create a project"
+    },
+    "create-an-application": {
+      "path": "/getting-started/create-an-application",
+      "title": "Create an application"
+    },
+    "installing-applications": {
+      "path": "/managing-a-project/installing-applications",
+      "title": "Install an application"
+    },
+    "guide-page-routing": {
+      "path": "/developing-an-application/page-routing",
+      "title": "Page routing"
+    },
+    "guide-ui-surface": {
+      "path": "/developing-an-application/ui-surface",
+      "title": "UI Surface"
+    },
+    "styling": {
+      "path": "/developing-an-application/styling",
+      "title": "Styling"
+    },
+    "guide-api": {
+      "path": "/developing-an-application/api",
+      "title": "API"
+    },
+    "guide-internal-api": {
+      "path": "/developing-an-application/internal-api",
+      "title": "Internal APIs"
+    },
+    "guide-external-api": {
+      "path": "/developing-an-application/external-api",
+      "title": "External APIs"
+    },
+    "guide-uninstall": {
+      "path": "/developing-an-application/uninstall",
+      "title": "Uninstall"
+    },
+    "guide-scripts": {
+      "path": "/developing-an-application/scripts",
+      "title": "Scripts"
+    },
+    "install-an-example-data-application": {
+      "path": "/getting-started/install-an-example-data-application",
+      "title": "Install an example data application"
+    },
+    "publish-application": {
+      "path": "/managing-a-project/publish-an-application",
+      "title": "Publish an application"
+    },
+    "publish-project": {
+      "path": "/managing-a-project/publish-a-project",
+      "title": "Publish a project"
+    }
+  },
+  "groups": [
+    {
+      "label": "Getting started",
+      "items": {
+        "quick-start": {
+          "label": "Quick start",
+          "icon": "info",
+          "document": "quick-start"
+        },
+        "prerequisites": {
+          "label": "Prerequisites",
+          "icon": "download",
+          "document": "prerequisites"
+        },
+        "create-a-project": {
+          "label": "Create a project",
+          "icon": "rocket_launch",
+          "document": "create-a-project"
+        },
+        "create-an-application": {
+          "label": "Create an application",
+          "icon": "code",
+          "document": "create-an-application"
+        },
+        "install-an-example-data-application": {
+          "label": "Install an example data application",
+          "icon": "database",
+          "document": "install-an-example-data-application"
+        }
+      }
+    },
+    {
+      "label": "Developing an application",
+      "items": {
+        "application-contract-guide": {
+          "label": "The Voyzu Application Contract",
+          "document": "application-contract-guide"
+        },
+        "authentication": {
+          "label": "Authentication and Authorization",
+          "document": "authentication"
+        },
+        "guide-page-routing": {
+          "label": "Page routing",
+          "document": "guide-page-routing"
+        },
+        "guide-ui-surface": {
+          "label": "UI Surface",
+          "document": "guide-ui-surface"
+        },
+        "guide-api": {
+          "label": "API",
+          "document": "guide-api"
+        },
+        "data-models": {
+          "label": "Data models",
+          "document": "data-models"
+        },
+        "install-and-uninstall": {
+          "label": "Install",
+          "document": "install-and-uninstall"
+        },
+        "guide-uninstall": {
+          "label": "Uninstall",
+          "document": "guide-uninstall"
+        },
+        "guide-scripts": {
+          "label": "Scripts",
+          "document": "guide-scripts"
+        },
+        "static-assets": {
+          "label": "Static assets",
+          "document": "static-assets"
+        },
+        "styling": {
+          "label": "Styling",
+          "document": "styling"
+        },
+        "project-file-structure": {
+          "label": "Project File Structure",
+          "document": "project-file-structure"
+        },
+        "using-toolkit": {
+          "label": "Using Voyzu Toolkit",
+          "document": "using-toolkit"
+        },
+        "pdf-generation": {
+          "label": "PDF generation",
+          "document": "pdf-generation"
+        },
+        "data-operations": {
+          "label": "Data operations",
+          "document": "data-operations"
+        },
+        "data-validation": {
+          "label": "Data validation",
+          "document": "data-validation"
+        }
+      }
+    },
+    {
+      "label": "Managing a project",
+      "items": {
+        "project-profiles": {
+          "label": "Project profiles",
+          "document": "project-profiles"
+        },
+        "dependencies": {
+          "label": "Managing dependencies",
+          "document": "dependencies"
+        },
+        "update-the-voyzu-framework": {
+          "label": "Update the Voyzu Framework",
+          "document": "update-the-voyzu-framework"
+        },
+        "installing-applications": {
+          "label": "Install an application",
+          "document": "installing-applications"
+        },
+        "publish-application": {
+          "label": "Publish an application",
+          "document": "publish-application"
+        },
+        "publish-project": {
+          "label": "Publish a project",
+          "document": "publish-project"
+        },
+        "run-in-production": {
+          "label": "Run in production",
+          "document": "run-in-production"
+        },
+        "deployment": {
+          "label": "Deploy a project",
+          "document": "deployment"
+        }
+      }
+    },
+    {
+      "label": "Reference",
+      "items": {
+        "definitions": {
+          "label": "Definitions",
+          "document": "definitions"
+        },
+        "commands": {
+          "label": "Commands",
+          "document": "commands"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+/* Integration behaviour shared by the React versions of the prototypes. */
+/* Keep the full-width pastel backgrounds behind their content, above the page background. */
+.voyzu-website .band { isolation: isolate; }
+.voyzu-website [hidden] { display: none !important; }
+.voyzu-website .tabs { overflow-y: hidden; }
+.voyzu-website .tab { margin-bottom: 0; }
+.voyzu-website .sidebar { align-self: stretch; }
+.voyzu-website .sidebar .side-item { justify-content: flex-start; text-align: left; }
+.voyzu-website .sidebar .material-symbols-outlined { font-size: 16px; flex-shrink: 0; }
+.voyzu-website .sidebar summary { cursor: pointer; list-style: none; }
+.voyzu-website .sidebar summary::after { content: '▸'; margin-left: auto; }
+.voyzu-website .sidebar details[open] > summary::after { content: '▾'; }
+.voyzu-website .side-sub .side-item { padding-left: 1.75rem; }
+.voyzu-website .reference-content > article { padding: 0; margin: 0; max-width: 1000px; }
+.voyzu-website .reference-content > div { padding-top: 0; }
+.voyzu-website:not(.website-applications) .command, .voyzu-website .terminal, .voyzu-website .install {
+  --voyzu-color-surface: #17191e;
+  --voyzu-color-surface-muted: #262932;
+  --voyzu-color-border: #454a56;
+  --voyzu-color-text-secondary: #bec4cf;
+  color-scheme: dark;
+}
+.voyzu-website .command pre, .voyzu-website .terminal pre, .voyzu-website .install pre {
+  background: transparent !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.voyzu-website .command > *, .voyzu-website .terminal > *, .voyzu-website .install > * { max-width: 100%; }
+.voyzu-website .doc-main p { margin-bottom: 1rem; }
+@media (max-width: 767px) {
+  .voyzu-website .sidebar { max-height: 35vh; overflow-y: auto; }
+}

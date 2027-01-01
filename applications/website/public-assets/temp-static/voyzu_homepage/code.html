@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en-NZ"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Voyzu is an open-source development platform for modular applications, built on TypeScript, React and Next.js.">
+  <title>Voyzu — Build applications that work together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/voyzu-tokens.css">
+  <link rel="stylesheet" href="../css/voyzu-typography.css">
+  <link rel="stylesheet" href="../css/voyzu-homepage.css">
+  
+  <script defer>
+document.addEventListener('click', async event => {
+ const button=event.target.closest('[data-copy]'); if(!button)return;
+ const code=button.closest('.command').querySelector('code');
+ const label=button.querySelector('span');
+ try { if(!navigator.clipboard)throw Error('Clipboard unavailable'); await navigator.clipboard.writeText(code.textContent); label.textContent='Copied'; }
+ catch { const selection=window.getSelection(); const range=document.createRange(); range.selectNodeContents(code); selection.removeAllRanges(); selection.addRange(range); label.textContent='Selected — copy manually'; }
+ setTimeout(()=>{label.textContent='Copy'},2200);
+});
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="../voyzu_homepage/code.html" aria-label="Voyzu home"><img src="../images/voyzu-3b3299e7.svg" alt="Voyzu" width="116" height="30"></a>
+      <nav aria-label="Main navigation">
+        <a href="../applications/code.html">Applications</a>
+        <a href="../getting_started/code.html">Docs</a>
+        <a class="github" href="https://github.com/chrisjameslennon?tab=repositories" aria-label="GitHub repositories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero">
+      <h1 class="pageTitle">Stop building plug-ins. Start building web applications.</h1>
+      <p class="headingByline">Voyzu provides a solid foundation for building AI-coded web applications, with reusable components, integrated tooling and a modular architecture.</p>
+      <div class="actions">
+        <a class="btn primary" href="../getting_started/code.html">Get started →</a>
+        <a class="btn" href="../code_guide/code.html">Documentation</a>
+      </div>
+      <div class="command terminal">
+        <div class="command-head">
+          <span class="fieldLabel">Create a project</span>
+          <button type="button" class="copy" data-copy aria-label="Copy create a project command">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+            <span aria-live="polite">Copy</span>
+          </button>
+        </div>
+        <pre><code>npm install -g @voyzu/cli
+
+voyzu project create-from-template https://github.com/chrisjameslennon/voyzu:starter-template --name my-project
+
+cd my-project
+npm run dev</code></pre>
+      </div>
+    </section>
+    <div class="band band-platform">
+    <section class="architecture" aria-labelledby="arch-heading">
+      <h2 id="arch-heading" class="contentTitle">Voyzu Web Development Platform</h2>
+      <div class="arch-grid">
+      <div>
+        <p class="bodyText">A modular platform that takes care of the foundations, so you can focus on building your application.</p>
+        <ul class="arch-tags" aria-label="Architecture layers">
+          <li>Styling</li>
+          <li>Layouts</li>
+          <li>Components</li>
+          <li>Navigation</li>
+          <li>Page Routing</li>
+          <li>UI Slots</li>
+          <li>Internal APIs</li>
+          <li>External APIs</li>
+          <li>OpenAPI</li>
+          <li>Data Models</li>
+          <li>Validation</li>
+          <li>Database</li>
+          <li>Authentication</li>
+          <li>Permissions</li>
+          <li>Install</li>
+          <li>Uninstall</li>
+          <li>Scripts</li>
+          <li>Public Assets</li>
+          <li>Composition</li>
+        </ul>
+      </div>
+      <img src="../images/voyzu-3d-modular-architecture-cube-showing-all-19-platform-capabilitie-ba45e002.webp" alt="Voyzu 3D modular architecture cube showing all 19 platform capabilities" width="761" height="835">
+      </div>
+    </section>
+    <section class="features" aria-label="Platform capabilities">
+      <article class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"></rect><rect x="13" y="13" width="8" height="8" rx="1"></rect><path d="M13 7h8m-4-4v8M3 17h8m-4-4v8"></path></svg>
+        <h3 class="subsectionHeading">Modular applications</h3>
+        <p class="bodyText">Develop, install and compose independent applications within a shared host.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"></path></svg>
+        <h3 class="subsectionHeading">Model-driven development</h3>
+        <p class="bodyText">Generate SQL, TypeScript and validation schemas from declarative data models.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 8h18M9 8v13"></path></svg>
+        <h3 class="subsectionHeading">Shared UI</h3>
+        <p class="bodyText">Consistent layouts, navigation, styling and reusable components.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>
+        <h3 class="subsectionHeading">Modular Platform</h3>
+        <p class="bodyText">Use the entire platform, or selected features.</p>
+      </article>
+    </section>
+    <section class="ui-lib" aria-labelledby="ui-lib-heading">
+      <div class="ui-lib-head">
+        <img src="../images/ui-components-block-icon-7ff1d451.webp" alt="UI Components block icon" width="194" height="200">
+        <div>
+          <h3 id="ui-lib-heading" class="subsectionHeading">UI Components</h3>
+          <p class="bodyText">Accessible, theme-aware React primitives built for Voyzu applications.</p>
+        </div>
+      </div>
+      <article class="app">
+        <img class="cartoon-mock" src="../images/hand-drawn-cartoon-mockup-showing-an-input-field-dropdown-select-voyzu-d6b622b3.webp" alt="Hand-drawn cartoon mockup showing an input field, dropdown select, Voyzu orange submit button, and data table" width="900" height="670">
+        <div>
+          <h3 class="subsectionHeading">@voyzu/ui-components</h3>
+          <p class="bodyText">Drop in consistent form inputs, dropdowns, and data tables that automatically inherit your project&#39;s design tokens and typography.</p>
+          <div class="command install">
+            <div class="command-head">
+              <span class="fieldLabel">Usage</span>
+              <button type="button" class="copy" data-copy aria-label="Copy usage example">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                <span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre><code>import { Button } from &#39;@voyzu/components&#39;;
+import &#39;@voyzu/style/tokens.css&#39;;
+export default function Page() {
+  return &lt;Button variant=&#34;primary&#34;&gt;Hello world&lt;/Button&gt;;
+}</code></pre>
+          </div>
+          <a class="learn" href="../ui_reference/code.html">Explore UI Components →</a>
+        </div>
+      </article>
+    </section>
+    </div>
+    <section id="applications" class="band band-apps" aria-labelledby="apps-heading">
+      <div class="architecture dev-apps-intro">
+        <h2 id="apps-heading" class="contentTitle">Developer Applications</h2>
+        <div class="arch-grid">
+          <div>
+            <p class="bodyText">Developer applications have the same structure as all applications that run on the Voyzu platform, including your own applications. They are optional to install and help you visualise the applications you develop.</p>
+            <ul class="arch-tags" aria-label="Developer applications">
+              <li>Data Model Visualizer</li>
+              <li>API Explorer</li>
+              <li>UI Reference</li>
+              <li>System Information</li>
+            </ul>
+          </div>
+          <img src="../images/developer-applications-running-on-voyzu-platform-3565a4c9.webp" alt="Developer Applications running on Voyzu Platform" width="800" height="843">
+        </div>
+      </div>
+      <article class="app" id="data-model-visualizer">
+        <img src="../images/illustrative-data-model-visualizer-interface-preview-not-an-actual-screens-bc734248.svg" alt="Illustrative Data Model Visualizer interface preview, not an actual screenshot" width="640" height="380" loading="lazy">
+        <div>
+          <h3 class="subsectionHeading">Data Model Visualizer</h3>
+          <p class="bodyText">Explore, visualise and compile your application data models.</p>
+          <div class="command install">
+            <div class="command-head">
+              <span class="fieldLabel">Install</span>
+              <button type="button" class="copy" data-copy aria-label="Copy install command">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                <span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre><code>voyzu application fetch-and-install @chris/voyzu-applications data-model-visualizer</code></pre>
+          </div>
+          <a class="learn" href="../applications/code.html">Learn more →</a>
+        </div>
+      </article>
+      <article class="app" id="api-explorer">
+        <img src="../images/illustrative-api-explorer-interface-preview-not-an-actual-screenshot-0ee7611b.svg" alt="Illustrative API Explorer interface preview, not an actual screenshot" width="640" height="380" loading="lazy">
+        <div>
+          <h3 class="subsectionHeading">API Explorer</h3>
+          <p class="bodyText">Discover, inspect and test the APIs exposed by your applications.</p>
+          <div class="command install">
+            <div class="command-head">
+              <span class="fieldLabel">Install</span>
+              <button type="button" class="copy" data-copy aria-label="Copy install command">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                <span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre><code>voyzu application fetch-and-install @chris/voyzu-applications api-explorer</code></pre>
+          </div>
+          <a class="learn" href="../applications/code.html">Learn more →</a>
+        </div>
+      </article>
+      <article class="app" id="ui-reference">
+        <img src="../images/illustrative-ui-reference-interface-preview-not-an-actual-screenshot-3013ef6e.svg" alt="Illustrative UI Reference interface preview, not an actual screenshot" width="640" height="380" loading="lazy">
+        <div>
+          <h3 class="subsectionHeading">UI Reference</h3>
+          <p class="bodyText">Explore reusable components, layouts, styling and interaction patterns.</p>
+          <div class="command install">
+            <div class="command-head">
+              <span class="fieldLabel">Install</span>
+              <button type="button" class="copy" data-copy aria-label="Copy install command">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                <span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre><code>voyzu application fetch-and-install @chris/voyzu-applications ui-reference</code></pre>
+          </div>
+          <a class="learn" href="../ui_reference_application_detail/code.html">Learn more →</a>
+        </div>
+      </article>
+      <article class="app" id="system-info">
+        <img src="../images/illustrative-system-information-interface-preview-not-an-actual-screen-144a8f38.svg" alt="Illustrative System Information interface preview, not an actual screenshot" width="640" height="380" loading="lazy">
+        <div>
+          <h3 class="subsectionHeading">System Information</h3>
+          <p class="bodyText">Inspect your project configuration and runtime environment.</p>
+          <div class="command install">
+            <div class="command-head">
+              <span class="fieldLabel">Install</span>
+              <button type="button" class="copy" data-copy aria-label="Copy install command">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                <span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre><code>voyzu application fetch-and-install @chris/voyzu-applications system-info</code></pre>
+          </div>
+          <a class="learn" href="../applications/code.html">Learn more →</a>
+        </div>
+      </article>
+    </section>
+    <section class="architecture band band-build" aria-labelledby="build-heading" style="border-top:0">
+      <h2 id="build-heading" class="contentTitle">Build your own application</h2>
+      <div class="arch-grid">
+        <div>
+          <p class="bodyText">Scaffold an application and start developing.</p>
+          <ul class="arch-tags" aria-label="Application guide">
+            <li>Getting started</li>
+          </ul>
+          <div class="command install" style="margin-top:1.25rem">
+            <div class="command-head">
+              <span class="fieldLabel">Create an application</span>
+              <button type="button" class="copy" data-copy aria-label="Copy create an application command">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                <span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre><code>voyzu application create my-app</code></pre>
+          </div>
+          <a class="learn" href="../code_guide/code.html">Read the developer guide →</a>
+        </div>
+        <img src="../images/your-app-modules-running-on-voyzu-platform-ab4ab40d.webp" alt="Your App modules running on Voyzu Platform" width="800" height="842">
+      </div>
+    </section>
+  </main>
+  <section class="stack-strip" aria-label="Core technology stack">
+
+    <div class="wrap">
+
+      <div class="stack-item">
+
+        <svg viewBox="0 0 256 292" aria-hidden="true">
+
+          <defs>
+
+            <linearGradient id="node-a" x1="68.188%" x2="27.823%" y1="17.487%" y2="89.755%"><stop offset="0%" stop-color="#41873F"></stop><stop offset="32.88%" stop-color="#418B3D"></stop><stop offset="63.52%" stop-color="#419637"></stop><stop offset="93.19%" stop-color="#3FA92D"></stop><stop offset="100%" stop-color="#3FAE2A"></stop></linearGradient>
+
+            <linearGradient id="node-c" x1="43.277%" x2="159.245%" y1="55.169%" y2="-18.306%"><stop offset="13.76%" stop-color="#41873F"></stop><stop offset="40.32%" stop-color="#54A044"></stop><stop offset="71.36%" stop-color="#66B848"></stop><stop offset="90.81%" stop-color="#6CC04A"></stop></linearGradient>
+
+            <linearGradient id="node-f" x1="-4.389%" x2="101.499%" y1="49.997%" y2="49.997%"><stop offset="9.192%" stop-color="#6CC04A"></stop><stop offset="28.64%" stop-color="#66B848"></stop><stop offset="59.68%" stop-color="#54A044"></stop><stop offset="86.24%" stop-color="#41873F"></stop></linearGradient>
+
+            <path id="node-b" d="M134.923 1.832c-4.344-2.443-9.502-2.443-13.846 0L6.787 67.801C2.443 70.244 0 74.859 0 79.745v132.208c0 4.887 2.715 9.502 6.787 11.945l114.29 65.968c4.344 2.444 9.502 2.444 13.846 0l114.29-65.968c4.344-2.443 6.787-7.058 6.787-11.945V79.745c0-4.886-2.715-9.501-6.787-11.944L134.923 1.832Z"></path>
+
+            <path id="node-e" d="M134.923 1.832c-4.344-2.443-9.502-2.443-13.846 0L6.787 67.801C2.443 70.244 0 74.859 0 79.745v132.208c0 4.887 2.715 9.502 6.787 11.945l114.29 65.968c4.344 2.444 9.502 2.444 13.846 0l114.29-65.968c4.344-2.443 6.787-7.058 6.787-11.945V79.745c0-4.886-2.715-9.501-6.787-11.944L134.923 1.832Z"></path>
+
+          </defs>
+
+          <path fill="url(#node-a)" d="M134.923 1.832c-4.344-2.443-9.502-2.443-13.846 0L6.787 67.801C2.443 70.244 0 74.859 0 79.745v132.208c0 4.887 2.715 9.502 6.787 11.945l114.29 65.968c4.344 2.444 9.502 2.444 13.846 0l114.29-65.968c4.344-2.443 6.787-7.058 6.787-11.945V79.745c0-4.886-2.715-9.501-6.787-11.944L134.923 1.832Z"></path>
+
+          <mask id="node-d" fill="#fff"><use href="#node-b"></use></mask>
+
+          <path fill="url(#node-c)" d="M249.485 67.8 134.65 1.833c-1.086-.542-2.443-1.085-3.529-1.357L2.443 220.912c1.086 1.357 2.444 2.443 3.8 3.258l114.834 65.968c3.258 1.9 7.059 2.443 10.588 1.357L252.47 70.515c-.815-1.086-1.9-1.9-2.986-2.714Z" mask="url(#node-d)"></path>
+
+          <mask id="node-g" fill="#fff"><use href="#node-e"></use></mask>
+
+          <path fill="url(#node-f)" d="M249.756 223.898c3.258-1.9 5.701-5.158 6.787-8.687L130.579.204c-3.258-.543-6.787-.272-9.773 1.628L6.786 67.53l122.979 224.238c1.628-.272 3.529-.815 5.158-1.63l114.833-66.239Z" mask="url(#node-g)"></path>
+
+        </svg>
+
+        <span>Node.js</span>
+
+      </div>
+
+      <div class="stack-item">
+
+        <svg viewBox="0 0 256 256" aria-hidden="true">
+
+          <path d="M20 0h216c11.046 0 20 8.954 20 20v216c0 11.046-8.954 20-20 20H20c-11.046 0-20-8.954-20-20V20C0 8.954 8.954 0 20 0Z" fill="#3178C6"></path>
+
+          <path d="M150.518 200.475v27.62c4.492 2.302 9.805 4.028 15.938 5.179 6.133 1.151 12.597 1.726 19.393 1.726 6.622 0 12.914-.633 18.874-1.899 5.96-1.266 11.187-3.352 15.678-6.257 4.492-2.906 8.048-6.704 10.669-11.394 2.62-4.689 3.93-10.486 3.93-17.391 0-5.006-.749-9.394-2.246-13.163a30.748 30.748 0 0 0-6.479-10.055c-2.821-2.935-6.205-5.567-10.149-7.898-3.945-2.33-8.394-4.531-13.347-6.602-3.628-1.497-6.881-2.949-9.761-4.359-2.879-1.41-5.327-2.848-7.342-4.316-2.016-1.467-3.571-3.021-4.665-4.661-1.094-1.64-1.641-3.495-1.641-5.567 0-1.899.489-3.61 1.468-5.135s2.362-2.834 4.147-3.927c1.785-1.094 3.973-1.942 6.565-2.547 2.591-.604 5.471-.906 8.638-.906 2.304 0 4.737.173 7.299.518 2.563.345 5.14.877 7.732 1.597a53.669 53.669 0 0 1 7.558 2.719 41.7 41.7 0 0 1 6.781 3.797v-25.807c-4.204-1.611-8.797-2.805-13.778-3.582-4.981-.777-10.697-1.165-17.147-1.165-6.565 0-12.784.705-18.658 2.115-5.874 1.409-11.043 3.61-15.506 6.602-4.463 2.993-7.99 6.805-10.582 11.437-2.591 4.632-3.887 10.17-3.887 16.615 0 8.228 2.375 15.248 7.127 21.06 4.751 5.811 11.963 10.731 21.638 14.759a291.458 291.458 0 0 1 10.625 4.575c3.283 1.496 6.119 3.049 8.509 4.66 2.39 1.611 4.276 3.366 5.658 5.265 1.382 1.899 2.073 4.057 2.073 6.474a9.901 9.901 0 0 1-1.296 4.963c-.863 1.524-2.174 2.848-3.93 3.97-1.756 1.122-3.945 1.999-6.565 2.632-2.62.633-5.687.95-9.2.95-5.989 0-11.92-1.05-17.794-3.151-5.875-2.1-11.317-5.25-16.327-9.451Zm-46.036-68.733H140V109H41v22.742h35.345V233h28.137V131.742Z" fill="#FFF"></path>
+
+        </svg>
+
+        <span>TypeScript</span>
+
+      </div>
+
+      <div class="stack-item">
+
+        <svg viewBox="0 0 180 180" aria-hidden="true">
+
+          <mask id="next-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180" style="mask-type:alpha"><circle cx="90" cy="90" r="90" fill="#000"></circle></mask>
+
+          <g mask="url(#next-mask)">
+
+            <circle cx="90" cy="90" r="87" fill="#000" stroke="rgba(255,255,255,0.45)" stroke-width="6"></circle>
+
+            <path d="M149.508 157.52L69.142 54H54V125.97H66.1136V69.3836L139.999 164.845C143.333 162.614 146.509 160.165 149.508 157.52Z" fill="url(#next-p0)"></path>
+
+            <rect x="115" y="54" width="12" height="72" fill="url(#next-p1)"></rect>
+
+          </g>
+
+          <defs>
+
+            <linearGradient id="next-p0" gradientUnits="userSpaceOnUse" x1="109" x2="144.5" y1="116.5" y2="160.5"><stop stop-color="#fff"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+
+            <linearGradient id="next-p1" gradientUnits="userSpaceOnUse" x1="121" x2="120.799" y1="54" y2="106.875"><stop stop-color="#fff"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+
+          </defs>
+
+        </svg>
+
+        <span>Next.js</span>
+
+      </div>
+
+      <div class="stack-item">
+
+        <svg viewBox="-11.5 -10.23174 23 20.46348" aria-hidden="true">
+
+          <circle cx="0" cy="0" r="2.05" fill="#61DAFB"></circle>
+
+          <g stroke="#61DAFB" stroke-width="1" fill="none">
+
+            <ellipse rx="11" ry="4.2"></ellipse>
+
+            <ellipse rx="11" ry="4.2" transform="rotate(60)"></ellipse>
+
+            <ellipse rx="11" ry="4.2" transform="rotate(120)"></ellipse>
+
+          </g>
+
+        </svg>
+
+        <span>React</span>
+
+      </div>
+
+      <div class="stack-item">
+
+        <svg viewBox="0 0 432.071 445.383" aria-hidden="true">
+
+          <g style="fill-rule:nonzero;clip-rule:nonzero;fill:none;stroke:#fff;stroke-width:12.4651;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4">
+
+            <path d="M323.205 324.227c2.833-23.601 1.984-27.062 19.563-23.239l4.463.392c13.517.615 31.199-2.174 41.587-7 22.362-10.376 35.622-27.7 13.572-23.148-50.297 10.376-53.755-6.655-53.755-6.655 53.111-78.803 75.313-178.836 56.149-203.322-52.27-66.789-142.748-35.206-144.262-34.386l-.482.089c-9.938-2.062-21.06-3.294-33.554-3.496-22.761-.374-40.032 5.967-53.133 15.904 0 0-161.408-66.498-153.899 83.628 1.597 31.936 45.777 241.655 98.47 178.31 19.259-23.163 37.871-42.748 37.871-42.748 9.242 6.14 20.307 9.272 31.912 8.147l.897-.765c-.281 2.876-.157 5.689.359 9.019-13.572 15.167-9.584 17.83-36.723 23.416-27.457 5.659-11.326 15.734-.797 18.367 12.768 3.193 42.305 7.716 62.268-20.224l-.795 3.188c5.325 4.26 4.965 30.619 5.72 49.452.756 18.834 2.017 36.409 5.856 46.771 3.839 10.36 8.369 37.05 44.036 29.406 29.809-6.388 52.6-15.582 54.677-101.107" style="fill:#000;stroke:#000;stroke-width:37.3953;stroke-linecap:butt;stroke-linejoin:miter"></path>
+
+            <path stroke="none" d="M402.395 271.23c-50.302 10.376-53.76-6.655-53.76-6.655 53.111-78.808 75.313-178.843 56.153-203.326-52.27-66.785-142.752-35.2-144.262-34.38l-.486.087c-9.938-2.063-21.06-3.292-33.56-3.496-22.761-.373-40.026 5.967-53.127 15.902 0 0-161.411-66.495-153.904 83.63 1.597 31.938 45.776 241.657 98.471 178.312 19.26-23.163 37.869-42.748 37.869-42.748 9.243 6.14 20.308 9.272 31.908 8.147l.901-.765c-.28 2.876-.152 5.689.361 9.019-13.575 15.167-9.586 17.83-36.723 23.416-27.459 5.659-11.328 15.734-.796 18.367 12.768 3.193 42.307 7.716 62.266-20.224l-.796 3.188c5.319 4.26 9.054 27.711 8.428 48.969-.626 21.259-1.044 35.854 3.147 47.254 4.191 11.4 8.368 37.05 44.042 29.406 29.809-6.388 45.256-22.942 47.405-50.555 1.525-19.631 4.976-16.729 5.194-34.28l2.768-8.309c3.192-26.611.507-35.196 18.872-31.203l4.463.392c13.517.615 31.208-2.174 41.591-7 22.358-10.376 35.618-27.7 13.573-23.148z" style="fill:#336791;stroke:none"></path>
+
+            <path d="M215.866 286.484c-1.385 49.516.348 99.377 5.193 111.495 4.848 12.118 15.223 35.688 50.9 28.045 29.806-6.39 40.651-18.756 45.357-46.051 3.466-20.082 10.148-75.854 11.005-87.281M173.104 38.256S11.583-27.76 19.092 122.365c1.597 31.938 45.779 241.664 98.473 178.316 19.256-23.166 36.671-41.335 36.671-41.335M260.349 26.207c-5.591 1.753 89.848-34.889 144.087 34.417 19.159 24.484-3.043 124.519-56.153 203.329"></path>
+
+            <path d="M348.282 263.953s3.461 17.036 53.764 6.653c22.04-4.552 8.776 12.774-13.577 23.155-18.345 8.514-59.474 10.696-60.146-1.069-1.729-30.355 21.647-21.133 19.96-28.739-1.525-6.85-11.979-13.573-18.894-30.338-6.037-14.633-82.796-126.849 21.287-110.183 3.813-.789-27.146-99.002-124.553-100.599-97.385-1.597-94.19 119.762-94.19 119.762" style="stroke-linejoin:bevel"></path>
+
+            <path d="M188.604 274.334c-13.577 15.166-9.584 17.829-36.723 23.417-27.459 5.66-11.326 15.733-.797 18.365 12.768 3.195 42.307 7.718 62.266-20.229 6.078-8.509-.036-22.086-8.385-25.547-4.034-1.671-9.428-3.765-16.361 3.994z"></path>
+
+            <path d="M187.715 274.069c-1.368-8.917 2.93-19.528 7.536-31.942 6.922-18.626 22.893-37.255 10.117-96.339-9.523-44.029-73.396-9.163-73.436-3.193-.039 5.968 2.889 30.26-1.067 58.548-5.162 36.913 23.488 68.132 56.479 64.938"></path>
+
+            <path d="M172.517 141.7c-.288 2.039 3.733 7.48 8.976 8.207 5.234.73 9.714-3.522 9.998-5.559.284-2.039-3.732-4.285-8.977-5.015-5.237-.731-9.719.333-9.996 2.367z" style="fill:#fff;stroke-width:4.155;stroke-linecap:butt;stroke-linejoin:miter"></path>
+
+            <path d="M331.941 137.543c.284 2.039-3.732 7.48-8.976 8.207-5.238.73-9.718-3.522-10.005-5.559-.277-2.039 3.74-4.285 8.979-5.015 5.239-.73 9.718.333 10.002 2.368z" style="fill:#fff;stroke-width:2.0775;stroke-linecap:butt;stroke-linejoin:miter"></path>
+
+            <path d="M350.676 123.432c.863 15.994-3.445 26.888-3.988 43.914-.804 24.748 11.799 53.074-7.191 81.435"></path>
+
+          </g>
+
+        </svg>
+
+        <span>PostgreSQL</span>
+
+      </div>
+
+    </div>
+
+  </section>
+  <footer class="footer">
+    <div class="wrap">
+      <a class="logo" href="../voyzu_homepage/code.html" aria-label="Voyzu home"><img src="../images/voyzu-3b3299e7.svg" alt="Voyzu" width="93" height="24"></a>
+      <div class="footer-links">
+        <small><a href="../applications/code.html">Applications</a> · <a href="../getting_started/code.html">Documentation</a></small>
+        <a class="github" href="https://github.com/chrisjameslennon?tab=repositories" aria-label="GitHub repositories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

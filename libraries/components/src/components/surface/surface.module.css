@@ -1,0 +1,3 @@
+.surface { background: var(--voyzu-color-surface, white); color: var(--voyzu-color-text, #172033); font-family: var(--voyzu-font-family, sans-serif); }
+.muted { background: var(--voyzu-color-surface-muted, #f8f9fa); }
+.borderEnd { border-inline-end: 1px solid var(--voyzu-color-surface-border, #ddd); }

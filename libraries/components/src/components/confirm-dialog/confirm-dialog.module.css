@@ -1,0 +1,100 @@
+.icon {
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  color: var(--voyzu-color-danger);
+}
+
+.message {
+  font-size: var(--voyzu-font-size-body);
+  color: var(--voyzu-color-text-caption);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.message > p {
+  margin: 0;
+}
+
+.message > p + p {
+  margin-top: 0.75rem;
+}
+
+.btnCancel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  font-size: var(--voyzu-font-size-body);
+  font-weight: 500;
+  font-family: var(--voyzu-font-family);
+  color: var(--voyzu-color-text-label);
+  background: var(--voyzu-color-surface-secondary);
+  border: 1px solid var(--voyzu-color-border);
+  border-radius: var(--voyzu-radius-control);
+  cursor: pointer;
+  box-shadow: var(--voyzu-shadow-surface);
+  transition: all var(--voyzu-transition-fast);
+}
+
+.btnCancel:hover {
+  background: var(--voyzu-color-border);
+}
+
+.btnCancel:active {
+  transform: scale(0.95);
+}
+
+.btnConfirmDanger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  font-size: var(--voyzu-font-size-body);
+  font-weight: 700;
+  font-family: var(--voyzu-font-family);
+  color: var(--voyzu-color-text-inverse);
+  background: var(--voyzu-color-danger);
+  border: none;
+  border-radius: var(--voyzu-radius-control);
+  cursor: pointer;
+  box-shadow: var(--voyzu-shadow-surface);
+  transition: all var(--voyzu-transition-fast);
+}
+
+.btnConfirmDanger:hover {
+  background: var(--voyzu-color-danger-hover);
+}
+
+.btnConfirmDanger:active {
+  transform: scale(0.95);
+}
+
+.btnConfirmPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  font-size: var(--voyzu-font-size-body);
+  font-weight: 700;
+  font-family: var(--voyzu-font-family);
+  color: var(--voyzu-color-text-inverse);
+  background: var(--voyzu-color-brand);
+  border: none;
+  border-radius: var(--voyzu-radius-control);
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--voyzu-color-brand-soft);
+  transition: all var(--voyzu-transition-fast);
+}
+
+.btnConfirmPrimary:hover {
+  background: var(--voyzu-color-brand-hover);
+}
+
+.btnConfirmPrimary:active {
+  transform: scale(0.95);
+}
+
+.btnConfirmPrimary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

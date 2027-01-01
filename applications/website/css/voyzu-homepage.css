@@ -1,0 +1,639 @@
+/* Website prototype layout and overrides; base tokens and typography come from @voyzu/style. */
+.contentTitle {
+  color: var(--voyzu-color-text-heading);
+}
+
+.headingByline {
+  color: var(--voyzu-color-text-caption);
+}
+
+.bodyText {
+  color: var(--voyzu-color-text-caption);
+}
+
+* {
+  box-sizing: border-box
+}
+
+html {
+  scroll-behavior: smooth
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--voyzu-color-surface);
+  color: var(--voyzu-color-text);
+  font-family: var(--voyzu-font-family);
+  font-size: var(--voyzu-font-size-body);
+  font-weight: var(--voyzu-font-weight-body);
+  line-height: var(--voyzu-line-height-body)
+}
+
+a {
+  color: inherit;
+  text-decoration: none
+}
+
+a:hover {
+  text-decoration: underline
+}
+
+button {
+  font: inherit;
+  cursor: pointer
+}
+
+a:focus-visible,button:focus-visible {
+  outline: 3px solid var(--voyzu-color-primary-focus-ring);
+  outline-offset: 4px
+}
+
+h1,h2,h3 {
+  font-family: var(--voyzu-font-family-heading);
+  color: var(--voyzu-color-text-heading);
+  line-height: var(--voyzu-line-height-heading);
+  margin: 0;
+  font-weight: var(--voyzu-font-weight-heading)
+}
+
+p {
+  margin: 0
+}
+
+.wrap {
+  width: min(100% - 3rem,1080px);
+  margin-inline: auto
+}
+
+.header {
+  border-bottom: 1px solid var(--voyzu-color-surface-border);
+  background: var(--voyzu-color-surface);
+  position: relative;
+  z-index: 2
+}
+
+.header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  gap: 1rem
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center
+}
+
+.logo img {
+  display: block;
+  height: 30px;
+  width: auto
+}
+
+.footer .logo img {
+  height: 24px
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem,3vw,2rem);
+  font-size: var(--voyzu-font-size-body);
+  font-weight: var(--voyzu-font-weight-heading)
+}
+
+.github {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px
+}
+
+.github svg {
+  width: 23px;
+  height: 23px;
+  fill: currentColor
+}
+
+.hero {
+  position: relative;
+  text-align: center;
+  padding: clamp(3rem,8vw,6rem) 0 4rem
+}
+
+.hero .pageTitle {
+  letter-spacing: -.035em;
+  max-width: 850px;
+  margin: auto
+}
+
+.hero .headingByline {
+  font-size: var(--voyzu-font-size-subheading);
+  max-width: 650px;
+  margin: 1.25rem auto
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin: 1.75rem 0 2rem
+}
+
+.btn {
+  padding: .75rem 1.25rem;
+  border-radius: var(--voyzu-radius-control);
+  border: 1px solid var(--voyzu-color-surface-border);
+  background: var(--voyzu-color-surface);
+  font-weight: var(--voyzu-font-weight-action);
+  font-size: var(--voyzu-font-size-body)
+}
+
+.primary {
+  background: var(--voyzu-color-brand);
+  border-color: var(--voyzu-color-brand);
+  color: var(--voyzu-color-text-inverse)
+}
+
+.primary:hover {
+  background: var(--voyzu-color-brand-hover);
+  border-color: var(--voyzu-color-brand-hover);
+  text-decoration: none
+}
+
+.terminal {
+  background: #17191e;
+  color: #f1f3f5;
+  text-align: left;
+  max-width: 850px;
+  margin: auto;
+  border-radius: var(--voyzu-radius-surface);
+  padding: 1rem 1.25rem;
+  box-shadow: 0 12px 32px -16px rgba(16,18,25,.22)
+}
+
+.command-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  color: inherit
+}
+
+.terminal .command-head,.terminal .fieldLabel,.install .command-head,.install .fieldLabel {
+  color: #bec4cf
+}
+
+.copy {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: var(--voyzu-radius-compact);
+  padding: .35rem .45rem;
+  display: inline-flex;
+  gap: .35rem;
+  align-items: center;
+  font-size: var(--voyzu-font-size-caption);
+  min-height: 32px
+}
+
+.copy:hover {
+  background: rgba(128,128,128,.15)
+}
+
+.copy svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6
+}
+
+pre {
+  margin: .65rem 0 .25rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: .85rem/1.8 ui-monospace,SFMono-Regular,Consolas,monospace
+}
+
+.band {
+  position: relative
+}
+
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1
+}
+
+.band-platform::before {
+  background: #f6f8fc;
+  border-top: 1px solid #e1e8f5;
+  border-bottom: 1px solid #e1e8f5
+}
+
+.band-apps::before {
+  background: #fef4ef;
+  border-bottom: 1px solid #f2e0d7
+}
+
+.band-build::before {
+  background: #f5f9ef;
+  border-bottom: 1px solid #e1ecd4
+}
+
+.band-platform .architecture {
+  border-top: 0
+}
+
+.band-platform .features,.band-platform .ui-lib {
+  border-top-color: #e1e8f5
+}
+
+.band-platform .arch-tags li {
+  background: #fff;
+  border-color: #dce4f2
+}
+
+.band-apps .dev-apps-intro {
+  border-top: 0;
+  border-bottom-color: #f2e0d7
+}
+
+.band-apps .app {
+  border-bottom-color: #f2e0d7
+}
+
+.band-apps .app:last-child {
+  border-bottom: 0
+}
+
+.band-apps .arch-tags li,.band-apps .app img {
+  background: #fff;
+  border-color: #eedbd1
+}
+
+.band-build .arch-tags li {
+  background: #fff;
+  border-color: #dce8ce
+}
+
+.band .contentTitle::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 3px;
+  border-radius: 99px;
+  margin-bottom: .75rem
+}
+
+.band-platform .contentTitle::before {
+  background: #9db8f5
+}
+
+.band-apps .contentTitle::before {
+  background: #f2b195
+}
+
+.band-build .contentTitle::before {
+  background: #9bc97b
+}
+
+.stack-strip {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background: #0c0d10;
+  color: #f1f3f5;
+  padding: 1.75rem 0
+}
+
+.stack-strip .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem
+}
+
+.stack-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  font-family: var(--voyzu-font-family-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -.01em;
+  color: #f1f3f5
+}
+
+.stack-item svg {
+  display: block;
+  height: 30px;
+  width: auto;
+  flex-shrink: 0
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 2rem;
+  padding: 2.75rem 0 3.5rem;
+  border-top: 1px solid var(--voyzu-color-surface-border)
+}
+
+.feature svg {
+  width: 27px;
+  height: 27px;
+  stroke: var(--voyzu-color-brand);
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: .75rem
+}
+
+.feature .subsectionHeading {
+  font-size: 1.05rem;
+  margin-bottom: .5rem
+}
+
+.architecture {
+  padding: 3rem 0;
+  border-top: 1px solid var(--voyzu-color-surface-border)
+}
+
+.architecture .contentTitle {
+  letter-spacing: -.025em;
+  text-align: left;
+  margin-bottom: 1.25rem
+}
+
+.arch-grid {
+  display: grid;
+  grid-template-columns: minmax(0,.72fr) minmax(0,1.28fr);
+  gap: 2.5rem;
+  align-items: center
+}
+
+.architecture .bodyText {
+  margin-bottom: 1.25rem
+}
+
+.arch-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: .45rem;
+  list-style: none;
+  padding: 0;
+  margin: 0
+}
+
+.arch-tags li {
+  padding: .3rem .7rem;
+  border-radius: var(--voyzu-radius-pill);
+  background: var(--voyzu-color-surface-secondary);
+  border: 1px solid var(--voyzu-color-surface-border);
+  font-size: var(--voyzu-font-size-caption);
+  font-weight: var(--voyzu-font-weight-action);
+  color: var(--voyzu-color-text-heading)
+}
+
+.architecture img {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0
+}
+
+.ui-lib {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--voyzu-color-surface-border)
+}
+
+.ui-lib-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: .5rem
+}
+
+.ui-lib-head img {
+  display: block;
+  height: 68px;
+  width: auto;
+  flex-shrink: 0
+}
+
+.ui-lib .app {
+  border-bottom: 0;
+  padding-top: 1rem
+}
+
+.ui-lib .app img.cartoon-mock {
+  border: 0;
+  border-radius: 0
+}
+
+.section-intro .contentTitle,.closing .contentTitle {
+  letter-spacing: -.025em
+}
+
+.section-intro .bodyText {
+  margin-top: .65rem
+}
+
+.section-intro {
+  padding: 1rem 0 1.25rem;
+  border-bottom: 1px solid var(--voyzu-color-surface-border)
+}
+
+.dev-apps-intro {
+  border-bottom: 1px solid var(--voyzu-color-surface-border)
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 2.5rem;
+  align-items: center;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--voyzu-color-surface-border)
+}
+
+.app .subsectionHeading {
+  margin-bottom: .65rem
+}
+
+.app img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--voyzu-color-surface-border);
+  border-radius: var(--voyzu-radius-surface)
+}
+
+.install {
+  background: #17191e;
+  color: #f1f3f5;
+  border: 1px solid #262932;
+  border-radius: var(--voyzu-radius-surface);
+  padding: .75rem 1rem;
+  margin: 1rem 0
+}
+
+.learn {
+  font-weight: var(--voyzu-font-weight-heading);
+  font-size: var(--voyzu-font-size-body);
+  color: var(--voyzu-color-text-heading)
+}
+
+.closing {
+  text-align: center;
+  padding: 3.5rem 0
+}
+
+.closing .bodyText {
+  margin: .8rem auto 1rem
+}
+
+.closing .install {
+  max-width: 520px;
+  margin: 1.25rem auto;
+  text-align: left
+}
+
+.footer {
+  border-top: 1px solid var(--voyzu-color-surface-border);
+  padding: 1.5rem 0
+}
+
+.footer .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap
+}
+
+.footer small {
+  color: var(--voyzu-color-text-caption);
+  font-size: var(--voyzu-font-size-caption)
+}
+
+.footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem
+}
+
+.footer .github {
+  width: 28px;
+  height: 28px;
+  color: var(--voyzu-color-text-caption)
+}
+
+.footer .github:hover {
+  color: var(--voyzu-color-text-heading)
+}
+
+.footer .github svg {
+  width: 18px;
+  height: 18px
+}
+
+.skip {
+  position: absolute;
+  left: -9999px
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: white;
+  padding: 1rem;
+  z-index: 10
+}@media(max-width:850px){
+
+.features {
+  grid-template-columns: repeat(2,minmax(0,1fr))
+}
+
+.app,.arch-grid {
+  gap: 1.5rem
+}
+
+.arch-grid {
+  grid-template-columns: 1fr
+}
+
+.stack-strip .wrap {
+  justify-content: center
+}}@media(max-width:600px){
+
+.wrap {
+  width: calc(100% - 2rem)
+}
+
+.header .wrap {
+  min-height: 64px
+}
+
+nav {
+  gap: .65rem;
+  font-size: .85rem
+}
+
+.github {
+  width: 32px
+}
+
+.hero {
+  padding: 3rem 0 2.5rem
+}
+
+.features {
+  gap: 1.5rem;
+  padding: 2rem 0
+}
+
+.app {
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  padding: 1.5rem 0
+}
+
+.terminal {
+  padding: .8rem
+}
+
+.install {
+  padding: .7rem
+}
+
+.closing {
+  padding: 2.5rem 0
+}}@media(max-width:360px){
+
+.features {
+  grid-template-columns: 1fr
+}
+
+nav {
+  gap: .4rem
+}
+
+.wrap {
+  width: calc(100% - 1.5rem)
+}}@media(prefers-reduced-motion:reduce){
+
+html {
+  scroll-behavior: auto
+}}

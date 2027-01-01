@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="en-NZ"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Voyzu developer applications and example applications including Data Model Visualizer, API Explorer, UI Reference, System Information, Hello World, and Voyzu Website.">
+  <title>Applications — Voyzu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/voyzu-tokens.css">
+  <link rel="stylesheet" href="../css/voyzu-typography.css">
+  <link rel="stylesheet" href="../css/applications.css">
+  
+  <script defer>
+document.addEventListener('click', async event => {
+  const filterBtn = event.target.closest('[data-filter]');
+  if (filterBtn) {
+    const kind = filterBtn.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn === filterBtn));
+    });
+    document.querySelectorAll('.app-card').forEach(card => {
+      card.hidden = kind !== 'all' && card.dataset.kind !== kind;
+    });
+    return;
+  }
+
+  const button = event.target.closest('[data-copy]');
+  if (!button) return;
+  const code = button.closest('.command').querySelector('code');
+  const label = button.querySelector('span');
+  try {
+    if (!navigator.clipboard) throw Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(code.textContent);
+    label.textContent = 'Copied';
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    label.textContent = 'Selected';
+  }
+  setTimeout(() => { label.textContent = 'Copy'; }, 2000);
+});
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="../voyzu_homepage/code.html" aria-label="Voyzu home">
+        <img src="../images/voyzu-3b3299e7.svg" alt="Voyzu" width="116" height="30">
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../applications/code.html" class="active">Applications</a>
+        <a href="../getting_started/code.html">Docs</a>
+        <a class="github" href="https://github.com/chrisjameslennon?tab=repositories" aria-label="GitHub repositories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="page-head-copy">
+          <span class="fieldLabel">Applications</span>
+          <h1 class="pageTitle">Voyzu Applications</h1>
+          <p class="headingByline">Installable developer tools and example applications built on the Voyzu platform.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter applications">
+          <button type="button" class="filter-btn" aria-pressed="true" data-filter="all">All (6)</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="dev">Developer Tools (4)</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="example">Examples (2)</button>
+        </div>
+      </div>
+
+      <section class="apps-grid" aria-label="Application directory">
+        <article class="app-card" data-kind="dev">
+          <div>
+            <div class="card-top">
+              <span class="kind-pill kind-dev">Developer Tool</span>
+              <span class="card-thumb" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"></path></svg>
+              </span>
+            </div>
+            <h2 class="subsectionHeading">Data Model Visualizer</h2>
+            <p class="bodyText">Explore, visualise and compile your application data models from declarative CDL schemas.</p>
+          </div>
+          <div>
+            <div class="command">
+              <div class="command-head">
+                <span class="fieldLabel">Install</span>
+                <button type="button" class="copy" data-copy aria-label="Copy Data Model Visualizer install command">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                  <span aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <pre><code>voyzu application fetch-and-install @chris/voyzu-applications data-model-visualizer</code></pre>
+            </div>
+            <div class="card-foot">
+              <span class="slug">data-model-visualizer</span>
+              <a class="learn" href="../ui_reference_application_detail/code.html">View details →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-kind="dev">
+          <div>
+            <div class="card-top">
+              <span class="kind-pill kind-dev">Developer Tool</span>
+              <span class="card-thumb" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3m8-6l4 3-4 3M13 7l-2 10"></path></svg>
+              </span>
+            </div>
+            <h2 class="subsectionHeading">API Explorer</h2>
+            <p class="bodyText">Discover, inspect and test the internal and external HTTP APIs exposed by your applications.</p>
+          </div>
+          <div>
+            <div class="command">
+              <div class="command-head">
+                <span class="fieldLabel">Install</span>
+                <button type="button" class="copy" data-copy aria-label="Copy API Explorer install command">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                  <span aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <pre><code>voyzu application fetch-and-install @chris/voyzu-applications api-explorer</code></pre>
+            </div>
+            <div class="card-foot">
+              <span class="slug">api-explorer</span>
+              <a class="learn" href="../ui_reference_application_detail/code.html">View details →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-kind="dev">
+          <div>
+            <div class="card-top">
+              <span class="kind-pill kind-dev">Developer Tool</span>
+              <span class="card-thumb">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbFFAFu3VS8q97WE3BZ9F1cV3721Gjjtoi5vcusFTpn-98rpw1Bz-UwSeKbt8R4eL0LwaaajPl1wEkB8ry8pF65KdhLYGFdH4h3sufuj3-nlyPAfkW9wtNp4NfSYuNDM96FuCgtZ-AS2r-SOjXmtzR-GizZH43XxxB8P8yOoL9T4U4TB5UPDTxheDty1wx0izZ6bAMrjWnt74aaG8QV8vYKnCmL6cnGtUN5qJv20NKTtDdmmnU4NHL-oAiG9NUXPHbpYyOcw" alt width="48" height="48">
+              </span>
+            </div>
+            <h2 class="subsectionHeading">UI Reference</h2>
+            <p class="bodyText">Explore reusable React primitives, design tokens, typography, and interaction patterns.</p>
+          </div>
+          <div>
+            <div class="command">
+              <div class="command-head">
+                <span class="fieldLabel">Install</span>
+                <button type="button" class="copy" data-copy aria-label="Copy UI Reference install command">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                  <span aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <pre><code>voyzu application fetch-and-install @chris/voyzu-applications ui-reference</code></pre>
+            </div>
+            <div class="card-foot">
+              <span class="slug">ui-reference</span>
+              <a class="learn" href="../ui_reference_application_detail/code.html">View details →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-kind="dev">
+          <div>
+            <div class="card-top">
+              <span class="kind-pill kind-dev">Developer Tool</span>
+              <span class="card-thumb" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg>
+              </span>
+            </div>
+            <h2 class="subsectionHeading">System Information</h2>
+            <p class="bodyText">Inspect your host project configuration, installed applications, and runtime environment.</p>
+          </div>
+          <div>
+            <div class="command">
+              <div class="command-head">
+                <span class="fieldLabel">Install</span>
+                <button type="button" class="copy" data-copy aria-label="Copy System Information install command">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                  <span aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <pre><code>voyzu application fetch-and-install @chris/voyzu-applications system-info</code></pre>
+            </div>
+            <div class="card-foot">
+              <span class="slug">system-info</span>
+              <a class="learn" href="../ui_reference_application_detail/code.html">View details →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-kind="example">
+          <div>
+            <div class="card-top">
+              <span class="kind-pill kind-example">Example Application</span>
+              <span class="card-thumb" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"></path></svg>
+              </span>
+            </div>
+            <h2 class="subsectionHeading">Hello World</h2>
+            <p class="bodyText">Minimal starter application demonstrating a Voyzu page route, API endpoint, and application.ts contract.</p>
+          </div>
+          <div>
+            <div class="command">
+              <div class="command-head">
+                <span class="fieldLabel">Install</span>
+                <button type="button" class="copy" data-copy aria-label="Copy Hello World install command">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                  <span aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <pre><code>voyzu application fetch-and-install @chris/voyzu-applications hello-world</code></pre>
+            </div>
+            <div class="card-foot">
+              <span class="slug">hello-world</span>
+              <a class="learn" href="../ui_reference_application_detail/code.html">View details →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-kind="example">
+          <div>
+            <div class="card-top">
+              <span class="kind-pill kind-example">Example Application</span>
+              <span class="card-thumb">
+                <img src="../images/voyzu-3b3299e7.svg" alt style="object-fit:contain;padding:6px">
+              </span>
+            </div>
+            <h2 class="subsectionHeading">Voyzu Website</h2>
+            <p class="bodyText">The Voyzu website you are viewing right now, built and served as a modular Voyzu application.</p>
+          </div>
+          <div>
+            <div class="command">
+              <div class="command-head">
+                <span class="fieldLabel">Install</span>
+                <button type="button" class="copy" data-copy aria-label="Copy Voyzu Website install command">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                  <span aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <pre><code>voyzu application fetch-and-install @chris/voyzu-applications website</code></pre>
+            </div>
+            <div class="card-foot">
+              <span class="slug">website</span>
+              <a class="learn" href="../ui_reference_application_detail/code.html">View details →</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <a class="logo" href="../voyzu_homepage/code.html" aria-label="Voyzu home">
+        <img src="../images/voyzu-3b3299e7.svg" alt="Voyzu" width="93" height="24">
+      </a>
+      <div class="footer-links">
+        <small><a href="../applications/code.html">Applications</a> · <a href="../getting_started/code.html">Documentation</a></small>
+        <a class="github" href="https://github.com/chrisjameslennon?tab=repositories" aria-label="GitHub repositories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

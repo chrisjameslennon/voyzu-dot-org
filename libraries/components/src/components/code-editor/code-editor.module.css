@@ -1,0 +1,11 @@
+.pane { min-width: 0; overflow: hidden; border: 1px solid var(--voyzu-color-border, #ddd); border-radius: 4px; background: var(--voyzu-color-surface, white); }
+.pane:focus-within { outline: 3px solid var(--voyzu-color-brand, #2563eb); outline-offset: -1px; }
+.bar { min-height: 52px; display: flex; align-items: stretch; background: var(--voyzu-color-surface-muted, #f8f8f8); border-bottom: 1px solid var(--voyzu-color-border, #ddd); }
+.barContent { min-width: 0; flex: 1; display: flex; align-items: stretch; overflow-x: auto; }
+.title { display: flex; align-items: center; padding: 0 18px; font-size: 15px; font-weight: 600; }
+.copy { flex-shrink: 0; display: flex; align-items: center; padding: 8px; }
+.loading { box-sizing: border-box; padding: 16px; color: var(--voyzu-color-text-secondary, #555); }
+.pane :global(.cm-editor) { font-size: 13.5px; }
+.pane :global(.cm-scroller) { font-family: Consolas, Monaco, "Courier New", monospace; line-height: 1.6; }
+.pane :global(.cm-gutters) { background: var(--voyzu-color-surface-muted, #f8f8f8); border-right: 1px solid var(--voyzu-color-border, #ddd); color: var(--voyzu-color-text-tertiary, #666); }
+.pane :global(.cm-focused) { outline: none; }

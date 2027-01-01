@@ -1,0 +1,45 @@
+.input {
+  display: block;
+  cursor: text;
+  color: var(--voyzu-color-text-label);
+}
+
+.input::placeholder {
+  color: var(--voyzu-color-text-tertiary);
+}
+
+.dropdownButton {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  transform: translateY(-50%);
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--voyzu-radius-control);
+  background: transparent;
+  color: var(--voyzu-color-text-tertiary);
+  cursor: pointer;
+}
+
+.dropdownButton span {
+  font-size: 20px;
+}
+
+.dropdownButton:hover:not(:disabled) {
+  background: var(--voyzu-color-surface-secondary);
+  color: var(--voyzu-color-text-label);
+}
+
+.dropdownButton:disabled {
+  cursor: not-allowed;
+}
+
+.customOption {
+  overflow-wrap: anywhere;
+  color: var(--voyzu-color-link);
+}

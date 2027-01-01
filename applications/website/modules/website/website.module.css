@@ -1,0 +1,78 @@
+.page {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 3vw, 3rem);
+  display: grid;
+  gap: 2rem;
+}
+
+.intro { display: grid; gap: 1rem; }
+.intro > * { margin: 0; }
+.tableContainer { overflow-x: auto; margin-top: 1rem; }
+.table { width: 100%; border-collapse: collapse; line-height: var(--voyzu-line-height-body); }
+.table th, .table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 1rem;
+  border-bottom: 1px solid var(--voyzu-color-surface-border);
+}
+.table thead th { color: var(--voyzu-color-text-heading); }
+.table tbody th { font-weight: normal; }
+.table code { overflow-wrap: anywhere; }
+.surfaceSlotsTable { table-layout: fixed; min-width: 48rem; }
+.surfaceSlotsTable thead th:nth-child(1) { width: 20%; }
+.surfaceSlotsTable thead th:nth-child(2) { width: 22%; }
+.surfaceSlotsTable thead th:nth-child(3) { width: 28%; }
+.surfaceSlotsTable thead th:nth-child(4) { width: 30%; }
+.commandsTable { table-layout: fixed; min-width: 48rem; }
+.commandsTable th:nth-child(1) { width: 32%; }
+.commandsTable th:nth-child(2) { width: 28%; }
+.commandsTable th:nth-child(3) { width: 40%; }
+.commandExamples { display: grid; gap: .75rem; }
+.unsupportedCommand { color: var(--voyzu-color-text-tertiary); }
+.unsupportedCommand code { color: inherit; }
+.commandStatus { font-size: .8125rem; font-style: italic; }
+.commandParameters { margin: 0; padding: 0; list-style-position: inside; }
+.commandParameters li + li { margin-top: .5rem; }
+
+.moduleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.moduleCard {
+  padding: 1.5rem;
+  border: 1px solid var(--voyzu-color-surface-border);
+  border-radius: .5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.moduleCard h3 { margin: 0; }
+.moduleImport { font-size: .8125rem; overflow-wrap: anywhere; color: var(--voyzu-color-text-tertiary); }
+
+.guide { gap: 1.25rem; line-height: var(--voyzu-line-height-body); }
+.guide > * { margin: 0; min-width: 0; }
+.guide h1 { font-size: var(--voyzu-font-size-page-title); }
+.guide h2 { margin-top: 1.5rem; font-size: var(--voyzu-font-size-content-title); }
+.guide h3 { margin-top: 1rem; }
+.guide a { color: var(--voyzu-color-link); text-decoration: underline; }
+.guide blockquote { padding: 1rem; border-left: 3px solid var(--voyzu-color-brand); }
+.sourceNote { padding-bottom: 1rem; border-bottom: 1px solid var(--voyzu-color-surface-border); color: var(--voyzu-color-text-tertiary); font-size: .875rem; }
+
+.detailSection { display: grid; gap: .75rem; min-width: 0; }
+.detailSection > * { margin: 0; }
+.detailFeatures { margin: 0; padding-left: 1.25rem; list-style: disc outside; }
+.detailFeatures ul { margin: .5rem 0 0; padding-left: 1.25rem; list-style: circle outside; }
+.detailFeatures li { display: list-item; }
+.detailFeatures li + li { margin-top: .5rem; }
+
+.installSteps { margin: 0; padding-left: 1.5rem; list-style: decimal outside; }
+.installSteps > li { display: list-item; padding-left: .25rem; }
+.installSteps > li + li { margin-top: .85rem; }
+.installSteps > li > p { margin: 0; }
+.installSteps > li > p + * { margin-top: .5rem; }
+.detailSubsection { display: grid; gap: .75rem; min-width: 0; }
+.detailSubsection > * { margin: 0; }
+.detailSubsection + .detailSubsection { margin-top: .75rem; }

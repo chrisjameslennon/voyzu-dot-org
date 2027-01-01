@@ -1,0 +1,370 @@
+{
+  "home": "importing-references",
+  "pages": {
+    "markdown": {
+      "path": "/patterns/markdown",
+      "title": "Markdown styling"
+    },
+    "code-editor": {
+      "path": "/components/code-editor",
+      "title": "Code Editor & Previewer"
+    },
+    "form-styling": {
+      "path": "/forms/styling",
+      "title": "Form styling"
+    },
+    "code-viewer": {
+      "path": "/components/code-viewer",
+      "title": "Code Viewer"
+    },
+    "layout": {
+      "path": "/layout",
+      "title": "Layout"
+    },
+    "importing-references": {
+      "path": "",
+      "title": "Getting started with Voyzu styling"
+    },
+    "rich-text-editor": {
+      "path": "/components/rich-text-editor",
+      "title": "Rich Text Editor"
+    },
+    "textarea": {
+      "path": "/components/textarea",
+      "title": "Textarea"
+    },
+    "context-switcher": {
+      "path": "/components/context-switcher",
+      "title": "Context Switcher"
+    },
+    "alert": {
+      "path": "/components/alert",
+      "title": "Alert"
+    },
+    "badge": {
+      "path": "/components/badge",
+      "title": "Badge"
+    },
+    "breadcrumbs": {
+      "path": "/components/breadcrumbs",
+      "title": "Breadcrumbs"
+    },
+    "button": {
+      "path": "/components/button",
+      "title": "Button"
+    },
+    "checkbox": {
+      "path": "/components/checkbox",
+      "title": "Checkbox"
+    },
+    "modal": {
+      "path": "/components/modal",
+      "title": "Modal"
+    },
+    "confirm-dialog": {
+      "path": "/components/confirm-dialog",
+      "title": "Confirm Dialog"
+    },
+    "data-table": {
+      "path": "/components/data-table",
+      "title": "Data Table"
+    },
+    "date-picker": {
+      "path": "/components/date-picker",
+      "title": "Date Picker"
+    },
+    "dropdown-menu": {
+      "path": "/components/dropdown-menu",
+      "title": "Dropdown Menu"
+    },
+    "editable-grid": {
+      "path": "/components/editable-grid",
+      "title": "Editable Grid"
+    },
+    "filter-panel": {
+      "path": "/components/filter-panel",
+      "title": "Filter Panel"
+    },
+    "input": {
+      "path": "/components/input",
+      "title": "Input"
+    },
+    "left-nav": {
+      "path": "/components/left-nav",
+      "title": "Left Nav"
+    },
+    "mobile-nav-drawer": {
+      "path": "/components/mobile-nav-drawer",
+      "title": "Mobile Drawer"
+    },
+    "radio": {
+      "path": "/components/radio",
+      "title": "Radio"
+    },
+    "searchable-select": {
+      "path": "/components/searchable-select",
+      "title": "Searchable Select"
+    },
+    "split-button": {
+      "path": "/components/split-button",
+      "title": "Split Button"
+    },
+    "toast": {
+      "path": "/components/toast",
+      "title": "Toast"
+    },
+    "toggle-switch": {
+      "path": "/components/toggle-switch",
+      "title": "Toggle Switch"
+    },
+    "top-menu-bar": {
+      "path": "/components/top-menu-bar",
+      "title": "Top Menu Bar"
+    },
+    "typeahead": {
+      "path": "/components/typeahead",
+      "title": "Typeahead"
+    },
+    "validation-alert": {
+      "path": "/components/validation-alert",
+      "title": "Validation Alert"
+    },
+    "typography": {
+      "path": "/css-modules/typography",
+      "title": "Typography"
+    },
+    "colors": {
+      "path": "/css-variables/colors",
+      "title": "Colors"
+    },
+    "icons": {
+      "path": "/patterns/icons",
+      "title": "Icons"
+    },
+    "validation": {
+      "path": "/forms/validation",
+      "title": "Validation"
+    },
+    "responsive": {
+      "path": "/patterns/responsive",
+      "title": "Responsive"
+    }
+  },
+  "groups": [
+    {
+      "label": "Getting Started",
+      "items": {
+        "importing-references": {
+          "label": "Getting started with Voyzu styling",
+          "icon": "brush",
+          "page": "importing-references"
+        }
+      }
+    },
+    {
+      "label": "Styling",
+      "items": {
+        "colors": {
+          "label": "Colors",
+          "icon": "palette",
+          "page": "colors"
+        },
+        "typography": {
+          "label": "Typography",
+          "icon": "title",
+          "page": "typography"
+        }
+      }
+    },
+    {
+      "label": "Layout",
+      "items": {
+        "layout": {
+          "label": "Layout",
+          "icon": "view_quilt",
+          "page": "layout"
+        }
+      }
+    },
+    {
+      "label": "Forms",
+      "items": {
+        "form-styling": {
+          "label": "Form styling",
+          "icon": "edit_note",
+          "page": "form-styling"
+        },
+        "validation": {
+          "label": "Validation",
+          "icon": "rule",
+          "page": "validation"
+        }
+      }
+    },
+    {
+      "label": "Patterns",
+      "items": {
+        "markdown": {
+          "label": "Markdown styling",
+          "icon": "article",
+          "page": "markdown"
+        },
+        "icons": {
+          "label": "Icons",
+          "icon": "interests",
+          "page": "icons"
+        },
+        "responsive": {
+          "label": "Responsive",
+          "icon": "devices",
+          "page": "responsive"
+        }
+      }
+    },
+    {
+      "label": "Components",
+      "items": {
+        "alert": {
+          "label": "Alert",
+          "icon": "campaign",
+          "page": "alert"
+        },
+        "badge": {
+          "label": "Badge",
+          "icon": "label",
+          "page": "badge"
+        },
+        "breadcrumbs": {
+          "label": "Breadcrumbs",
+          "icon": "more_horiz",
+          "page": "breadcrumbs"
+        },
+        "button": {
+          "label": "Button",
+          "icon": "smart_button",
+          "page": "button"
+        },
+        "checkbox": {
+          "label": "Checkbox",
+          "icon": "check_box",
+          "page": "checkbox"
+        },
+        "code-editor": {
+          "label": "Code Editor & Previewer",
+          "icon": "edit_note",
+          "page": "code-editor"
+        },
+        "code-viewer": {
+          "label": "Code Viewer",
+          "icon": "code",
+          "page": "code-viewer"
+        },
+        "confirm-dialog": {
+          "label": "Confirm Dialog",
+          "icon": "help_center",
+          "page": "confirm-dialog"
+        },
+        "context-switcher": {
+          "label": "Context Switcher",
+          "icon": "switch_account",
+          "page": "context-switcher"
+        },
+        "data-table": {
+          "label": "Data Table",
+          "icon": "table_chart",
+          "page": "data-table"
+        },
+        "date-picker": {
+          "label": "Date Picker",
+          "icon": "calendar_today",
+          "page": "date-picker"
+        },
+        "dropdown-menu": {
+          "label": "Dropdown Menu",
+          "icon": "arrow_drop_down_circle",
+          "page": "dropdown-menu"
+        },
+        "editable-grid": {
+          "label": "Editable Grid",
+          "icon": "grid_on",
+          "page": "editable-grid"
+        },
+        "filter-panel": {
+          "label": "Filter Panel",
+          "icon": "filter_list",
+          "page": "filter-panel"
+        },
+        "input": {
+          "label": "Input",
+          "icon": "input",
+          "page": "input"
+        },
+        "left-nav": {
+          "label": "Left Nav",
+          "icon": "left_panel_open",
+          "page": "left-nav"
+        },
+        "mobile-nav-drawer": {
+          "label": "Mobile Drawer",
+          "icon": "menu",
+          "page": "mobile-nav-drawer"
+        },
+        "modal": {
+          "label": "Modal",
+          "icon": "web_asset",
+          "page": "modal"
+        },
+        "radio": {
+          "label": "Radio",
+          "icon": "radio_button_checked",
+          "page": "radio"
+        },
+        "rich-text-editor": {
+          "label": "Rich Text Editor",
+          "icon": "edit_note",
+          "page": "rich-text-editor"
+        },
+        "searchable-select": {
+          "label": "Searchable Select",
+          "icon": "arrow_drop_down_circle",
+          "page": "searchable-select"
+        },
+        "split-button": {
+          "label": "Split Button",
+          "icon": "vertical_split",
+          "page": "split-button"
+        },
+        "textarea": {
+          "label": "Textarea",
+          "icon": "notes",
+          "page": "textarea"
+        },
+        "toast": {
+          "label": "Toast",
+          "icon": "notifications",
+          "page": "toast"
+        },
+        "toggle-switch": {
+          "label": "Toggle Switch",
+          "icon": "toggle_on",
+          "page": "toggle-switch"
+        },
+        "top-menu-bar": {
+          "label": "Top Menu Bar",
+          "icon": "tab",
+          "page": "top-menu-bar"
+        },
+        "typeahead": {
+          "label": "Typeahead",
+          "icon": "manage_search",
+          "page": "typeahead"
+        },
+        "validation-alert": {
+          "label": "Validation Alert",
+          "icon": "error",
+          "page": "validation-alert"
+        }
+      }
+    }
+  ]
+}

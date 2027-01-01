@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="en-NZ"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UI Reference — Accessible, theme-aware React primitives built for Voyzu applications.">
+  <title>UI Reference — Voyzu Applications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/voyzu-tokens.css">
+  <link rel="stylesheet" href="../css/voyzu-typography.css">
+  <link rel="stylesheet" href="../css/ui-reference-application-detail.css">
+  
+  <script defer>
+document.addEventListener('click', async event => {
+  const button = event.target.closest('[data-copy]');
+  if (!button) return;
+  const code = button.closest('.command').querySelector('code');
+  const label = button.querySelector('span');
+  try {
+    if (!navigator.clipboard) throw Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(code.textContent);
+    label.textContent = 'Copied';
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    label.textContent = 'Selected';
+  }
+  setTimeout(() => { label.textContent = 'Copy'; }, 2000);
+});
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="../voyzu_homepage/code.html" aria-label="Voyzu home">
+        <img src="../images/voyzu-3b3299e7.svg" alt="Voyzu" width="116" height="30">
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../applications/code.html" class="active">Applications</a>
+        <a href="../getting_started/code.html">Docs</a>
+        <a class="github" href="https://github.com/chrisjameslennon?tab=repositories" aria-label="GitHub repositories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="breadcrumb">
+        <a href="../applications/code.html">← All Applications</a>
+        <span>/</span>
+        <span>UI Reference</span>
+      </div>
+
+      <section class="detail-hero" aria-labelledby="app-title">
+        <div>
+          <div class="title-row">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbFFAFu3VS8q97WE3BZ9F1cV3721Gjjtoi5vcusFTpn-98rpw1Bz-UwSeKbt8R4eL0LwaaajPl1wEkB8ry8pF65KdhLYGFdH4h3sufuj3-nlyPAfkW9wtNp4NfSYuNDM96FuCgtZ-AS2r-SOjXmtzR-GizZH43XxxB8P8yOoL9T4U4TB5UPDTxheDty1wx0izZ6bAMrjWnt74aaG8QV8vYKnCmL6cnGtUN5qJv20NKTtDdmmnU4NHL-oAiG9NUXPHbpYyOcw" alt="UI Components icon" width="54" height="54">
+            <div>
+              <span class="fieldLabel">Developer Application</span>
+              <h1 id="app-title" class="pageTitle">UI Reference</h1>
+            </div>
+          </div>
+          <p class="headingByline">Accessible, theme-aware React primitives built for Voyzu applications. Explore reusable components, styling, and interaction patterns.</p>
+          <ul class="tags" aria-label="Capabilities">
+            <li>@voyzu/ui-components</li>
+            <li>Design Tokens</li>
+            <li>Typography</li>
+            <li>Form &amp; Table Primitives</li>
+          </ul>
+          <div class="command">
+            <div class="command-head">
+              <span class="fieldLabel">Install</span>
+              <button type="button" class="copy" data-copy aria-label="Copy UI Reference install command">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                <span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre><code>voyzu application fetch-and-install @chris/voyzu-applications ui-reference</code></pre>
+          </div>
+          <div class="cta-row">
+            <a class="btn primary" href="../ui_reference/code.html">Open UI Reference Docs →</a>
+            <a class="btn" href="../applications/code.html">Back to Applications</a>
+          </div>
+        </div>
+
+        <div class="preview-frame">
+          <img src="../images/sketch-of-form-inputs-dropdown-submit-button-and-data-table-built-with-dbc579da.png" alt="Sketch of form inputs, dropdown, submit button and data table built with Voyzu UI components" width="640" height="480">
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="usage-heading">
+        <h2 id="usage-heading" class="contentTitle">@voyzu/ui-components</h2>
+        <div class="usage-grid">
+          <p class="bodyText">Drop in consistent form inputs, dropdowns, and data tables that automatically inherit your project&#39;s design tokens and typography.</p>
+          <div class="command" style="margin:0">
+            <div class="command-head">
+              <span class="fieldLabel">Usage</span>
+              <button type="button" class="copy" data-copy aria-label="Copy UI Components usage snippet">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                <span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre><code>import { Button } from &#39;@voyzu/components&#39;;
+import &#39;@voyzu/style/tokens.css&#39;;
+export default function Page() {
+  return &lt;Button variant=&#34;primary&#34;&gt;Hello world&lt;/Button&gt;;
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="included-heading">
+        <h2 id="included-heading" class="contentTitle">What&#39;s included</h2>
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3 class="subsectionHeading">Form &amp; Input Primitives</h3>
+            <p class="bodyText">Text fields, select dropdowns, checkboxes, and accessible validation states styled with your host theme tokens.</p>
+          </article>
+          <article class="feature-card">
+            <h3 class="subsectionHeading">Data Tables &amp; Lists</h3>
+            <p class="bodyText">Structured table headers, row states, and pagination controls ready to bind to compiled CDL data models.</p>
+          </article>
+          <article class="feature-card">
+            <h3 class="subsectionHeading">Design Tokens &amp; Typography</h3>
+            <p class="bodyText">CSS custom properties for brand colors, surfaces, borders, spacing, and modular type scales across breakpoints.</p>
+          </article>
+          <article class="feature-card">
+            <h3 class="subsectionHeading">Live Interactive Specimens</h3>
+            <p class="bodyText">Browse every component state directly inside your running Voyzu host project and copy ready-to-use JSX.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <a class="logo" href="../voyzu_homepage/code.html" aria-label="Voyzu home">
+        <img src="../images/voyzu-3b3299e7.svg" alt="Voyzu" width="93" height="24">
+      </a>
+      <div class="footer-links">
+        <small><a href="../applications/code.html">Applications</a> · <a href="../getting_started/code.html">Documentation</a></small>
+        <a class="github" href="https://github.com/chrisjameslennon?tab=repositories" aria-label="GitHub repositories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

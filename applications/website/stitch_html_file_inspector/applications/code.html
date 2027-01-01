@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="en-NZ"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Voyzu developer applications and example applications including Data Model Visualizer, API Explorer, UI Reference, System Information, Hello World, and Voyzu Website.">
+  <title>Applications — Voyzu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+  <style>
+/* Default theme from @voyzu/style tokens.css */
+:root {
+  --voyzu-color-brand: #eb3f17;
+  --voyzu-color-brand-hover: #d4360f;
+  --voyzu-color-brand-soft: rgba(235, 63, 23, 0.1);
+  --voyzu-color-brand-subtle: rgba(235, 63, 23, 0.05);
+
+  --voyzu-color-background: #f8f6f6;
+  --voyzu-color-surface: #fff;
+  --voyzu-color-surface-secondary: oklch(96.7% 0.003 264.542);
+  --voyzu-color-surface-muted: oklch(98.5% 0.002 247.839);
+  --voyzu-color-surface-border: oklch(92.8% 0.006 264.531);
+  --voyzu-color-overlay: color-mix(in oklab, #101219 50%, transparent);
+
+  --voyzu-color-text: oklch(27.8% 0.033 256.848);
+  --voyzu-color-text-heading: oklch(21% 0.034 264.665);
+  --voyzu-color-text-label: oklch(37.3% 0.034 259.733);
+  --voyzu-color-text-caption: oklch(44.6% 0.03 256.802);
+  --voyzu-color-text-secondary: oklch(55.1% 0.027 264.364);
+  --voyzu-color-text-tertiary: oklch(70.7% 0.022 261.325);
+  --voyzu-color-text-help: oklch(70.7% 0.022 261.325);
+  --voyzu-color-text-placeholder: oklch(70.7% 0.022 261.325);
+  --voyzu-color-text-disabled: oklch(87.2% 0.01 258.338);
+  --voyzu-color-text-inverse: #fff;
+
+  --voyzu-color-link: oklch(54.6% 0.245 262.881);
+  --voyzu-color-link-hover: oklch(48.8% 0.243 264.376);
+
+  --voyzu-color-border: oklch(92.8% 0.006 264.531);
+  --voyzu-color-border-strong: oklch(87.2% 0.01 258.338);
+
+  --voyzu-color-primary-focus-ring: oklch(70.7% 0.165 254.624);
+
+  --voyzu-shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --voyzu-radius-compact: 0.375rem;
+  --voyzu-radius-control: 0.75rem;
+  --voyzu-radius-surface: 0.75rem;
+  --voyzu-radius-pill: 9999px;
+
+  --voyzu-font-family: "Inter", sans-serif;
+  --voyzu-font-family-heading: "Manrope", sans-serif;
+
+  --voyzu-font-size-page-title: round(calc(round(calc(round(calc(round(calc(1rem * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px);
+  --voyzu-font-size-page-title-tablet: 1.75rem;
+  --voyzu-font-size-page-title-mobile: round(calc(1rem * 1.125 * 1.125), 1px);
+  --voyzu-font-size-content-title: round(calc(round(calc(round(calc(1rem * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px) * 1.125 * 1.125), 1px);
+  --voyzu-font-size-body: round(calc(1rem / 1.125), 1px);
+  --voyzu-font-size-body-small: round(calc(round(calc(1rem / 1.125), 1px) / 1.125), 1px);
+  --voyzu-font-size-caption: round(calc(round(calc(1rem / 1.125), 1px) / 1.125), 1px);
+  --voyzu-font-size-field-label: round(calc(round(calc(round(calc(1rem / 1.125), 1px) / 1.125), 1px) / 1.125), 1px);
+  --voyzu-font-size-subheading: round(calc(1rem * 1.125 * 1.125), 1px);
+
+  --voyzu-font-weight-page-title: 700;
+  --voyzu-font-weight-heading: 600;
+  --voyzu-font-weight-field-label: 600;
+  --voyzu-font-weight-action: 500;
+  --voyzu-font-weight-body: 400;
+  --voyzu-font-weight-body-light: 300;
+
+  --voyzu-line-height-heading: 1.2;
+  --voyzu-line-height-body: 1.6;
+}
+
+.pageTitle {
+  font-family: var(--voyzu-font-family-heading);
+  font-size: var(--voyzu-font-size-page-title);
+  font-weight: var(--voyzu-font-weight-page-title);
+  color: var(--voyzu-color-text-heading);
+  line-height: var(--voyzu-line-height-heading);
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .pageTitle { font-size: var(--voyzu-font-size-page-title-tablet); }
+}
+@media (max-width: 767px) {
+  .pageTitle { font-size: var(--voyzu-font-size-page-title-mobile); }
+}
+.headingByline {
+  font-size: var(--voyzu-font-size-subheading);
+  font-weight: var(--voyzu-font-weight-body-light);
+  color: var(--voyzu-color-text-caption);
+  line-height: var(--voyzu-line-height-body);
+}
+.bodyText {
+  font-size: var(--voyzu-font-size-body);
+  font-weight: var(--voyzu-font-weight-body);
+  color: var(--voyzu-color-text-caption);
+  line-height: var(--voyzu-line-height-body);
+  margin: 0;
+}
+.subsectionHeading {
+  font-family: var(--voyzu-font-family-heading);
+  font-size: 1.2rem;
+  font-weight: var(--voyzu-font-weight-heading);
+  color: var(--voyzu-color-text-heading);
+  line-height: var(--voyzu-line-height-heading);
+}
+.fieldLabel {
+  font-size: var(--voyzu-font-size-field-label);
+  font-weight: var(--voyzu-font-weight-field-label);
+  color: var(--voyzu-color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+  </style>
+  <style data-stitch-css-vh="83134fbc3d82caaf===
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;background:var(--voyzu-color-surface);color:var(--voyzu-color-text);font-family:var(--voyzu-font-family);font-size:var(--voyzu-font-size-body);font-weight:var(--voyzu-font-weight-body);line-height:var(--voyzu-line-height-body)}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--voyzu-color-primary-focus-ring);outline-offset:4px}
+h1,h2,h3{font-family:var(--voyzu-font-family-heading);color:var(--voyzu-color-text-heading);line-height:var(--voyzu-line-height-heading);margin:0;font-weight:var(--voyzu-font-weight-heading)}
+p{margin:0}
+.wrap{width:min(100% - 3rem,1080px);margin-inline:auto}
+
+/* Header (matches VoyzuHomepage) */
+.header{border-bottom:1px solid var(--voyzu-color-surface-border);background:var(--voyzu-color-surface);position:relative;z-index:2}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:1rem}
+.logo{display:inline-flex;align-items:center}
+.logo img{display:block;height:30px;width:auto}
+.footer .logo img{height:24px}
+nav{display:flex;align-items:center;gap:clamp(1rem,3vw,2rem);font-size:var(--voyzu-font-size-body);font-weight:var(--voyzu-font-weight-heading)}
+nav a.active{color:#c9320c}
+.github{display:grid;place-items:center;width:40px;height:40px}
+.github svg{width:23px;height:23px;fill:currentColor}
+
+main{flex:1;padding:3rem 0 4.5rem}
+.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.25rem;padding-bottom:2rem;border-bottom:1px solid var(--voyzu-color-surface-border);margin-bottom:2rem}
+.page-head-copy{max-width:640px}
+.page-head .fieldLabel{color:#c9320c;display:block;margin-bottom:.6rem}
+.page-head .pageTitle{letter-spacing:-.03em;margin-bottom:.75rem}
+
+.filters{display:inline-flex;gap:.35rem;flex-wrap:wrap}
+.filter-btn{border:1px solid var(--voyzu-color-surface-border);background:var(--voyzu-color-surface);color:var(--voyzu-color-text-caption);padding:.42rem .85rem;border-radius:var(--voyzu-radius-pill);font-size:var(--voyzu-font-size-body-small);font-weight:500}
+.filter-btn:hover{border-color:var(--voyzu-color-border-strong);color:var(--voyzu-color-text-heading)}
+.filter-btn[aria-pressed=&#34;true&#34;]{background:#17191e;border-color:#17191e;color:#fff}
+
+.apps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:stretch}
+.app-card{display:flex;flex-direction:column;justify-content:space-between;padding:1.35rem;border:1px solid var(--voyzu-color-surface-border);border-radius:var(--voyzu-radius-surface);background:var(--voyzu-color-surface);transition:border-color 150ms ease,box-shadow 150ms ease}
+.app-card:hover{border-color:var(--voyzu-color-border-strong);box-shadow:0 6px 20px -12px rgba(16,18,25,.14)}
+[hidden]{display:none !important}
+
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.9rem}
+.kind-pill{display:inline-flex;align-items:center;padding:.22rem .65rem;border-radius:var(--voyzu-radius-pill);font-size:.75rem;font-weight:600;letter-spacing:.01em}
+.kind-dev{background:#eef3fc;color:#274c94}
+.kind-example{background:#f0f6ea;color:#2f5c1e}
+
+.card-thumb{width:48px;height:48px;border-radius:var(--voyzu-radius-compact);border:1px solid var(--voyzu-color-surface-border);background:var(--voyzu-color-surface-muted);display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+.card-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card-thumb svg{width:22px;height:22px;stroke:#475569;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.app-card .subsectionHeading{margin-bottom:.45rem}
+.app-card .bodyText{font-size:var(--voyzu-font-size-body-small);margin-bottom:1rem}
+
+.command{background:#17191e;color:#f1f3f5;border:1px solid #262932;border-radius:var(--voyzu-radius-compact);padding:.65rem .85rem;margin-bottom:1rem}
+.command-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#bec4cf}
+.command .fieldLabel{color:#bec4cf}
+.copy{border:0;background:transparent;color:inherit;border-radius:var(--voyzu-radius-compact);padding:.2rem .4rem;display:inline-flex;gap:.3rem;align-items:center;font-size:var(--voyzu-font-size-caption)}
+.copy:hover{background:rgba(128,128,128,.15)}
+.copy svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+pre{margin:.4rem 0 .1rem;white-space:pre-wrap;overflow-wrap:anywhere;font:.78rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.85rem;border-top:1px solid var(--voyzu-color-surface-border)}
+.slug{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.76rem;color:var(--voyzu-color-text-caption)}
+.learn{font-family:var(--voyzu-font-family-heading);font-size:var(--voyzu-font-size-body-small);font-weight:600;color:#c9320c}
+
+/* Footer (matches VoyzuHomepage) */
+.footer{border-top:1px solid var(--voyzu-color-surface-border);padding:1.5rem 0;background:var(--voyzu-color-surface)}
+.footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.footer small{color:var(--voyzu-color-text-caption);font-size:var(--voyzu-font-size-caption)}
+.footer-links{display:inline-flex;align-items:center;gap:.85rem}
+.footer .github{width:28px;height:28px;color:var(--voyzu-color-text-caption)}
+.footer .github:hover{color:var(--voyzu-color-text-heading)}
+.footer .github svg{width:18px;height:18px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:white;padding:1rem;z-index:10}
+
+@media(max-width:850px){
+  .apps-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 2rem)}
+  .header .wrap{min-height:64px}
+  nav{gap:.85rem}
+  main{padding:2rem 0 3rem}
+}
+  ">
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:1024px;display:flex;flex-direction:column;overflow-x:hidden;background:var(--voyzu-color-surface);color:var(--voyzu-color-text);font-family:var(--voyzu-font-family);font-size:var(--voyzu-font-size-body);font-weight:var(--voyzu-font-weight-body);line-height:var(--voyzu-line-height-body)}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--voyzu-color-primary-focus-ring);outline-offset:4px}
+h1,h2,h3{font-family:var(--voyzu-font-family-heading);color:var(--voyzu-color-text-heading);line-height:var(--voyzu-line-height-heading);margin:0;font-weight:var(--voyzu-font-weight-heading)}
+p{margin:0}
+.wrap{width:min(100% - 3rem,1080px);margin-inline:auto}
+
+/* Header (matches VoyzuHomepage) */
+.header{border-bottom:1px solid var(--voyzu-color-surface-border);background:var(--voyzu-color-surface);position:relative;z-index:2}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:1rem}
+.logo{display:inline-flex;align-items:center}
+.logo img{display:block;height:30px;width:auto}
+.footer .logo img{height:24px}
+nav{display:flex;align-items:center;gap:clamp(1rem,3vw,2rem);font-size:var(--voyzu-font-size-body);font-weight:var(--voyzu-font-weight-heading)}
+nav a.active{color:#c9320c}
+.github{display:grid;place-items:center;width:40px;height:40px}
+.github svg{width:23px;height:23px;fill:currentColor}
+
+main{flex:1;padding:3rem 0 4.5rem}
+.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.25rem;padding-bottom:2rem;border-bottom:1px solid var(--voyzu-color-surface-border);margin-bottom:2rem}
+.page-head-copy{max-width:640px}
+.page-head .fieldLabel{color:#c9320c;display:block;margin-bottom:.6rem}
+.page-head .pageTitle{letter-spacing:-.03em;margin-bottom:.75rem}
+
+.filters{display:inline-flex;gap:.35rem;flex-wrap:wrap}
+.filter-btn{border:1px solid var(--voyzu-color-surface-border);background:var(--voyzu-color-surface);color:var(--voyzu-color-text-caption);padding:.42rem .85rem;border-radius:var(--voyzu-radius-pill);font-size:var(--voyzu-font-size-body-small);font-weight:500}
+.filter-btn:hover{border-color:var(--voyzu-color-border-strong);color:var(--voyzu-color-text-heading)}
+.filter-btn[aria-pressed="true"]{background:#17191e;border-color:#17191e;color:#fff}
+
+.apps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:stretch}
+.app-card{display:flex;flex-direction:column;justify-content:space-between;padding:1.35rem;border:1px solid var(--voyzu-color-surface-border);border-radius:var(--voyzu-radius-surface);background:var(--voyzu-color-surface);transition:border-color 150ms ease,box-shadow 150ms ease}
+.app-card:hover{border-color:var(--voyzu-color-border-strong);box-shadow:0 6px 20px -12px rgba(16,18,25,.14)}
+[hidden]{display:none !important}
+
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.9rem}
+.kind-pill{display:inline-flex;align-items:center;padding:.22rem .65rem;border-radius:var(--voyzu-radius-pill);font-size:.75rem;font-weight:600;letter-spacing:.01em}
+.kind-dev{background:#eef3fc;color:#274c94}
+.kind-example{background:#f0f6ea;color:#2f5c1e}
+
+.card-thumb{width:48px;height:48px;border-radius:var(--voyzu-radius-compact);border:1px solid var(--voyzu-color-surface-border);background:var(--voyzu-color-surface-muted);display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+.card-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card-thumb svg{width:22px;height:22px;stroke:#475569;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.app-card .subsectionHeading{margin-bottom:.45rem}
+.app-card .bodyText{font-size:var(--voyzu-font-size-body-small);margin-bottom:1rem}
+
+.command{background:#17191e;color:#f1f3f5;border:1px solid #262932;border-radius:var(--voyzu-radius-compact);padding:.65rem .85rem;margin-bottom:1rem}
+.command-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#bec4cf}
+.command .fieldLabel{color:#bec4cf}
+.copy{border:0;background:transparent;color:inherit;border-radius:var(--voyzu-radius-compact);padding:.2rem .4rem;display:inline-flex;gap:.3rem;align-items:center;font-size:var(--voyzu-font-size-caption)}
+.copy:hover{background:rgba(128,128,128,.15)}
+.copy svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+pre{margin:.4rem 0 .1rem;white-space:pre-wrap;overflow-wrap:anywhere;font:.78rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.85rem;border-top:1px solid var(--voyzu-color-surface-border)}
+.slug{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.76rem;color:var(--voyzu-color-text-caption)}
+.learn{font-family:var(--voyzu-font-family-heading);font-size:var(--voyzu-font-size-body-small);font-weight:600;color:#c9320c}
+
+/* Footer (matches VoyzuHomepage) */
+.footer{border-top:1px solid var(--voyzu-color-surface-border);padding:1.5rem 0;background:var(--voyzu-color-surface)}
+.footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.footer small{color:var(--voyzu-color-text-caption);font-size:var(--voyzu-font-size-caption)}
+.footer-links{display:inline-flex;align-items:center;gap:.85rem}
+.footer .github{width:28px;height:28px;color:var(--voyzu-color-text-caption)}
+.footer .github:hover{color:var(--voyzu-color-text-heading)}
+.footer .github svg{width:18px;height:18px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:white;padding:1rem;z-index:10}
+
+@media(max-width:850px){
+  .apps-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 2rem)}
+  .header .wrap{min-height:64px}
+  nav{gap:.85rem}
+  main{padding:2rem 0 3rem}
+}
+  </style>
+  <script defer>
+document.addEventListener('click', async event => {
+  const filterBtn = event.target.closest('[data-filter]');
+  if (filterBtn) {
+    const kind = filterBtn.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn === filterBtn));
+    });
+    document.querySelectorAll('.app-card').forEach(card => {
+      card.hidden = kind !== 'all' && card.dataset.kind !== kind;
+    });
+    return;
+  }
+
+  const button = event.target.closest('[data-copy]');
+  if (!button) return;
+  const code = button.closest('.command').querySelector('code');
+  const label = button.querySelector('span');
+  try {
+    if (!navigator.clipboard) throw Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(code.textContent);
+    label.textContent = 'Copied';
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    label.textContent = 'Selected';
+  }
+  setTimeout(() => { label.textContent = 'Copy'; }, 2000);
+});
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="../voyzu-homepage/VoyzuHomepage.html" aria-label="Voyzu home">
+        <img src="data:image/svg+xml;base64,CgkJPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAzMDQ5LjkwMTY1MjU2NTgzNTMgNzg4LjQ0NjExMDU0MDIwMTMiIHdpZHRoPSIzMDQ5LjkwMTY1MjU2NTgzNTMiIGhlaWdodD0iNzg4LjQ0NjExMDU0MDIwMTMiPgoJCQkKCQkJPGcgdHJhbnNmb3JtPSJzY2FsZSgyLjQ5NTA4MjYyODI5MTc3NikgdHJhbnNsYXRlKDEwLCAxMCkiPgoJCQkJPGRlZnMgaWQ9IlN2Z2pzRGVmczExOTEiPjwvZGVmcz48ZyBpZD0iU3ZnanNHMTE5MiIgZmVhdHVyZUtleT0icm9vdCIgZmlsbD0iI2ZmZmZmZiIgdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsMSwwLDApIj48L2c+PGcgaWQ9IlN2Z2pzRzExOTMiIGZlYXR1cmVLZXk9InN5bWJvbDEiIGZpbGw9IiNlYjNmMTciIHRyYW5zZm9ybT0ibWF0cml4KDAuNjgwNDQzNTQ4Mzg3MDk2OCwwLDAsMC42ODA0NDM1NDgzODcwOTY4LDMsMjMuNTI1NjMzNzY1ODA1MTU0KSI+PGRlZnMgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48L2RlZnM+PGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Zz48cGF0aCBjbGFzcz0iZmlsMCIgZD0iTTI1IDMyM2M1OSwtOTEgODYsLTE1MyA4NCwtMjA1IC02MiwtMjYgLTgzLC00NyAtMTA5LC04MiA5Niw2MSAxNjUsODAgMjQ4LC0yNCAtMiwxNyAtMjgsNzEgLTc5LDEwNCA3LDgzIC0xNSwyMDYgLTU1LDI1MyA2LC00MSAyMiwtODcgOCwtMTQwIC0zOSw1MCAtODcsODEgLTk3LDk0eiIgc3R5bGU9ImZpbGw6ICNlYjNmMTc7Ij48L3BhdGg+PGNpcmNsZSBjbGFzcz0iZmlsMCIgdHJhbnNmb3JtPSJtYXRyaXgoMC4zNzAzNDUgLTAuMDQ4OTYwMyAwLjA0ODk2MDMgMC4zNzAzNDUgMTM3LjYxMSAzMS41MDk5KSIgcj0iODQiIHN0eWxlPSJmaWxsOiAjZWIzZjE3OyI+PC9jaXJjbGU+PC9nPjwvZz48L2c+PGcgaWQ9IlN2Z2pzRzExOTQiIGZlYXR1cmVLZXk9InRleHQxIiBmaWxsPSIjZWIzZjE3IiB0cmFuc2Zvcm09Im1hdHJpeCgxNCwwLDAsMTQsMTk3Ljk3NTA2NDc4NDI4ODQsLTMyLjk5OTk4NjY0ODU1OTU3KSI+PHBhdGggZD0iTTEzLjI2IDUgYzAuMjIgMCAwLjQ0IDAuMTIgMC41OCAwLjMgYzAuMTIgMC4yIDAuMTYgMC40NCAwLjA2IDAuNjYgbC01LjM4IDEzLjI4IGMtMC4xIDAuMjYgLTAuMzYgMC40NCAtMC42NCAwLjQ0IGwtMS43MiAwIGMtMC4zIDAgLTAuNTQgLTAuMTggLTAuNjYgLTAuNDQgbC01LjM4IC0xMy4yOCBjLTAuMDggLTAuMjIgLTAuMDYgLTAuNDYgMC4wOCAtMC42NiBjMC4xMiAtMC4xOCAwLjM0IC0wLjMgMC41OCAtMC4zIGwxLjY0IDAgYzAuMjggMCAwLjU0IDAuMTggMC42NCAwLjQ0IGwzLjk2IDkuOTQgbDMuOTQgLTkuOTQgYzAuMTIgLTAuMjYgMC4zNiAtMC40NCAwLjY2IC0wLjQ0IGwxLjY0IDAgeiBNMjIuMjQwMDAwMDAwMDAwMDAyIDUgYzIuMTYgMCAzLjk4IDAuNzQgNS4zOCAyLjIgYzEuMzYgMS40MiAyLjA2IDMuMiAyLjA2IDUuMyBzLTAuNyAzLjg4IC0yLjA2IDUuMyBjLTEuNCAxLjQ2IC0zLjIyIDIuMiAtNS4zOCAyLjIgcy0zLjk4IC0wLjc0IC01LjM4IC0yLjIgYy0xLjM2IC0xLjQyIC0yLjA2IC0zLjIgLTIuMDYgLTUuMyBzMC43IC0zLjg4IDIuMDYgLTUuMyBjMS40IC0xLjQ2IDMuMjIgLTIuMiA1LjM4IC0yLjIgeiBNMjIuMjQwMDAwMDAwMDAwMDAyIDE3LjE0IGMxLjQgMCAyLjQ4IC0wLjQ0IDMuMzIgLTEuMzIgYzAuODIgLTAuODYgMS4yMiAtMS45NiAxLjIyIC0zLjMyIHMtMC40IC0yLjQ0IC0xLjIyIC0zLjMyIGMtMC44NCAtMC44OCAtMS45MiAtMS4zMiAtMy4zMiAtMS4zMiBzLTIuNDggMC40NCAtMy4zMiAxLjMyIGMtMC44MiAwLjg4IC0xLjIyIDEuOTYgLTEuMjIgMy4zMiBzMC40IDIuNDYgMS4yMiAzLjMyIGMwLjg0IDAuODggMS45MiAxLjMyIDMuMzIgMS4zMiB6IE00My44IDUgYzAuMjYgMCAwLjUgMC4xNCAwLjYyIDAuMzggYzAuMTIgMC4yMiAwLjEgMC41IC0wLjA0IDAuNzIgbC01LjQ0IDcuODQgbDAgNS4wNCBjMCAwLjM4IC0wLjMyIDAuNyAtMC43IDAuNyBsLTEuNSAwIGMtMC4zOCAwIC0wLjcgLTAuMzIgLTAuNyAtMC43IGwwIC01LjA0IGwtNS40NiAtNy44NCBjLTAuMTQgLTAuMjIgLTAuMTYgLTAuNSAtMC4wNCAtMC43MiBjMC4xMiAtMC4yNCAwLjM2IC0wLjM4IDAuNjIgLTAuMzggbDEuODIgMCBjMC4yNCAwIDAuNDQgMC4xMiAwLjU4IDAuMyBsMy45MiA1LjY0IGwzLjkyIC01LjY0IGMwLjE0IC0wLjE4IDAuMzQgLTAuMyAwLjU4IC0wLjMgbDEuODIgMCB6IE01Ni45ODAwMDAwMDAwMDAwMDQgNy4xNDAwMDAwMDAwMDAwMDEgYzAgMC4xNiAtMC4wNCAwLjMyIC0wLjE2IDAuNDQgbC03LjcyIDkuMyBsNy4yIDAgYzAuMzggMCAwLjY4IDAuMzIgMC42OCAwLjcgbDAgMS40IGMwIDAuMzggLTAuMyAwLjcgLTAuNjggMC43IGwtMTAuNTIgMCBjLTAuMzggMCAtMC43IC0wLjMyIC0wLjcgLTAuNyBsMCAtMS40MiBjMCAtMC4xNiAwLjA2IC0wLjMyIDAuMTYgLTAuNDQgbDcuNzIgLTkuMzIgbC03LjA2IDAgYy0wLjM4IDAgLTAuNyAtMC4zMiAtMC43IC0wLjcgbDAgLTEuNCBjMCAtMC4zOCAwLjMyIC0wLjcgMC43IC0wLjcgbDEwLjQgMCBjMC4zOCAwIDAuNjggMC4zMiAwLjY4IDAuNyBsMCAxLjQ0IHogTTcxLjA2IDUgYzAuMzggMCAwLjcgMC4zMiAwLjcgMC43IGwwIDcuNTYgYzAgMS45NCAtMC42IDMuNTQgLTEuNzggNC43NiBjLTEuMTggMS4yIC0yLjcyIDEuODIgLTQuNTggMS44MiBzLTMuMzggLTAuNjIgLTQuNTYgLTEuODIgYy0xLjE4IC0xLjIyIC0xLjc4IC0yLjgyIC0xLjc4IC00Ljc2IGwwIC03LjU2IGMwIC0wLjM4IDAuMzIgLTAuNyAwLjcgLTAuNyBsMS41IDAgYzAuMzggMCAwLjcgMC4zMiAwLjcgMC43IGwwIDcuNiBjMCAxLjI0IDAuMzQgMi4xOCAxLjA2IDIuODQgYzAuNiAwLjU2IDEuMzggMC44NCAyLjM4IDAuODQgYzAuOTggMCAxLjc4IC0wLjI4IDIuNCAtMC44NCBjMC43IC0wLjY2IDEuMDYgLTEuNTggMS4wNiAtMi44NCBsMCAtNy42IGMwIC0wLjM4IDAuMyAtMC43IDAuNjggLTAuNyBsMS41MiAwIHoiPjwvcGF0aD48L2c+CgkJCTwvZz4KCQk8L3N2Zz4KCQ==" alt="Voyzu" width="116" height="30">
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="./Applications.html" class="active">Applications</a>
+        <a href="../getting-started/GettingStarted.html">Docs</a>
+        <a class="github" href="https://github.com/chrisjameslennon?tab=repositories" aria-label="GitHub repositories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="page-head-copy">
+          <span class="fieldLabel">Applications</span>
+          <h1 class="pageTitle">Voyzu Applications</h1>
+          <p class="headingByline">Installable developer tools and example applications built on the Voyzu platform.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter applications">
+          <button type="button" class="filter-btn" aria-pressed="true" data-filter="all">All (6)</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="dev">Developer Tools (4)</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="example">Examples (2)</button>
+        </div>
+      </div>
+
+      <section class="apps-grid" aria-label="Application directory">
+        <article class="app-card" data-kind="dev">
+          <div>
+            <div class="card-top">
+              <span class="kind-pill kind-dev">Developer Tool</span>
+              <span class="card-thumb" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"></path></svg>
+              </span>
+            </div>
+            <h2 class="subsectionHeading">Data Model Visualizer</h2>
+            <p class="bodyText">Explore, visualise and compile your application data models from declarative CDL schemas.</p>
+          </div>
+          <div>
+            <div class="command">
+              <div class="command-head">
+                <span class="fieldLabel">Install</span>
+                <button type="button" class="copy" data-copy aria-label="Copy Data Model Visualizer install command">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                  <span aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <pre><code>voyzu application fetch-and-install @chris/voyzu-applications data-model-visualizer</code></pre>
+            </div>
+            <div class="card-foot">
+              <span class="slug">data-model-visualizer</span>
+              <a class="learn" href="../application-detail/ApplicationDetail.html">View details →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-kind="dev">
+          <div>
+            <div class="card-top">
+              <span class="kind-pill kind-dev">Developer Tool</span>
+              <span class="card-thumb" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3m8-6l4 3-4 3M13 7l-2 10"></path></svg>
+              </span>
+            </div>
+            <h2 class="subsectionHeading">API Explorer</h2>
+            <p class="bodyText">Discover, inspect and test the internal and external HTTP APIs exposed by your applications.</p>
+          </div>
+          <div>
+            <div class="command">
+              <div class="command-head">
+                <span class="fieldLabel">Install</span>
+                <button type="button" class="copy" data-copy aria-label="Copy API Explorer install command">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                  <span aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <pre><code>voyzu application fetch-and-install @chris/voyzu-applications api-explorer</code></pre>
+            </div>
+            <div class="card-foot">
+              <span class="slug">api-explorer</span>
+              <a class="learn" href="../application-detail/ApplicationDetail.html">View details →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-kind="dev">
+          <div>
+            <div class="card-top">
+              <span class="kind-pill kind-dev">Developer Tool</span>
+              <span class="card-thumb">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbFFAFu3VS8q97WE3BZ9F1cV3721Gjjtoi5vcusFTpn-98rpw1Bz-UwSeKbt8R4eL0LwaaajPl1wEkB8ry8pF65KdhLYGFdH4h3sufuj3-nlyPAfkW9wtNp4NfSYuNDM96FuCgtZ-AS2r-SOjXmtzR-GizZH43XxxB8P8yOoL9T4U4TB5UPDTxheDty1wx0izZ6bAMrjWnt74aaG8QV8vYKnCmL6cnGtUN5qJv20NKTtDdmmnU4NHL-oAiG9NUXPHbpYyOcw" alt width="48" height="48">
+              </span>
+            </div>
+            <h2 class="subsectionHeading">UI Reference</h2>
+            <p class="bodyText">Explore reusable React primitives, design tokens, typography, and interaction patterns.</p>
+          </div>
+          <div>
+            <div class="command">
+              <div class="command-head">
+                <span class="fieldLabel">Install</span>
+                <button type="button" class="copy" data-copy aria-label="Copy UI Reference install command">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                  <span aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <pre><code>voyzu application fetch-and-install @chris/voyzu-applications ui-reference</code></pre>
+            </div>
+            <div class="card-foot">
+              <span class="slug">ui-reference</span>
+              <a class="learn" href="../application-detail/ApplicationDetail.html">View details →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-kind="dev">
+          <div>
+            <div class="card-top">
+              <span class="kind-pill kind-dev">Developer Tool</span>
+              <span class="card-thumb" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg>
+              </span>
+            </div>
+            <h2 class="subsectionHeading">System Information</h2>
+            <p class="bodyText">Inspect your host project configuration, installed applications, and runtime environment.</p>
+          </div>
+          <div>
+            <div class="command">
+              <div class="command-head">
+                <span class="fieldLabel">Install</span>
+                <button type="button" class="copy" data-copy aria-label="Copy System Information install command">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                  <span aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <pre><code>voyzu application fetch-and-install @chris/voyzu-applications system-info</code></pre>
+            </div>
+            <div class="card-foot">
+              <span class="slug">system-info</span>
+              <a class="learn" href="../application-detail/ApplicationDetail.html">View details →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-kind="example">
+          <div>
+            <div class="card-top">
+              <span class="kind-pill kind-example">Example Application</span>
+              <span class="card-thumb" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"></path></svg>
+              </span>
+            </div>
+            <h2 class="subsectionHeading">Hello World</h2>
+            <p class="bodyText">Minimal starter application demonstrating a Voyzu page route, API endpoint, and application.ts contract.</p>
+          </div>
+          <div>
+            <div class="command">
+              <div class="command-head">
+                <span class="fieldLabel">Install</span>
+                <button type="button" class="copy" data-copy aria-label="Copy Hello World install command">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                  <span aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <pre><code>voyzu application fetch-and-install @chris/voyzu-applications hello-world</code></pre>
+            </div>
+            <div class="card-foot">
+              <span class="slug">hello-world</span>
+              <a class="learn" href="../application-detail/ApplicationDetail.html">View details →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-kind="example">
+          <div>
+            <div class="card-top">
+              <span class="kind-pill kind-example">Example Application</span>
+              <span class="card-thumb">
+                <img src="data:image/svg+xml;base64,CgkJPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAzMDQ5LjkwMTY1MjU2NTgzNTMgNzg4LjQ0NjExMDU0MDIwMTMiIHdpZHRoPSIzMDQ5LjkwMTY1MjU2NTgzNTMiIGhlaWdodD0iNzg4LjQ0NjExMDU0MDIwMTMiPgoJCQkKCQkJPGcgdHJhbnNmb3JtPSJzY2FsZSgyLjQ5NTA4MjYyODI5MTc3NikgdHJhbnNsYXRlKDEwLCAxMCkiPgoJCQkJPGRlZnMgaWQ9IlN2Z2pzRGVmczExOTEiPjwvZGVmcz48ZyBpZD0iU3ZnanNHMTE5MiIgZmVhdHVyZUtleT0icm9vdCIgZmlsbD0iI2ZmZmZmZiIgdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsMSwwLDApIj48L2c+PGcgaWQ9IlN2Z2pzRzExOTMiIGZlYXR1cmVLZXk9InN5bWJvbDEiIGZpbGw9IiNlYjNmMTciIHRyYW5zZm9ybT0ibWF0cml4KDAuNjgwNDQzNTQ4Mzg3MDk2OCwwLDAsMC42ODA0NDM1NDgzODcwOTY4LDMsMjMuNTI1NjMzNzY1ODA1MTU0KSI+PGRlZnMgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48L2RlZnM+PGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Zz48cGF0aCBjbGFzcz0iZmlsMCIgZD0iTTI1IDMyM2M1OSwtOTEgODYsLTE1MyA4NCwtMjA1IC02MiwtMjYgLTgzLC00NyAtMTA5LC04MiA5Niw2MSAxNjUsODAgMjQ4LC0yNCAtMiwxNyAtMjgsNzEgLTc5LDEwNCA3LDgzIC0xNSwyMDYgLTU1LDI1MyA2LC00MSAyMiwtODcgOCwtMTQwIC0zOSw1MCAtODcsODEgLTk3LDk0eiIgc3R5bGU9ImZpbGw6ICNlYjNmMTc7Ij48L3BhdGg+PGNpcmNsZSBjbGFzcz0iZmlsMCIgdHJhbnNmb3JtPSJtYXRyaXgoMC4zNzAzNDUgLTAuMDQ4OTYwMyAwLjA0ODk2MDMgMC4zNzAzNDUgMTM3LjYxMSAzMS41MDk5KSIgcj0iODQiIHN0eWxlPSJmaWxsOiAjZWIzZjE3OyI+PC9jaXJjbGU+PC9nPjwvZz48L2c+PGcgaWQ9IlN2Z2pzRzExOTQiIGZlYXR1cmVLZXk9InRleHQxIiBmaWxsPSIjZWIzZjE3IiB0cmFuc2Zvcm09Im1hdHJpeCgxNCwwLDAsMTQsMTk3Ljk3NTA2NDc4NDI4ODQsLTMyLjk5OTk4NjY0ODU1OTU3KSI+PHBhdGggZD0iTTEzLjI2IDUgYzAuMjIgMCAwLjQ0IDAuMTIgMC41OCAwLjMgYzAuMTIgMC4yIDAuMTYgMC40NCAwLjA2IDAuNjYgbC01LjM4IDEzLjI4IGMtMC4xIDAuMjYgLTAuMzYgMC40NCAtMC42NCAwLjQ0IGwtMS43MiAwIGMtMC4zIDAgLTAuNTQgLTAuMTggLTAuNjYgLTAuNDQgbC01LjM4IC0xMy4yOCBjLTAuMDggLTAuMjIgLTAuMDYgLTAuNDYgMC4wOCAtMC42NiBjMC4xMiAtMC4xOCAwLjM0IC0wLjMgMC41OCAtMC4zIGwxLjY0IDAgYzAuMjggMCAwLjU0IDAuMTggMC42NCAwLjQ0IGwzLjk2IDkuOTQgbDMuOTQgLTkuOTQgYzAuMTIgLTAuMjYgMC4zNiAtMC40NCAwLjY2IC0wLjQ0IGwxLjY0IDAgeiBNMjIuMjQwMDAwMDAwMDAwMDAyIDUgYzIuMTYgMCAzLjk4IDAuNzQgNS4zOCAyLjIgYzEuMzYgMS40MiAyLjA2IDMuMiAyLjA2IDUuMyBzLTAuNyAzLjg4IC0yLjA2IDUuMyBjLTEuNCAxLjQ2IC0zLjIyIDIuMiAtNS4zOCAyLjIgcy0zLjk4IC0wLjc0IC01LjM4IC0yLjIgYy0xLjM2IC0xLjQyIC0yLjA2IC0zLjIgLTIuMDYgLTUuMyBzMC43IC0zLjg4IDIuMDYgLTUuMyBjMS40IC0xLjQ2IDMuMjIgLTIuMiA1LjM4IC0yLjIgeiBNMjIuMjQwMDAwMDAwMDAwMDAyIDE3LjE0IGMxLjQgMCAyLjQ4IC0wLjQ0IDMuMzIgLTEuMzIgYzAuODIgLTAuODYgMS4yMiAtMS45NiAxLjIyIC0zLjMyIHMtMC40IC0yLjQ0IC0xLjIyIC0zLjMyIGMtMC44NCAtMC44OCAtMS45MiAtMS4zMiAtMy4zMiAtMS4zMiBzLTIuNDggMC40NCAtMy4zMiAxLjMyIGMtMC44MiAwLjg4IC0xLjIyIDEuOTYgLTEuMjIgMy4zMiBzMC40IDIuNDYgMS4yMiAzLjMyIGMwLjg0IDAuODggMS45MiAxLjMyIDMuMzIgMS4zMiB6IE00My44IDUgYzAuMjYgMCAwLjUgMC4xNCAwLjYyIDAuMzggYzAuMTIgMC4yMiAwLjEgMC41IC0wLjA0IDAuNzIgbC01LjQ0IDcuODQgbDAgNS4wNCBjMCAwLjM4IC0wLjMyIDAuNyAtMC43IDAuNyBsLTEuNSAwIGMtMC4zOCAwIC0wLjcgLTAuMzIgLTAuNyAtMC43IGwwIC01LjA0IGwtNS40NiAtNy44NCBjLTAuMTQgLTAuMjIgLTAuMTYgLTAuNSAtMC4wNCAtMC43MiBjMC4xMiAtMC4yNCAwLjM2IC0wLjM4IDAuNjIgLTAuMzggbDEuODIgMCBjMC4yNCAwIDAuNDQgMC4xMiAwLjU4IDAuMyBsMy45MiA1LjY0IGwzLjkyIC01LjY0IGMwLjE0IC0wLjE4IDAuMzQgLTAuMyAwLjU4IC0wLjMgbDEuODIgMCB6IE01Ni45ODAwMDAwMDAwMDAwMDQgNy4xNDAwMDAwMDAwMDAwMDEgYzAgMC4xNiAtMC4wNCAwLjMyIC0wLjE2IDAuNDQgbC03LjcyIDkuMyBsNy4yIDAgYzAuMzggMCAwLjY4IDAuMzIgMC42OCAwLjcgbDAgMS40IGMwIDAuMzggLTAuMyAwLjcgLTAuNjggMC43IGwtMTAuNTIgMCBjLTAuMzggMCAtMC43IC0wLjMyIC0wLjcgLTAuNyBsMCAtMS40MiBjMCAtMC4xNiAwLjA2IC0wLjMyIDAuMTYgLTAuNDQgbDcuNzIgLTkuMzIgbC03LjA2IDAgYy0wLjM4IDAgLTAuNyAtMC4zMiAtMC43IC0wLjcgbDAgLTEuNCBjMCAtMC4zOCAwLjMyIC0wLjcgMC43IC0wLjcgbDEwLjQgMCBjMC4zOCAwIDAuNjggMC4zMiAwLjY4IDAuNyBsMCAxLjQ0IHogTTcxLjA2IDUgYzAuMzggMCAwLjcgMC4zMiAwLjcgMC43IGwwIDcuNTYgYzAgMS45NCAtMC42IDMuNTQgLTEuNzggNC43NiBjLTEuMTggMS4yIC0yLjcyIDEuODIgLTQuNTggMS44MiBzLTMuMzggLTAuNjIgLTQuNTYgLTEuODIgYy0xLjE4IC0xLjIyIC0xLjc4IC0yLjgyIC0xLjc4IC00Ljc2IGwwIC03LjU2IGMwIC0wLjM4IDAuMzIgLTAuNyAwLjcgLTAuNyBsMS41IDAgYzAuMzggMCAwLjcgMC4zMiAwLjcgMC43IGwwIDcuNiBjMCAxLjI0IDAuMzQgMi4xOCAxLjA2IDIuODQgYzAuNiAwLjU2IDEuMzggMC44NCAyLjM4IDAuODQgYzAuOTggMCAxLjc4IC0wLjI4IDIuNCAtMC44NCBjMC43IC0wLjY2IDEuMDYgLTEuNTggMS4wNiAtMi44NCBsMCAtNy42IGMwIC0wLjM4IDAuMyAtMC43IDAuNjggLTAuNyBsMS41MiAwIHoiPjwvcGF0aD48L2c+CgkJCTwvZz4KCQk8L3N2Zz4KCQ==" alt style="object-fit:contain;padding:6px">
+              </span>
+            </div>
+            <h2 class="subsectionHeading">Voyzu Website</h2>
+            <p class="bodyText">The Voyzu website you are viewing right now, built and served as a modular Voyzu application.</p>
+          </div>
+          <div>
+            <div class="command">
+              <div class="command-head">
+                <span class="fieldLabel">Install</span>
+                <button type="button" class="copy" data-copy aria-label="Copy Voyzu Website install command">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                  <span aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <pre><code>voyzu application fetch-and-install @chris/voyzu-applications website</code></pre>
+            </div>
+            <div class="card-foot">
+              <span class="slug">website</span>
+              <a class="learn" href="../application-detail/ApplicationDetail.html">View details →</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <a class="logo" href="../voyzu-homepage/VoyzuHomepage.html" aria-label="Voyzu home">
+        <img src="data:image/svg+xml;base64,CgkJPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAzMDQ5LjkwMTY1MjU2NTgzNTMgNzg4LjQ0NjExMDU0MDIwMTMiIHdpZHRoPSIzMDQ5LjkwMTY1MjU2NTgzNTMiIGhlaWdodD0iNzg4LjQ0NjExMDU0MDIwMTMiPgoJCQkKCQkJPGcgdHJhbnNmb3JtPSJzY2FsZSgyLjQ5NTA4MjYyODI5MTc3NikgdHJhbnNsYXRlKDEwLCAxMCkiPgoJCQkJPGRlZnMgaWQ9IlN2Z2pzRGVmczExOTEiPjwvZGVmcz48ZyBpZD0iU3ZnanNHMTE5MiIgZmVhdHVyZUtleT0icm9vdCIgZmlsbD0iI2ZmZmZmZiIgdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsMSwwLDApIj48L2c+PGcgaWQ9IlN2Z2pzRzExOTMiIGZlYXR1cmVLZXk9InN5bWJvbDEiIGZpbGw9IiNlYjNmMTciIHRyYW5zZm9ybT0ibWF0cml4KDAuNjgwNDQzNTQ4Mzg3MDk2OCwwLDAsMC42ODA0NDM1NDgzODcwOTY4LDMsMjMuNTI1NjMzNzY1ODA1MTU0KSI+PGRlZnMgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48L2RlZnM+PGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Zz48cGF0aCBjbGFzcz0iZmlsMCIgZD0iTTI1IDMyM2M1OSwtOTEgODYsLTE1MyA4NCwtMjA1IC02MiwtMjYgLTgzLC00NyAtMTA5LC04MiA5Niw2MSAxNjUsODAgMjQ4LC0yNCAtMiwxNyAtMjgsNzEgLTc5LDEwNCA3LDgzIC0xNSwyMDYgLTU1LDI1MyA2LC00MSAyMiwtODcgOCwtMTQwIC0zOSw1MCAtODcsODEgLTk3LDk0eiIgc3R5bGU9ImZpbGw6ICNlYjNmMTc7Ij48L3BhdGg+PGNpcmNsZSBjbGFzcz0iZmlsMCIgdHJhbnNmb3JtPSJtYXRyaXgoMC4zNzAzNDUgLTAuMDQ4OTYwMyAwLjA0ODk2MDMgMC4zNzAzNDUgMTM3LjYxMSAzMS41MDk5KSIgcj0iODQiIHN0eWxlPSJmaWxsOiAjZWIzZjE3OyI+PC9jaXJjbGU+PC9nPjwvZz48L2c+PGcgaWQ9IlN2Z2pzRzExOTQiIGZlYXR1cmVLZXk9InRleHQxIiBmaWxsPSIjZWIzZjE3IiB0cmFuc2Zvcm09Im1hdHJpeCgxNCwwLDAsMTQsMTk3Ljk3NTA2NDc4NDI4ODQsLTMyLjk5OTk4NjY0ODU1OTU3KSI+PHBhdGggZD0iTTEzLjI2IDUgYzAuMjIgMCAwLjQ0IDAuMTIgMC41OCAwLjMgYzAuMTIgMC4yIDAuMTYgMC40NCAwLjA2IDAuNjYgbC01LjM4IDEzLjI4IGMtMC4xIDAuMjYgLTAuMzYgMC40NCAtMC42NCAwLjQ0IGwtMS43MiAwIGMtMC4zIDAgLTAuNTQgLTAuMTggLTAuNjYgLTAuNDQgbC01LjM4IC0xMy4yOCBjLTAuMDggLTAuMjIgLTAuMDYgLTAuNDYgMC4wOCAtMC42NiBjMC4xMiAtMC4xOCAwLjM0IC0wLjMgMC41OCAtMC4zIGwxLjY0IDAgYzAuMjggMCAwLjU0IDAuMTggMC42NCAwLjQ0IGwzLjk2IDkuOTQgbDMuOTQgLTkuOTQgYzAuMTIgLTAuMjYgMC4zNiAtMC40NCAwLjY2IC0wLjQ0IGwxLjY0IDAgeiBNMjIuMjQwMDAwMDAwMDAwMDAyIDUgYzIuMTYgMCAzLjk4IDAuNzQgNS4zOCAyLjIgYzEuMzYgMS40MiAyLjA2IDMuMiAyLjA2IDUuMyBzLTAuNyAzLjg4IC0yLjA2IDUuMyBjLTEuNCAxLjQ2IC0zLjIyIDIuMiAtNS4zOCAyLjIgcy0zLjk4IC0wLjc0IC01LjM4IC0yLjIgYy0xLjM2IC0xLjQyIC0yLjA2IC0zLjIgLTIuMDYgLTUuMyBzMC43IC0zLjg4IDIuMDYgLTUuMyBjMS40IC0xLjQ2IDMuMjIgLTIuMiA1LjM4IC0yLjIgeiBNMjIuMjQwMDAwMDAwMDAwMDAyIDE3LjE0IGMxLjQgMCAyLjQ4IC0wLjQ0IDMuMzIgLTEuMzIgYzAuODIgLTAuODYgMS4yMiAtMS45NiAxLjIyIC0zLjMyIHMtMC40IC0yLjQ0IC0xLjIyIC0zLjMyIGMtMC44NCAtMC44OCAtMS45MiAtMS4zMiAtMy4zMiAtMS4zMiBzLTIuNDggMC40NCAtMy4zMiAxLjMyIGMtMC44MiAwLjg4IC0xLjIyIDEuOTYgLTEuMjIgMy4zMiBzMC40IDIuNDYgMS4yMiAzLjMyIGMwLjg0IDAuODggMS45MiAxLjMyIDMuMzIgMS4zMiB6IE00My44IDUgYzAuMjYgMCAwLjUgMC4xNCAwLjYyIDAuMzggYzAuMTIgMC4yMiAwLjEgMC41IC0wLjA0IDAuNzIgbC01LjQ0IDcuODQgbDAgNS4wNCBjMCAwLjM4IC0wLjMyIDAuNyAtMC43IDAuNyBsLTEuNSAwIGMtMC4zOCAwIC0wLjcgLTAuMzIgLTAuNyAtMC43IGwwIC01LjA0IGwtNS40NiAtNy44NCBjLTAuMTQgLTAuMjIgLTAuMTYgLTAuNSAtMC4wNCAtMC43MiBjMC4xMiAtMC4yNCAwLjM2IC0wLjM4IDAuNjIgLTAuMzggbDEuODIgMCBjMC4yNCAwIDAuNDQgMC4xMiAwLjU4IDAuMyBsMy45MiA1LjY0IGwzLjkyIC01LjY0IGMwLjE0IC0wLjE4IDAuMzQgLTAuMyAwLjU4IC0wLjMgbDEuODIgMCB6IE01Ni45ODAwMDAwMDAwMDAwMDQgNy4xNDAwMDAwMDAwMDAwMDEgYzAgMC4xNiAtMC4wNCAwLjMyIC0wLjE2IDAuNDQgbC03LjcyIDkuMyBsNy4yIDAgYzAuMzggMCAwLjY4IDAuMzIgMC42OCAwLjcgbDAgMS40IGMwIDAuMzggLTAuMyAwLjcgLTAuNjggMC43IGwtMTAuNTIgMCBjLTAuMzggMCAtMC43IC0wLjMyIC0wLjcgLTAuNyBsMCAtMS40MiBjMCAtMC4xNiAwLjA2IC0wLjMyIDAuMTYgLTAuNDQgbDcuNzIgLTkuMzIgbC03LjA2IDAgYy0wLjM4IDAgLTAuNyAtMC4zMiAtMC43IC0wLjcgbDAgLTEuNCBjMCAtMC4zOCAwLjMyIC0wLjcgMC43IC0wLjcgbDEwLjQgMCBjMC4zOCAwIDAuNjggMC4zMiAwLjY4IDAuNyBsMCAxLjQ0IHogTTcxLjA2IDUgYzAuMzggMCAwLjcgMC4zMiAwLjcgMC43IGwwIDcuNTYgYzAgMS45NCAtMC42IDMuNTQgLTEuNzggNC43NiBjLTEuMTggMS4yIC0yLjcyIDEuODIgLTQuNTggMS44MiBzLTMuMzggLTAuNjIgLTQuNTYgLTEuODIgYy0xLjE4IC0xLjIyIC0xLjc4IC0yLjgyIC0xLjc4IC00Ljc2IGwwIC03LjU2IGMwIC0wLjM4IDAuMzIgLTAuNyAwLjcgLTAuNyBsMS41IDAgYzAuMzggMCAwLjcgMC4zMiAwLjcgMC43IGwwIDcuNiBjMCAxLjI0IDAuMzQgMi4xOCAxLjA2IDIuODQgYzAuNiAwLjU2IDEuMzggMC44NCAyLjM4IDAuODQgYzAuOTggMCAxLjc4IC0wLjI4IDIuNCAtMC44NCBjMC43IC0wLjY2IDEuMDYgLTEuNTggMS4wNiAtMi44NCBsMCAtNy42IGMwIC0wLjM4IDAuMyAtMC43IDAuNjggLTAuNyBsMS41MiAwIHoiPjwvcGF0aD48L2c+CgkJCTwvZz4KCQk8L3N2Zz4KCQ==" alt="Voyzu" width="93" height="24">
+      </a>
+      <div class="footer-links">
+        <small><a href="./Applications.html">Applications</a> · <a href="../getting-started/GettingStarted.html">Documentation</a></small>
+        <a class="github" href="https://github.com/chrisjameslennon?tab=repositories" aria-label="GitHub repositories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

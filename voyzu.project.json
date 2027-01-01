@@ -1,0 +1,36 @@
+{
+  "authenticatingApplication": "@voyzu/website",
+  "uiSurfaceProvider": "@voyzu/website",
+  "logo": "/@voyzu/voyzu-logo/voyzu_logo.svg",
+  "applications": [
+    {
+      "entry": "./applications/voyzu-logo/application.ts"
+    },
+    {
+      "entry": "./applications/website/application.ts"
+    },
+    {
+      "entry": "./applications/get-started/application.ts"
+    },
+    {
+      "entry": "./applications/system-info/application.ts"
+    },
+    {
+      "entry": "./applications/api-explorer/application.ts"
+    },
+    {
+      "entry": "./applications/data-model-visualizer/application.ts"
+    }
+  ],
+  "voyzu": {
+    "frameworkLibraries": [
+      "runtime",
+      "ui-surface",
+      "toolkit",
+      "style",
+      "layout",
+      "components"
+    ]
+  },
+  "composedFromProfile": "profiles/website.json"
+}

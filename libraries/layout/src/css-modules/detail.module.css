@@ -1,0 +1,438 @@
+.title {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--vz-grid-gap);
+  align-items: start;
+  min-width: 0;
+}
+
+/* Reusable form and document presentation. Page placement belongs to ui-layout. */
+.stack { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.actions { display: flex; align-items: center; gap: var(--voyzu-space-inline); flex-wrap: wrap; }
+.fieldWithAction { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--voyzu-space-inline); align-items: center; }
+.choiceLabel { display: inline-flex; align-items: center; gap: var(--voyzu-space-inline); color: var(--voyzu-color-text); font-size: var(--voyzu-font-size-body); font-weight: var(--voyzu-font-weight-body); }
+.fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.dividedStack { display: flex; flex-direction: column; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--voyzu-color-surface-secondary); }
+.infoPanel { padding: 1rem; border: 1px solid var(--voyzu-color-info-border); border-radius: var(--voyzu-radius-surface); background: var(--voyzu-color-info-bg); }
+.infoPanelHeading { margin: 0 0 1rem; color: var(--voyzu-color-info-text); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.link { color: var(--voyzu-color-link); font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em; }
+.dangerText { color: var(--voyzu-color-danger); font-weight: 700; }
+.emptyCell { padding: 1.5rem; text-align: center; color: var(--voyzu-color-text-tertiary); }
+.table .emptyCell { padding: 1.5rem; text-align: center; color: var(--voyzu-color-text-tertiary); }
+.scrollTable { max-height: 16rem; overflow: auto; }
+.metadata { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; }
+.metadata dt, .metricCards dt { color: var(--voyzu-color-text-secondary); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+.metadata dd, .metricCards dd { margin: 0.375rem 0 0; color: var(--voyzu-color-text); font-weight: 600; overflow-wrap: anywhere; }
+.metricCards { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; margin: 0; }
+.metricCards > div { padding: 1rem; border: 1px solid var(--voyzu-color-border); border-radius: var(--voyzu-radius-control); background: var(--voyzu-color-surface-muted); }
+.metricCards dd { font-size: 1.125rem; }
+@media (max-width: 767px) {
+  .fieldWithAction, .metadata { grid-template-columns: 1fr; }
+}
+
+.title h1 {
+  overflow-wrap: anywhere;
+}
+
+.title h1 + p {
+  margin-top: 8px;
+}
+
+.titleIcon {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 0.25rem;
+  background: var(--voyzu-color-brand-soft);
+  border-radius: var(--voyzu-radius-control);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--voyzu-color-brand);
+  box-shadow: var(--voyzu-shadow-surface);
+  margin-top: 0.125rem;
+}
+
+.titleIcon .titleIconSymbol {
+  font-size: 36px;
+  line-height: 1;
+}
+
+@media (max-width: 767px) {
+  .title {
+    grid-template-columns: 1fr;
+  }
+
+  .titleIcon {
+    display: none;
+  }
+
+  .title h1 {
+    display: block;
+  }
+
+  .title h1 + p {
+    display: none;
+  }
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--voyzu-space-inline);
+}
+
+.headerActionSeparator {
+  width: 1px;
+  height: 1.75rem;
+  background: var(--voyzu-color-surface-secondary);
+}
+
+.card {
+  background: var(--voyzu-color-surface);
+  border: 1px solid var(--voyzu-color-surface-border);
+  border-radius: 1rem;
+  box-shadow: var(--voyzu-shadow-surface);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--voyzu-space-inline);
+}
+
+.cardHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: var(--voyzu-space-inline);
+}
+
+.cardHeaderTitle {
+  margin: 0;
+}
+
+.mutedCard {
+  background: var(--voyzu-color-surface-muted);
+  border-color: var(--voyzu-color-surface-secondary);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.inlineGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--voyzu-space-inline);
+}
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
+.sectionDivider {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--voyzu-color-surface-secondary);
+  padding-top: 1.5rem;
+}
+
+.sectionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.sectionIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: var(--voyzu-space-inline);
+}
+
+.sectionHeading :global(.material-symbols-outlined) {
+  color: var(--voyzu-color-link);
+  font-size: 20px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.table th {
+  text-align: left;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--voyzu-color-text-tertiary);
+  padding: 0 0.75rem 0.625rem;
+  border-bottom: 1px solid var(--voyzu-color-surface-secondary);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.5rem 0.75rem;
+  color: var(--voyzu-color-text-label);
+  border-bottom: 1px solid var(--voyzu-color-surface-muted);
+  vertical-align: middle;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.numericCell {
+  text-align: right;
+  font-weight: 600;
+  color: var(--voyzu-color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.strongCell {
+  color: var(--voyzu-color-text-label);
+  font-weight: 500;
+}
+
+.table th.numericCell,
+.table td.numericCell {
+  text-align: right;
+}
+
+.systemTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--voyzu-space-inline);
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: var(--voyzu-line-height-heading);
+  color: var(--voyzu-color-text-heading);
+}
+
+.systemTitle :global(.material-symbols-outlined) {
+  color: var(--voyzu-color-link);
+  font-size: 20px;
+}
+
+.systemBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.systemTitle + .systemBody {
+  margin-top: 1.25rem;
+}
+
+.systemRow {
+  font-size: 0.875rem;
+  color: var(--voyzu-color-text-caption);
+}
+
+.systemRow strong {
+  color: var(--voyzu-color-text);
+}
+
+.systemActorRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.systemFooter {
+  padding-top: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.summaryBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+  font-size: 0.875rem;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  line-height: var(--voyzu-line-height-body);
+}
+
+.summaryLabel {
+  color: var(--voyzu-color-text-secondary);
+}
+
+.summaryValue {
+  color: var(--voyzu-color-text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryTotal {
+  border-top: 1px solid var(--voyzu-color-border-strong, var(--voyzu-color-border));
+  margin-top: 0.125rem;
+  padding-top: 0.625rem;
+}
+
+.summaryTotal .summaryLabel {
+  color: var(--voyzu-color-text);
+  font-weight: 700;
+}
+
+.fullWidthAction {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Temporary compatibility primitives while finance detail screens finish moving to generic slots. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: 9fr 3fr;
+  gap: 1.5rem;
+  padding: 0 2rem 3rem;
+}
+
+.detailAlert {
+  margin: 0 2rem;
+}
+
+.formCard {
+  grid-column: span 1;
+  background: var(--voyzu-color-surface);
+  border: 1px solid var(--voyzu-color-surface-border);
+  border-radius: 1rem;
+  box-shadow: var(--voyzu-shadow-surface);
+  padding: 2rem;
+}
+
+.fieldFullMobile {
+  grid-column: span 2;
+}
+
+.fieldHelp {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--voyzu-color-text-tertiary);
+  line-height: var(--voyzu-line-height-body);
+}
+
+.sidebarCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.statusCard {
+  background: var(--voyzu-color-surface);
+  border: 1px solid var(--voyzu-color-surface-border);
+  border-radius: 1rem;
+  box-shadow: var(--voyzu-shadow-surface);
+  padding: 1.5rem;
+  position: relative;
+  z-index: 50;
+}
+
+.systemCard {
+  background: var(--voyzu-color-surface-muted);
+  border: 1px solid var(--voyzu-color-surface-secondary);
+  border-radius: 1rem;
+  box-shadow: var(--voyzu-shadow-surface);
+  padding: 1.5rem;
+}
+
+.statusChip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0.625rem 2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  border: 1px solid var(--voyzu-color-border);
+  background: var(--voyzu-color-surface-muted);
+  color: var(--voyzu-color-text-secondary);
+}
+
+.statusChipActive {
+  background: var(--voyzu-color-success-bg);
+  color: var(--voyzu-color-success-text);
+  border-color: #86efac;
+}
+
+.auditBtn,
+.btnCancel,
+.btnSave {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: var(--voyzu-font-family);
+  color: var(--voyzu-color-text-secondary);
+  background: var(--voyzu-color-surface);
+  border: 1px solid var(--voyzu-color-border);
+  border-radius: var(--voyzu-radius-control);
+  cursor: pointer;
+  box-shadow: var(--voyzu-shadow-surface);
+  transition: all var(--voyzu-transition-fast);
+}
+
+.auditBtn {
+  width: 100%;
+  justify-content: center;
+}
+
+.btnSave {
+  color: var(--voyzu-color-primary-contrast);
+  background: var(--voyzu-color-brand);
+  border-color: var(--voyzu-color-brand);
+}
+
+@media (max-width: 767px) {
+  .headerActions {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .headerActionSeparator {
+    display: none;
+  }
+
+  .formGrid,
+  .sectionGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,10 @@
+.page { max-width: 1200px; }
+
+.samplePreview {
+  padding-block: var(--voyzu-space-section);
+  margin-bottom: var(--voyzu-space-section);
+  background: var(--voyzu-color-surface-secondary);
+  border: 1px solid var(--voyzu-color-surface-border);
+  border-radius: 8px;
+  overflow: hidden;
+}

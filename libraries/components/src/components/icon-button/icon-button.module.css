@@ -1,0 +1,9 @@
+.button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: var(--voyzu-radius-compact, 4px); background: transparent; color: var(--voyzu-color-text-secondary, #555); text-decoration: none; cursor: pointer; }
+.button span { font-size: 22px; }
+.button svg { width: 22px; height: 22px; }
+.button:hover { color: var(--voyzu-color-text, #172033); background: var(--voyzu-color-surface-secondary, #eee); }
+.inverse { color: var(--voyzu-color-border-strong, #ccc); }
+.inverse:hover { color: var(--voyzu-color-text-inverse, white); background: rgb(255 255 255 / 10%); }
+.inverse[aria-current="true"], .inverse[aria-current="page"], .inverse[aria-pressed="true"] { color: var(--voyzu-color-brand); }
+.button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.button:disabled { opacity: .5; cursor: not-allowed; }

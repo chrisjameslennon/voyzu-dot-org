@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="500" viewBox="0 0 820 500" role="img" aria-labelledby="title desc">
+  <title id="title">Voyzu Style architecture</title>
+  <desc id="desc">The Host and applications use UI Surface and the presentation libraries. UI Surface consumes Components and Layout; Components uses Layout. All can consume the replaceable Style theme. The Style library is highlighted.</desc>
+  <rect x="1" y="1" width="818" height="498" rx="16" fill="#101318" stroke="#374151"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" text-anchor="middle" fill="#f1f5f9">
+    <g fill="none" stroke="#8490a2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M410 97 V128"/>
+      <path d="M410 196 V224 H215 V252 M410 224 H605 V252"/>
+      <path d="M385 291 H435"/>
+      <path d="M215 330 V365 H410 V397 M605 330 V365 H410"/>
+      <path d="M180 63 H18 V365 H410" stroke-dasharray="5 5"/>
+      <path d="M640 63 H802 V224 H605" stroke-dasharray="5 5"/>
+    </g>
+    <rect x="180" y="25" width="460" height="72" rx="12" fill="#1b2029" stroke="#778395" stroke-width="1.6"/>
+    <text x="410" y="55" font-size="25" font-weight="650">Voyzu Project</text>
+    <text x="410" y="80" font-size="19" font-weight="500">Next.js Host and applications</text>
+    <rect x="45" y="128" width="730" height="68" rx="12" fill="#1b2029" stroke="#778395" stroke-width="1.6"/>
+    <text x="410" y="170" font-size="24" font-weight="650">@voyzu/ui-surface</text>
+    <rect x="45" y="252" width="340" height="78" rx="12" fill="#1b2029" stroke="#778395" stroke-width="1.6"/>
+    <text x="215" y="283" font-size="23" font-weight="650">@voyzu/components</text>
+    <text x="215" y="308" font-size="17" font-weight="500">Reusable React controls</text>
+    <rect x="435" y="252" width="340" height="78" rx="12" fill="#1b2029" stroke="#778395" stroke-width="1.6"/>
+    <text x="605" y="283" font-size="23" font-weight="650">@voyzu/layout</text>
+    <text x="605" y="308" font-size="17" font-weight="500">Layout and responsive utilities</text>
+    <rect x="45" y="397" width="730" height="78" rx="12" fill="#13223b" stroke="#5789ff" stroke-width="2.2"/>
+    <text x="410" y="428" font-size="25" font-weight="650">@voyzu/style</text>
+    <text x="410" y="453" font-size="17" font-weight="500">Replaceable design tokens · Typography · Markdown styles</text>
+  </g>
+</svg>

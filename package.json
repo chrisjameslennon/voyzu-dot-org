@@ -1,0 +1,68 @@
+{
+  "name": "voyzu-dot-org",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace host --",
+    "build": "npm run build --workspace host --",
+    "start": "npm run start --workspace host --",
+    "typecheck": "npm run typecheck --workspace host --",
+    "deps:outdated": "voyzu deps outdated",
+    "deps:list": "voyzu deps list",
+    "deps:update": "voyzu deps update",
+    "deps:validate": "voyzu deps validate"
+  },
+  "dependencies": {
+    "@codemirror/lang-javascript": "^6",
+    "@codemirror/lang-json": "^6",
+    "@codemirror/lang-sql": "^6",
+    "@sparticuz/chromium-min": "^149",
+    "@types/node": "^24",
+    "@types/pg": "^8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/semver": "^7",
+    "@uiw/react-codemirror": "^4",
+    "@voyzu/cli": "^0.2",
+    "@voyzu/simple-cdl-parser": "^0.2",
+    "marked": "^18",
+    "next": "^16",
+    "openapi-sampler": "^1",
+    "pg": "^8",
+    "prosemirror-example-setup": "^1",
+    "prosemirror-keymap": "^1",
+    "prosemirror-markdown": "^1",
+    "prosemirror-menu": "^1",
+    "prosemirror-model": "^1",
+    "prosemirror-schema-basic": "^1",
+    "prosemirror-schema-list": "^1",
+    "prosemirror-state": "^1",
+    "prosemirror-tables": "^1",
+    "prosemirror-view": "^1",
+    "puppeteer-core": "^26",
+    "react": "^19",
+    "react-dom": "^19",
+    "semver": "^7",
+    "server-only": "^0.0.1",
+    "shiki": "^4",
+    "tsx": "^4",
+    "typebox": "^1",
+    "typescript": "^6"
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "^8",
+    "eslint": "^10",
+    "npm-check-updates": "^23"
+  },
+  "allowScripts": {
+    "esbuild": true
+  },
+  "workspaces": [
+    "host",
+    "applications/*"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@voyzu/system-info",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "peerDependencies": {
+    "typebox": "^1",
+    "shiki": "^4",
+    "server-only": "^0.0.1",
+    "react": "^19"
+  }
+}

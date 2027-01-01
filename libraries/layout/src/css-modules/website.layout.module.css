@@ -1,0 +1,39 @@
+/* Centred public-site layout. Appearance, navigation and routing belong to the consumer. */
+.websiteFrame {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Use the same container for header, tabs, page content and footer. */
+.websiteContainer {
+  width: min(calc(100% - 2 * var(--website-gutter, 1.5rem)), var(--website-max-width, 1200px));
+  margin-inline: auto;
+}
+
+.websiteColumns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 0;
+}
+
+.websiteSidebar {
+  min-height: 0;
+}
+
+.websiteContent {
+  min-width: 0;
+  padding-block: 2.5rem 4rem;
+  padding-inline: var(--website-content-gap, 2rem) 0;
+}
+
+@media (max-width: 767px) {
+  .websiteColumns { grid-template-columns: 1fr; }
+  .websiteSidebar { height: 35vh; }
+  .websiteContent { padding-inline: 0; }
+  .websiteContainer {
+    width: min(calc(100% - 2 * var(--website-gutter, 1rem)), var(--website-max-width, 1200px));
+  }
+}

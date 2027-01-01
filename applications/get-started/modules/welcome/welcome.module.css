@@ -1,0 +1,27 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+.intro { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+.fullRow { grid-column: 1 / -1; }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+.option {
+  border: 1px solid var(--voyzu-color-border);
+  border-radius: var(--voyzu-radius-surface);
+  background: var(--voyzu-color-surface);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  min-width: 0;
+  box-shadow: var(--voyzu-shadow-surface);
+}
+.option h2 { display: flex; align-items: center; gap: .65rem; }
+.option.fullRow { background: var(--voyzu-color-surface-muted); }
+.option h2 :global(.material-symbols-outlined) { color: var(--voyzu-color-brand); flex-shrink: 0; }
+.option a { text-underline-offset: .15em; }
+.path { overflow-wrap: anywhere; }
+@media (max-width: 900px) { .options { grid-template-columns: 1fr; } .page { padding: 1.5rem 1rem; } }
+
+.inlineIcon { font-size: 1.2em; vertical-align: middle; }

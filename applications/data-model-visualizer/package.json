@@ -1,0 +1,21 @@
+{
+  "name": "@voyzu/data-model-visualizer",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {},
+  "dependencies": {
+    "@xyflow/react": "^13",
+    "elkjs": "^0.12.0",
+    "react-markdown": "^10",
+    "rehype-raw": "^7",
+    "remark-gfm": "^4"
+  },
+  "peerDependencies": {
+    "next": "^16",
+    "react": "^19",
+    "typebox": "^1",
+    "server-only": "^0.0.1",
+    "@voyzu/simple-cdl-parser": "^0.2.0"
+  }
+}

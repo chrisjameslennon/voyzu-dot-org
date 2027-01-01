@@ -1,0 +1,225 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@libraries/*": [
+        "./libraries/*"
+      ],
+      "@voyzu/runtime/contracts/application": [
+        "./libraries/runtime/src/contracts/application.ts"
+      ],
+      "@voyzu/runtime/contracts/access": [
+        "./libraries/runtime/src/contracts/access.ts"
+      ],
+      "@voyzu/runtime/contracts/authentication": [
+        "./libraries/runtime/src/contracts/authentication.ts"
+      ],
+      "@voyzu/runtime/contracts/page-routing": [
+        "./libraries/runtime/src/contracts/page-routing.ts"
+      ],
+      "@voyzu/runtime/contracts/ui-surface": [
+        "./libraries/runtime/src/contracts/ui-surface.ts"
+      ],
+      "@voyzu/runtime/contracts/http-api": [
+        "./libraries/runtime/src/contracts/http-api.ts"
+      ],
+      "@voyzu/runtime/contracts/scripts": [
+        "./libraries/runtime/src/contracts/scripts.ts"
+      ],
+      "@voyzu/runtime/composition": [
+        "./libraries/runtime/src/composition/compose.ts"
+      ],
+      "@voyzu/runtime/composition/navigation": [
+        "./libraries/runtime/src/composition/navigation.ts"
+      ],
+      "@voyzu/runtime/composition/navigation-types": [
+        "./libraries/runtime/src/composition/navigation-types.ts"
+      ],
+      "@voyzu/runtime/composition/http-api": [
+        "./libraries/runtime/src/composition/http-api-registration.ts"
+      ],
+      "@voyzu/runtime/composition/resolve-http-api": [
+        "./libraries/runtime/src/composition/resolve-http-api.ts"
+      ],
+      "@voyzu/runtime/http": [
+        "./libraries/runtime/src/http/runtime.ts"
+      ],
+      "@voyzu/runtime/http/transport": [
+        "./libraries/runtime/src/http/transport.ts"
+      ],
+      "@voyzu/runtime/routing": [
+        "./libraries/runtime/src/routing/router.ts"
+      ],
+      "@voyzu/runtime/routing/pages": [
+        "./libraries/runtime/src/routing/pages.ts"
+      ],
+      "@voyzu/runtime/host/next": [
+        "./libraries/runtime/src/host/next.ts"
+      ],
+      "@voyzu/runtime/project/root": [
+        "./libraries/runtime/src/project/root.ts"
+      ],
+      "@voyzu/runtime/project/dependencies": [
+        "./libraries/runtime/src/project/dependencies.ts"
+      ],
+      "@voyzu/runtime/lifecycle/install": [
+        "./libraries/runtime/src/lifecycle/install.ts"
+      ],
+      "@voyzu/runtime/lifecycle/replace-assets": [
+        "./libraries/runtime/src/lifecycle/replace-assets.ts"
+      ],
+      "@voyzu/runtime/lifecycle/uninstall": [
+        "./libraries/runtime/src/lifecycle/uninstall.ts"
+      ],
+      "@voyzu/runtime/lifecycle/applications": [
+        "./libraries/runtime/src/lifecycle/applications.ts"
+      ],
+      "@voyzu/runtime/lifecycle/scripts": [
+        "./libraries/runtime/src/lifecycle/scripts.ts"
+      ],
+      "@voyzu/ui-surface/routing": [
+        "./libraries/ui-surface/src/routing/renderer.tsx"
+      ],
+      "@voyzu/ui-surface/frame": [
+        "./libraries/ui-surface/src/frame/ApplicationFrame.tsx"
+      ],
+      "@voyzu/ui-surface/navigation": [
+        "./libraries/ui-surface/src/navigation/visibility.ts"
+      ],
+      "@voyzu/ui-surface/back-button": [
+        "./libraries/ui-surface/src/navigation/DetailBackButton.tsx"
+      ],
+      "@voyzu/ui-surface/root-layout": [
+        "./libraries/ui-surface/src/RootLayout.tsx"
+      ],
+      "@voyzu/toolkit/validation": [
+        "./libraries/toolkit/src/validation/index.ts"
+      ],
+      "@voyzu/toolkit/errors": [
+        "./libraries/toolkit/src/errors/index.ts"
+      ],
+      "@voyzu/toolkit/http": [
+        "./libraries/toolkit/src/http/index.ts"
+      ],
+      "@voyzu/toolkit/db": [
+        "./libraries/toolkit/src/db/index.ts"
+      ],
+      "@voyzu/toolkit/export": [
+        "./libraries/toolkit/src/export/index.ts"
+      ],
+      "@voyzu/toolkit/pdf": [
+        "./libraries/toolkit/src/pdf/index.ts"
+      ],
+      "@voyzu/toolkit/http-api": [
+        "./libraries/toolkit/src/http-api/index.ts"
+      ],
+      "@voyzu/toolkit/http-api/cookies": [
+        "./libraries/toolkit/src/http-api/cookies.ts"
+      ],
+      "@voyzu/toolkit/http-api/types": [
+        "./libraries/toolkit/src/http-api/types.ts"
+      ],
+      "@voyzu/toolkit/errors/schemas": [
+        "./libraries/toolkit/src/errors/schemas.ts"
+      ],
+      "@voyzu/toolkit/params": [
+        "./libraries/toolkit/src/params/index.ts"
+      ],
+      "@voyzu/toolkit/environment": [
+        "./libraries/toolkit/src/environment/index.ts"
+      ],
+      "@voyzu/style": [
+        "./libraries/style/src/tokens.css"
+      ],
+      "@voyzu/style/tokens.css": [
+        "./libraries/style/src/tokens.css"
+      ],
+      "@voyzu/style/typography.module.css": [
+        "./libraries/style/src/typography.module.css"
+      ],
+      "@voyzu/style/markdown.module.css": [
+        "./libraries/style/src/markdown.module.css"
+      ],
+      "@voyzu/layout": [
+        "./libraries/layout/src/index.ts"
+      ],
+      "@voyzu/layout/css/layout-grid.css": [
+        "./libraries/layout/src/css/layout-grid.css"
+      ],
+      "@voyzu/layout/css-modules/create.layout.module.css": [
+        "./libraries/layout/src/css-modules/create.layout.module.css"
+      ],
+      "@voyzu/layout/css-modules/detail.layout.module.css": [
+        "./libraries/layout/src/css-modules/detail.layout.module.css"
+      ],
+      "@voyzu/layout/css-modules/detail.module.css": [
+        "./libraries/layout/src/css-modules/detail.module.css"
+      ],
+      "@voyzu/layout/css-modules/document-entry.layout.module.css": [
+        "./libraries/layout/src/css-modules/document-entry.layout.module.css"
+      ],
+      "@voyzu/layout/css-modules/list.layout.module.css": [
+        "./libraries/layout/src/css-modules/list.layout.module.css"
+      ],
+      "@voyzu/layout/css-modules/list.module.css": [
+        "./libraries/layout/src/css-modules/list.module.css"
+      ],
+      "@voyzu/layout/css-modules/report.layout.module.css": [
+        "./libraries/layout/src/css-modules/report.layout.module.css"
+      ],
+      "@voyzu/layout/responsive": [
+        "./libraries/layout/src/responsive/index.ts"
+      ],
+      "@voyzu/layout/css/breakpoints.css": [
+        "./libraries/layout/src/css/breakpoints.css"
+      ],
+      "@voyzu/layout/primitives.module.css": [
+        "./libraries/layout/src/primitives.module.css"
+      ],
+      "@voyzu/layout/css-modules/application-frame.layout.module.css": [
+        "./libraries/layout/src/css-modules/application-frame.layout.module.css"
+      ],
+      "@voyzu/layout/css-modules/top-bar.layout.module.css": [
+        "./libraries/layout/src/css-modules/top-bar.layout.module.css"
+      ],
+      "@voyzu/layout/css-modules/website.layout.module.css": [
+        "./libraries/layout/src/css-modules/website.layout.module.css"
+      ],
+      "@voyzu/components/code-viewer": [
+        "./libraries/components/src/components/code-viewer/code-viewer.tsx"
+      ],
+      "@voyzu/components/code-viewer/client": [
+        "./libraries/components/src/components/code-viewer/code-viewer.client.tsx"
+      ],
+      "@voyzu/components": [
+        "./libraries/components/src/index.ts"
+      ],
+      "@voyzu/components/breadcrumbs": [
+        "./libraries/components/src/components/breadcrumbs/breadcrumbs.tsx"
+      ],
+      "@voyzu/components/rich-text-editor/document": [
+        "./libraries/components/src/components/rich-text-editor/document.ts"
+      ],
+      "@voyzu/components/filter-panel/filter-panel.module.css": [
+        "./libraries/components/src/components/filter-panel/filter-panel.module.css"
+      ],
+      "@voyzu/components/avatar-color": [
+        "./libraries/components/src/avatar-color.ts"
+      ],
+      "@voyzu/components/reset.css": [
+        "./libraries/components/src/reset.css"
+      ],
+      "@voyzu/components/code-editor": [
+        "./libraries/components/src/components/code-editor/code-editor.tsx"
+      ],
+      "@voyzu/components/surface": [
+        "./libraries/components/src/components/surface/surface.tsx"
+      ],
+      "@voyzu/components/icon-button": [
+        "./libraries/components/src/components/icon-button/icon-button.tsx"
+      ],
+      "@voyzu/components/top-menu-bar": [
+        "./libraries/components/src/components/top-menu-bar/top-menu-bar.tsx"
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@voyzu/project-host",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "voyzu compose",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "prebuild": "voyzu compose"
+  },
+  "peerDependencies": {
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19",
+    "@voyzu/cli": "^0.2.0",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^6"
+  }
+}

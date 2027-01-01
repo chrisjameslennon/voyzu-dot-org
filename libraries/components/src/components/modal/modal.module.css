@@ -1,0 +1,24 @@
+.dialog {
+  border: 1px solid var(--voyzu-color-border);
+  border-radius: var(--voyzu-radius-surface);
+  background: var(--voyzu-color-surface);
+  color: var(--voyzu-color-text);
+  font-family: var(--voyzu-font-family);
+  box-shadow: var(--voyzu-shadow-floating);
+  width: min(700px, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+}
+.dialog[open] { display: flex; flex-direction: column; }
+.dialog[data-size="small"] { width: min(400px, calc(100% - 2rem)); }
+.dialog[data-size="wide"] { width: min(900px, calc(100% - 2rem)); }
+.dialog::backdrop { background: var(--voyzu-color-overlay); backdrop-filter: blur(2px); }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--voyzu-color-border); flex-shrink: 0; }
+.title { margin: 0; font-size: var(--voyzu-font-size-subheading); color: var(--voyzu-color-text-heading); }
+.close { border: none; background: transparent; color: inherit; font: inherit; font-size: 1.5rem; cursor: pointer; padding: .25rem .5rem; }
+.close:focus-visible { outline: 2px solid var(--voyzu-color-brand); outline-offset: 2px; }
+.body { padding: 1.25rem 1.5rem; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 1.25rem; }
+.footer { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .75rem; padding: 1rem 1.5rem; border-top: 1px solid var(--voyzu-color-border); flex-shrink: 0; }

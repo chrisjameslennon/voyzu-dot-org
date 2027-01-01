@@ -1,0 +1,125 @@
+/* Standard HTML generated from Markdown (e.g. Marked).
+   Uses Voyzu public design tokens; wrap trusted rendered HTML in className={markdown.markdown}. */
+.markdown {
+  display: block;
+  font-family: var(--voyzu-font-family);
+  font-size: var(--voyzu-font-size-body);
+  font-weight: var(--voyzu-font-weight-body);
+  line-height: var(--voyzu-line-height-body);
+  color: var(--voyzu-color-text);
+  overflow-wrap: break-word;
+}
+.markdown > :first-child { margin-top: 0; }
+.markdown > :last-child { margin-bottom: 0; }
+.markdown p, .markdown ul, .markdown ol, .markdown blockquote,
+.markdown pre, .markdown table { margin: 0 0 var(--voyzu-space-section); }
+.markdown h1, .markdown h2, .markdown h3, .markdown h4 {
+  font-family: var(--voyzu-font-family-heading);
+  color: var(--voyzu-color-text-heading);
+  line-height: var(--voyzu-line-height-heading);
+  margin: 2rem 0 .75rem;
+}
+.markdown h1 {
+  font-size: calc(var(--voyzu-font-size-page-title) * 1.33);
+  font-weight: var(--voyzu-font-weight-page-title);
+}
+.markdown h2 {
+  font-size: var(--voyzu-font-size-content-title);
+  font-weight: var(--voyzu-font-weight-heading);
+  border-bottom: var(--voyzu-border-width) solid var(--voyzu-color-surface-border);
+  padding-bottom: .5rem;
+}
+.markdown h3 { font-size: var(--voyzu-font-size-subheading); font-weight: var(--voyzu-font-weight-heading); }
+.markdown h4 { font-size: var(--voyzu-font-size-section-heading); font-weight: var(--voyzu-font-weight-heading); }
+.markdown [data-doc-scope] {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: .25em;
+  padding: .05em .55em;
+  border: var(--voyzu-border-width) solid var(--voyzu-color-info-border);
+  border-radius: var(--voyzu-radius-pill);
+  background: var(--voyzu-color-info-bg);
+  color: var(--voyzu-color-info-text);
+  font-family: var(--voyzu-font-family);
+  font-size: .65rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.markdown [data-doc-scope="required"] {
+  border-color: var(--voyzu-color-danger-border);
+  background: var(--voyzu-color-danger-bg);
+  color: var(--voyzu-color-danger-text);
+}
+.markdown a { color: var(--voyzu-color-link); text-decoration: underline; }
+.markdown a:hover { color: var(--voyzu-color-link-hover); }
+.markdown ul, .markdown ol { padding-left: 1.75rem; list-style-position: outside; }
+/* Restore markers explicitly: global CSS resets commonly remove list-style. */
+.markdown ul { list-style-type: disc; }
+.markdown ol { list-style-type: decimal; }
+.markdown li { display: list-item; padding-left: .125rem; }
+.markdown li + li { margin-top: .35rem; }
+.markdown blockquote {
+  border-left: 3px solid var(--voyzu-color-brand);
+  padding: .5rem 1rem;
+  color: var(--voyzu-color-text-secondary);
+  background: var(--voyzu-color-surface-muted);
+}
+.markdown :not(pre) > code {
+  overflow-wrap: anywhere;
+  background: var(--voyzu-color-surface-muted);
+  border: var(--voyzu-border-width) solid var(--voyzu-color-surface-border);
+  border-radius: var(--voyzu-radius-compact);
+  padding: .1em .3em;
+}
+.markdown pre {
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  max-width: 100%;
+  background: var(--voyzu-color-surface-muted);
+  border: var(--voyzu-border-width) solid var(--voyzu-color-surface-border);
+  border-radius: var(--voyzu-radius-compact);
+  line-height: 1.55;
+}
+.markdown pre code { font-size: var(--voyzu-font-size-body-small); white-space: pre; }
+.markdown table {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  line-height: var(--voyzu-line-height-body);
+}
+.markdown th, .markdown td {
+  padding: .75rem 1rem;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: var(--voyzu-border-width) solid var(--voyzu-color-surface-border);
+}
+.markdown th { font-weight: var(--voyzu-font-weight-heading); color: var(--voyzu-color-text-heading); }
+/* Keep command examples readable in both the Developer Guide and website. */
+.markdown[data-doc="commands"] table th:first-child {
+  width: 28rem;
+  min-width: 28rem;
+}
+.markdown[data-doc="commands"] table th:nth-child(2),
+.markdown[data-doc="commands"] table td:nth-child(2) {
+  width: 12rem;
+  min-width: 12rem;
+}
+.markdown[data-doc="commands"] table td:last-child {
+  min-width: 16rem;
+}
+.markdown[data-doc="commands"] tbody th:first-child code {
+  display: block;
+  margin-bottom: .4rem;
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+.markdown hr { border: 0; border-top: var(--voyzu-border-width) solid var(--voyzu-color-surface-border); margin: 2rem 0; }
+.markdown img { max-width: 100%; height: auto; }
+@media (max-width: 767px) {
+  .markdown h1 { font-size: calc(var(--voyzu-font-size-page-title-mobile) * 1.33); }
+  .markdown th, .markdown td { padding: .5rem .75rem; }
+}

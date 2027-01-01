@@ -1,0 +1,53 @@
+{
+  "name": "@voyzu/api-explorer",
+  "version": "0.2.0",
+  "description": "Preinstalled interactive reference for Voyzu HTTP API routes and OpenAPI documentation.",
+  "repository": "https://github.com/chrisjameslennon/voyzu.git",
+  "private": true,
+  "type": "module",
+  "voyzu": {
+    "voyzu-package": true,
+    "allowInstall": true,
+    "preinstalled": true
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./voyzu-package": "./application.ts",
+    "./http-api-reference/pages.routes": "./modules/http-api-reference/pages.routes.ts",
+    ".": {
+      "types": "./modules/http-api-reference/index.ts",
+      "import": "./modules/http-api-reference/index.ts"
+    },
+    "./client": {
+      "types": "./modules/http-api-reference/client/index.ts",
+      "import": "./modules/http-api-reference/client/index.ts"
+    },
+    "./client/components": {
+      "types": "./modules/http-api-reference/client/components/index.ts",
+      "import": "./modules/http-api-reference/client/components/index.ts"
+    },
+    "./common": {
+      "types": "./modules/http-api-reference/common/index.ts",
+      "import": "./modules/http-api-reference/common/index.ts"
+    },
+    "./lib": {
+      "types": "./modules/http-api-reference/lib/index.ts",
+      "import": "./modules/http-api-reference/lib/index.ts"
+    },
+    "./server": {
+      "types": "./modules/http-api-reference/server/index.ts",
+      "import": "./modules/http-api-reference/server/index.ts"
+    },
+    "./types": {
+      "types": "./modules/http-api-reference/types/index.ts",
+      "import": "./modules/http-api-reference/types/index.ts"
+    }
+  },
+  "peerDependencies": {
+    "shiki": "^4",
+    "next": "^16",
+    "react": "^19",
+    "server-only": "^0.0.1"
+  },
+  "scripts": {}
+}

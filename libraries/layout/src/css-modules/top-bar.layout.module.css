@@ -1,0 +1,16 @@
+.bar { display: flex; align-items: center; min-width: 0; width: 100%; height: var(--frame-header-height, 3.5rem); flex-shrink: 0; }
+.brand, .navigation { display: none; }
+.brand { align-items: center; padding: 0 24px; }
+.navigation { align-items: stretch; gap: 1rem; min-width: 0; height: 100%; }
+.navigation > * { display: flex; align-items: center; align-self: stretch; padding: 0 12px; }
+.actions { display: flex; align-items: center; gap: .25rem; margin-left: auto; padding: 0 .5rem; }
+.mobileTitle { flex: 1; min-width: 0; padding-left: 3.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 768px) {
+  .brand, .navigation { display: flex; height: 100%; }
+  .mobileTitle { display: none; }
+  .actions { gap: .5rem; padding: 0 1rem; }
+}
+.customNavigation { display: flex; flex: 1; }
+@media (max-width: 767px) {
+  .customNavigation { padding-left: 3.5rem; }
+}
